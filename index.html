@@ -352,6 +352,26 @@ label{color:#60758A;font-size:12px;font-weight:600;}
 #reporteActivo .row:first-of-type button{min-height:46px;}
 #listaProductos{max-height:380px;overflow:auto;}
 .producto-line{gap:14px;padding:11px 0;border-color:var(--border-light);color:#29445E;font-size:13px;}
+/* Catálogo: tarjetas individuales manteniendo el orden y la distribución de datos. */
+.producto-tarjeta{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 12px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;}
+.producto-imagen{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border:1px solid #DCE6F0;border-radius:7px;background:#F3F8FD;}
+.producto-imagen-vacia{display:flex;align-items:center;justify-content:center;color:#8BA0B4;font-size:25px;font-weight:300;}
+.producto-tarjeta .info{min-width:0;}
+.producto-acciones{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;}
+.nota-campo-bloqueado{margin:0 0 12px;color:#718398;font-size:12px;}
+@media (min-width:761px) and (orientation:landscape){
+  main{overflow:hidden;}
+  .tab-content.active{height:100%;min-height:0;overflow:hidden;}
+  #tab2.active,#tab3.active{height:100%;overflow:hidden;}
+  #tab4.active{height:100%;overflow:hidden;}
+  #listaCatalogo,#listaUnidades,#listaVentasCompletadas,#listaHallazgos,#listaProductos{max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain;}
+  #ajusteProductos,#ajusteUnidades{height:100%;min-height:0;overflow:hidden;}
+  #ajusteProductos>.card,#ajusteUnidades>.card{height:calc(100% - 42px);min-height:0;display:flex;flex-direction:column;}
+  #ajusteProductos #listaCatalogo,#ajusteUnidades #listaUnidades{flex:1;min-height:0;max-height:none;overflow-y:auto;}
+  #tab1 #inicioTarjetas{max-height:100%;overflow-y:auto;}
+  #tab5>.card{height:100%;min-height:0;display:flex;flex-direction:column;}
+  #tab5 #listaHallazgos{flex:1;min-height:0;max-height:none;overflow-y:auto;}
+}
 .producto-line .nombre{color:#18334D;font-weight:700;}
 .producto-line .detalle{color:#718398;font-size:12px;}
 .stock-cols{color:#718398;font-size:11px;}
@@ -1113,7 +1133,7 @@ document.getElementById('btnAgregarManual').onclick = async ()=>{
     const unidadMedida = u? u.nombre : '';
     const linea = {
       idLinea: uid(), codigo:productoSeleccionado.codigo, nombre:productoSeleccionado.nombre,
-      unidadMedida, precio, cantidad, subtotal: +(precio*cantidad).toFixed(2)
+      unidadMedida, precio, costo:productoSeleccionado.costo!=null?productoSeleccionado.costo:null, cantidad, subtotal: +(precio*cantidad).toFixed(2)
     };
     reporteActivo.productos.push(linea);
     reporteActivo.totalReporte = reporteActivo.productos.reduce((s,p)=>s+p.subtotal,0);
@@ -1193,7 +1213,7 @@ async function procesarCodigo(raw){
     toast('Producto agotado: '+nombre+'. No hay existencias para vender.', 'error');
     return;
   }
-  pedirCantidad({codigo,nombre,unidadMedida,precio:prod.precio});
+  pedirCantidad({codigo,nombre,unidadMedida,precio:prod.precio,costo:prod.costo!=null?prod.costo:null});
 }
 
 function pedirCantidad(prod){
@@ -1221,7 +1241,7 @@ function pedirCantidad(prod){
     if(!(await validarExistencia(prod.codigo, prod.nombre, cantidad))) return;
     const linea = {
       idLinea: uid(), codigo:prod.codigo, nombre:prod.nombre, unidadMedida:prod.unidadMedida,
-      precio:prod.precio, cantidad, subtotal: +(prod.precio*cantidad).toFixed(2)
+      precio:prod.precio, costo:prod.costo!=null?prod.costo:null, cantidad, subtotal: +(prod.precio*cantidad).toFixed(2)
     };
     reporteActivo.productos.push(linea);
     reporteActivo.totalReporte = reporteActivo.productos.reduce((s,p)=>s+p.subtotal,0);
@@ -1421,10 +1441,23 @@ async function reiniciarCatalogoProductosUnaVez(){
   await idbPut('config', {clave:'catalogoProductosReiniciadoV2', valor:true});
 }
 
+// Limpieza inicial de datos de prueba. Conserva unidades, usuarios y configuración operativa.
+async function depurarDatosDePruebaUnaVez(){
+  const flag = await idbGet('config','datosPruebaDepuradosV1');
+  if(flag && flag.valor === true) return;
+  for(const p of await idbGetAll('productos')) await idbDelete('productos', p.codigo);
+  for(const r of await idbGetAll('reportes')) await idbDelete('reportes', r.id);
+  for(const r of await idbGetAll('resumenDiario')) await idbDelete('resumenDiario', r.fecha);
+  // Las categorías pertenecían al catálogo de prueba; se volverán a crear al introducir productos reales.
+  await idbDelete('config','categorias');
+  await idbPut('config', {clave:'datosPruebaDepuradosV1', valor:true});
+  reporteActivo = null;
+}
+
 /* ======================= PESTAÑA 4: AJUSTES (CATÁLOGO) ======================= */
 async function codigoTieneOperaciones(codigo){
   const todos = await idbGetAll('reportes');
-  return todos.some(r=>r.productos.some(p=>p.codigo===codigo));
+  return todos.some(r=>(r.productos||[]).some(p=>p.codigo===codigo));
 }
 
 async function renderCatalogo(){
@@ -1442,27 +1475,33 @@ async function renderCatalogo(){
     const unidadTexto = p.unidadCodigo && unidadPorCodigo[p.unidadCodigo]
       ? unidadPorCodigo[p.unidadCodigo].abreviatura
       : (p.unidadMedida || '');
-    const precioTexto = p.precio!=null ? p.precio.toFixed(2) : '0.00';
+    const precioTexto = p.precio!=null ? Number(p.precio).toFixed(2) : '0.00';
+    const costoTexto = p.costo!=null ? Number(p.costo).toFixed(2) : '—';
+    const categoriaTexto = p.categoria || '—';
     const inicial = r2(p.existenciaInicial||0);
     const agregadosHtml = (p.agregados||[]).map(a=>` <span class="agregado">[${r2(a)}]</span>`).join('');
     const vendido = r2(p.vendidoJornada||0);
     const actual = existenciaActual(p);
+    const imagenHtml = p.imagen
+      ? `<img class="producto-imagen" src="${p.imagen}" alt="${escapeHtml(p.nombre)}">`
+      : '<div class="producto-imagen producto-imagen-vacia" aria-label="Sin imagen">＋</div>';
     return `
-    <div class="producto-line">
+    <div class="producto-line producto-tarjeta">
+      ${imagenHtml}
       <div class="info">
         <div class="nombre">${escapeHtml(p.nombre)}</div>
-        <div class="detalle">${escapeHtml(p.codigo)} · ${escapeHtml(unidadTexto)}&nbsp;&nbsp;$&nbsp;${precioTexto}</div>
+        <div class="detalle">${escapeHtml(p.codigo)} · ${escapeHtml(unidadTexto)}&nbsp;&nbsp;$&nbsp;${precioTexto}&nbsp;&nbsp;·&nbsp;&nbsp;Costo: $ ${costoTexto}&nbsp;&nbsp;·&nbsp;&nbsp;Categoría: ${escapeHtml(categoriaTexto)}</div>
         <div class="stock-cols">
           <div>Inicial<b>${inicial}${agregadosHtml}</b></div>
           <div>Vendido hoy<b>${vendido}</b></div>
           <div>Existencia<b class="${actual<=0?'agotado':''}">${actual}</b></div>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
+      <div class="producto-acciones">
         <button class="secondary" style="padding:6px 10px;font-size:12px" onclick="editarProductoCatalogo('${p.codigo}')">Editar</button>
         <button class="secondary" style="padding:6px 10px;font-size:12px" onclick="agregarCantidadProducto('${p.codigo}')">Agregar</button>
       </div>
-      <button class="link-danger" onclick="eliminarProductoCatalogo('${p.codigo}')">✕</button>
+      <button class="link-danger" onclick="eliminarProductoCatalogo('${p.codigo}')" aria-label="Eliminar producto">✕</button>
     </div>`;
   }).join('');
 }
@@ -1471,18 +1510,29 @@ window.editarProductoCatalogo = async function(codigo){
   const prod = await idbGet('productos', codigo);
   if(!prod) return;
   const unidades = await idbGetAll('unidades');
-  const unidadPorCodigo = {}; unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
-  const u = unidadPorCodigo[prod.unidadCodigo];
-  const unidadTexto = u? (u.nombre+' ('+u.abreviatura+')') : '';
+  const categorias = await obtenerCategorias();
+  const tieneOps = await codigoTieneOperaciones(codigo);
+  const opcionesUnidad = unidades.map(u=>
+    `<option value="${escapeHtml(u.codigo)}" ${u.codigo===prod.unidadCodigo?'selected':''}>${escapeHtml(u.nombre)} (${escapeHtml(u.abreviatura)})</option>`
+  ).join('');
+  const opcionesCategoria = categorias.map(c=>`<option value="${escapeHtml(c)}"></option>`).join('');
+  let imagenProducto = prod.imagen || null;
   const overlay = document.createElement('div');
   overlay.className='modal-overlay';
   overlay.innerHTML = `<div class="modal modal-light">
     <h3>Editar producto</h3>
+    <div class="img-fila">
+      <button type="button" class="secondary btn-img" id="btnEditarImagen" aria-label="Cambiar imagen" title="Cambiar imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+      <div class="img-prev" id="editarImgPrev" style="display:${imagenProducto?'':'none'}"><img id="editarImgProd" alt="Imagen del producto" ${imagenProducto?`src="${imagenProducto}"`:''}><button type="button" class="img-quitar" id="btnQuitarEditarImg" aria-label="Quitar imagen">×</button></div>
+    </div>
     <div class="field"><label>Código</label><input type="text" value="${escapeHtml(prod.codigo)}" disabled></div>
-    <div class="field"><label>Nombre</label><input type="text" value="${escapeHtml(prod.nombre)}" disabled></div>
-    <div class="field"><label>Unidad de medida</label><input type="text" value="${escapeHtml(unidadTexto)}" disabled></div>
-    <div class="field"><label>Precio</label><input type="number" id="inPrecio" step="0.01" min="0" value="${prod.precio!=null? prod.precio : ''}"></div>
-    <div class="field"><label>Existencia inicial (jornada actual)</label><input type="number" id="inExistencia" step="0.01" min="0" value="${r2(prod.existenciaInicial||0)}"></div>
+    <div class="field"><label>Nombre</label><input type="text" id="editarNombre" value="${escapeHtml(prod.nombre)}"></div>
+    <div class="field"><label>Unidad de medida</label><select id="editarUnidad">${opcionesUnidad}</select></div>
+    <div class="field"><label>Categoría</label><input type="text" id="editarCategoria" list="editarCategorias" value="${escapeHtml(prod.categoria||'')}"><datalist id="editarCategorias">${opcionesCategoria}</datalist></div>
+    <div class="field"><label>Precio</label><input type="number" id="editarPrecio" step="0.01" min="0" value="${prod.precio!=null?prod.precio:''}"></div>
+    <div class="field"><label>Costo</label><input type="number" id="editarCosto" step="0.01" min="0" value="${prod.costo!=null?prod.costo:''}"></div>
+    <div class="field"><label>Cantidad (existencia inicial de la jornada actual)</label><input type="number" id="editarExistencia" step="0.01" min="0" value="${r2(prod.existenciaInicial||0)}" ${tieneOps?'disabled':''}></div>
+    ${tieneOps?'<p class="nota-campo-bloqueado">La existencia inicial está bloqueada porque este producto ya tiene operaciones registradas.</p>':''}
     <div class="row">
       <button class="secondary" id="btnCancelarProd">Cancelar</button>
       <button class="primary" id="btnGuardarProd">Guardar</button>
@@ -1490,14 +1540,38 @@ window.editarProductoCatalogo = async function(codigo){
   </div>`;
   document.body.appendChild(overlay);
   document.getElementById('btnCancelarProd').onclick = ()=>overlay.remove();
+  document.getElementById('btnEditarImagen').onclick = async ()=>{
+    const img = await pedirImagenProducto();
+    if(!img) return;
+    imagenProducto = img;
+    document.getElementById('editarImgProd').src = img;
+    document.getElementById('editarImgPrev').style.display = '';
+  };
+  document.getElementById('btnQuitarEditarImg').onclick = ()=>{
+    imagenProducto = null;
+    document.getElementById('editarImgProd').removeAttribute('src');
+    document.getElementById('editarImgPrev').style.display = 'none';
+  };
   document.getElementById('btnGuardarProd').onclick = async ()=>{
-    const precio = parseFloat(document.getElementById('inPrecio').value);
-    const existenciaInicial = parseFloat(document.getElementById('inExistencia').value);
+    const nombre = document.getElementById('editarNombre').value.trim();
+    const unidadCodigo = document.getElementById('editarUnidad').value;
+    const categoria = document.getElementById('editarCategoria').value.trim();
+    const precio = parseFloat(document.getElementById('editarPrecio').value);
+    const costoTxt = document.getElementById('editarCosto').value;
+    const costo = costoTxt==='' ? null : parseFloat(costoTxt);
+    const existenciaInput = document.getElementById('editarExistencia');
+    const existenciaInicial = tieneOps ? prod.existenciaInicial : parseFloat(existenciaInput.value);
+    if(!nombre || !unidadCodigo){ toast('Nombre y unidad de medida son obligatorios.', 'error'); return; }
     if(isNaN(precio) || precio<0){ toast('Precio inválido.', 'error'); return; }
-    if(isNaN(existenciaInicial) || existenciaInicial<0){ toast('La existencia inicial es obligatoria.', 'error'); return; }
-    await idbPut('productos', { ...prod, precio, existenciaInicial });
+    if(costo!==null && (isNaN(costo) || costo<0)){ toast('Costo inválido.', 'error'); return; }
+    if(!tieneOps && (isNaN(existenciaInicial) || existenciaInicial<0)){ toast('La existencia inicial no es válida.', 'error'); return; }
+    await idbPut('productos', {...prod, nombre, unidadCodigo, categoria, precio, costo, imagen:imagenProducto, existenciaInicial});
+    if(categoria){
+      const lista = await obtenerCategorias();
+      if(!lista.some(c=>c.toLowerCase()===categoria.toLowerCase())) await guardarCategorias(lista.concat([categoria]));
+    }
     overlay.remove();
-    renderCatalogo();
+    await renderCatalogo();
   };
 };
 
@@ -2403,6 +2477,7 @@ document.querySelectorAll('nav.tabbar button').forEach(btn=>{
   try{ await asegurarUsuarios(); await renderAcceso(); }catch(e){ console.warn('Acceso no disponible:', e); }
   await sembrarCatalogosIniciales();
   await reiniciarCatalogoProductosUnaVez();
+  await depurarDatosDePruebaUnaVez();
   await asegurarJornada();
   await cargarReporteActivo();
   await renderTab1();
