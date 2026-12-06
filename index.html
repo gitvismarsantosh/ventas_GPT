@@ -603,6 +603,65 @@ button.btn-cuad{width:42px;min-height:42px;height:42px;padding:0;flex:none;displ
   .venta-resumen-principal small{font-size:9px;}
 }
 
+
+/* ===== Venta: ventana Agregar producto, listado del reporte y tarjetas de Ventas del día ===== */
+.mini-img{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border:1px solid #DCE6F0;border-radius:7px;background:#F3F8FD;}
+.mini-ph{display:flex;align-items:center;justify-content:center;color:#8BA0B4;}
+.mini-ph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+
+.modal.vp-modal{width:min(760px,calc(100vw - 48px));max-width:760px;display:flex;flex-direction:column;max-height:88vh;overflow:hidden;}
+.vp-lista{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px;}
+.vp-pie{flex:0 0 auto;margin-top:12px;}
+.vp-ficha{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px 10px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;}
+.vp-ficha.vp-sel{border-color:#59A9F5;box-shadow:0 0 0 1px #59A9F5;}
+.vp-ficha.vp-agotado{opacity:.6;}
+.vp-img{position:relative;flex:0 0 58px;width:58px;height:58px;min-height:58px;padding:0;margin:0;background:#F3F8FD;border:1px solid #DCE6F0;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:visible;}
+.vp-img img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;pointer-events:none;}
+.vp-ph{display:flex;align-items:center;justify-content:center;color:#8BA0B4;pointer-events:none;}
+.vp-ph svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.vp-badge{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#F28C28;color:#FFFFFF;font-size:12px;font-weight:700;line-height:22px;text-align:center;pointer-events:none;}
+.vp-badge[hidden]{display:none;}
+.vp-info{flex:1 1 auto;min-width:0;}
+.vp-cod{font-size:11px;font-weight:700;color:#718398;}
+.vp-nom{font-size:13px;font-weight:700;color:#18334D;overflow-wrap:anywhere;}
+.vp-disp{flex:0 0 auto;text-align:center;min-width:64px;}
+.vp-disp small,.rp-dato small,.vd-dato small{display:block;font-size:10px;font-weight:600;color:#718398;}
+.vp-disp b{font-size:14px;color:#18334D;}
+.vp-ctrl{flex:0 0 auto;display:flex;align-items:center;gap:8px;}
+button.vp-btn{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;margin:0;font-size:20px;line-height:1;font-weight:700;color:#18334D;background:#FFFFFF;border:1px solid #59A9F5;border-radius:8px;cursor:pointer;}
+button.vp-btn:active{background:#EAF4FE;}
+.vp-cant{min-width:32px;text-align:center;font-size:15px;font-weight:700;color:#18334D;}
+
+.rp-ficha{display:flex;align-items:center;gap:10px;margin:0 0 7px;padding:7px 9px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:8px;}
+.rp-info{flex:1 1 auto;min-width:0;}
+.rp-cod{font-size:12px;font-weight:700;color:#18334D;overflow-wrap:anywhere;}
+.rp-det{font-size:11px;color:#718398;}
+.rp-dato{flex:0 0 auto;text-align:right;min-width:58px;}
+.rp-dato b{font-size:12px;color:#18334D;}
+
+.vd-venta{margin:0 0 10px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;overflow:hidden;}
+.vd-cab{padding:8px 10px;background:#F3F8FD;border-bottom:1px solid #E8EEF5;display:flex;flex-direction:column;gap:2px;}
+.vd-titulo{font-size:12px;color:#18334D;}
+.vd-meta{font-size:11px;color:#718398;}
+.vd-lineas{padding:4px 10px;}
+.vd-linea{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #E8EEF5;}
+.vd-linea:last-child{border-bottom:none;}
+.vd-linea .mini-img{width:38px;height:38px;flex-basis:38px;}
+.vd-info{flex:1 1 auto;min-width:0;}
+.vd-nom{font-size:11px;color:#18334D;overflow-wrap:anywhere;}
+.vd-uni{font-size:10px;color:#718398;}
+.vd-dato{flex:0 0 auto;text-align:right;min-width:44px;}
+.vd-dato b{font-size:11px;color:#18334D;}
+.vd-imp b{font-weight:800;}
+.vd-extra{padding:2px 10px;font-size:10px;color:#718398;}
+.vd-pie{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #E8EEF5;font-size:12px;color:#18334D;}
+.vd-pie b{font-size:13px;}
+@media (max-width:760px), (orientation:portrait){
+  .modal.vp-modal{width:calc(100vw - 24px);}
+  .vp-ficha{gap:8px;padding:7px 8px;}
+  .vp-disp{min-width:52px;}
+  button.vp-btn{width:34px;min-width:34px;height:34px;min-height:34px;}
+}
 </style>
 </head>
 <body>
@@ -1056,7 +1115,20 @@ document.getElementById('btnNuevoReporte').onclick = async ()=>{
   renderTab2();
 };
 
-function renderTab2(){
+const ICONO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+async function catalogoPorCodigo(){
+  const mapa = {};
+  (await idbGetAll('productos')).forEach(p=>{ mapa[p.codigo] = p; });
+  return mapa;
+}
+function miniImagenHTML(prod, nombre){
+  return (prod && prod.imagen)
+    ? `<img class="mini-img" src="${prod.imagen}" alt="${escapeHtml(nombre||'')}">`
+    : `<div class="mini-img mini-ph" aria-label="Sin imagen">${ICONO_IMG_SVG}</div>`;
+}
+
+async function renderTab2(){
+  const cat = await catalogoPorCodigo();
   const sin = document.getElementById('sinReporte');
   const activo = document.getElementById('reporteActivo');
   if(!reporteActivo){ sin.style.display='block'; activo.style.display='none'; return; }
@@ -1064,19 +1136,22 @@ function renderTab2(){
   document.getElementById('rNombre').textContent = reporteActivo.cliente
     ? reporteActivo.cliente
     : 'Reporte de venta N°'+reporteActivo.numeroConsecutivo;
-  document.getElementById('rUsuario').textContent = 'Usuario: ' + (reporteActivo.usuario || 'No identificado');
+  const elUsuario = document.getElementById('rUsuario');
+  if(elUsuario) elUsuario.textContent = 'Usuario: ' + (reporteActivo.usuario || 'No identificado');
   const lista = document.getElementById('listaProductos');
   if(reporteActivo.productos.length===0){
     lista.innerHTML = '<div class="empty-state">Aún no hay productos en este reporte.</div>';
   } else {
     lista.innerHTML = reporteActivo.productos.map(p=>`
-      <div class="producto-line">
-        <div class="info">
-          <div class="nombre">${escapeHtml(p.nombre)}</div>
-          <div class="detalle">${p.cantidad} (${escapeHtml(p.unidadMedida)})&nbsp;&nbsp;x&nbsp;&nbsp;${money(p.precio)}</div>
+      <div class="rp-ficha" title="${escapeHtml(p.nombre)}">
+        ${miniImagenHTML(cat[p.codigo], p.nombre)}
+        <div class="rp-info">
+          <div class="rp-cod">${escapeHtml(p.codigo)}</div>
+          <div class="rp-det">${escapeHtml(p.unidadMedida)} · ${money(p.precio)}</div>
         </div>
-        <div class="subtotal">${money(p.subtotal)}</div>
-        <button class="link-danger" style="color:var(--danger)" onclick="eliminarLinea('${p.idLinea}')">✕</button>
+        <div class="rp-dato"><small>Cantidad</small><b>${p.cantidad}</b></div>
+        <div class="rp-dato"><small>Importe</small><b>${money(p.subtotal)}</b></div>
+        <button class="link-danger" style="color:var(--danger)" onclick="eliminarLinea('${p.idLinea}')" aria-label="Quitar del reporte">✕</button>
       </div>`).join('');
   }
   document.getElementById('rTotal').textContent = 'Total: '+money(reporteActivo.totalReporte);
@@ -1130,6 +1205,39 @@ function renderizarVentaHTML(r){
   </article>`;
 }
 
+function renderizarVentaDiaHTML(r, cat){
+  const nombre = r.cliente ? r.cliente : 'Reporte de venta N°'+r.numeroConsecutivo;
+  const ms = r.horaCierre || r.horaInicio;
+  const hora = ms ? new Date(ms).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false}) : '';
+  const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto'};
+  const pagoTexto = etiquetasPago[r.metodoPago] || '';
+  const usuario = r.usuario || 'No identificado';
+  const lineas = (r.productos||[]).map(p=>`
+    <div class="vd-linea">
+      ${miniImagenHTML(cat[p.codigo], p.nombre)}
+      <div class="vd-info">
+        <div class="vd-nom"><b>${escapeHtml(p.codigo)}</b> · ${escapeHtml(p.nombre)}</div>
+        <div class="vd-uni">${escapeHtml(p.unidadMedida)}</div>
+      </div>
+      <div class="vd-dato"><small>Cantidad</small><b>${p.cantidad}</b></div>
+      <div class="vd-dato"><small>Precio</small><b>${money(p.precio)}</b></div>
+      <div class="vd-dato vd-imp"><small>Importe</small><b>${money(p.subtotal)}</b></div>
+    </div>`).join('');
+  const extraMixto = r.metodoPago==='mixto'
+    ? `<div class="vd-extra">Efectivo: ${money(r.pagoEfectivo)} | Transferencia: ${money(r.pagoTransferencia)}</div>` : '';
+  const extraTransf = r.numeroTransferencia
+    ? `<div class="vd-extra">N.º transferencia: ${escapeHtml(r.numeroTransferencia)}</div>` : '';
+  return `<article class="vd-venta">
+    <div class="vd-cab">
+      <b class="vd-titulo">${escapeHtml(nombre)}</b>
+      <span class="vd-meta">Hora: ${hora} · Usuario: ${escapeHtml(usuario)}${pagoTexto?' · '+pagoTexto:''}</span>
+    </div>
+    <div class="vd-lineas">${lineas}</div>
+    ${extraMixto}${extraTransf}
+    <div class="vd-pie"><span>Total</span><b>${money(r.totalReporte)}</b></div>
+  </article>`;
+}
+
 function activarSeleccionVentas(contenedor){
   contenedor.querySelectorAll('.venta-resumen').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -1151,8 +1259,8 @@ async function renderListaVentas(){
     cont.innerHTML = '<div class="empty-state">Aún no hay ventas cerradas hoy.</div>';
     return;
   }
-  cont.innerHTML = cerradosHoy.map(renderizarVentaHTML).join('');
-  activarSeleccionVentas(cont);
+  const cat = await catalogoPorCodigo();
+  cont.innerHTML = cerradosHoy.map(r=>renderizarVentaDiaHTML(r, cat)).join('');
 }
 
 function escapeHtml(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -1217,89 +1325,100 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
 document.getElementById('btnEscanear').onclick = abrirEscaner;
 
 document.getElementById('btnAgregarManual').onclick = async ()=>{
-  const productos = await idbGetAll('productos');
+  if(!reporteActivo) return;
+  await asegurarJornada();
+  const productos = (await idbGetAll('productos')).sort((x,y)=>String(x.nombre).localeCompare(String(y.nombre),'es'));
   const unidades = await idbGetAll('unidades');
   const unidadPorCodigo = {}; unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
-  let productoSeleccionado = null;
+  const mapa = {}, disp = {}, sel = {};
+  productos.forEach(p=>{
+    mapa[p.codigo] = p;
+    const enReporte = reporteActivo.productos.filter(l=>l.codigo===p.codigo).reduce((t,l)=>t+l.cantidad,0);
+    disp[p.codigo] = r2(existenciaActual(p) - enReporte);
+  });
 
   const overlay = document.createElement('div');
   overlay.className='modal-overlay';
-  overlay.innerHTML = `<div class="modal modal-light">
+  const fichas = productos.map(p=>{
+    const agotado = disp[p.codigo] <= 0;
+    const img = p.imagen
+      ? `<img src="${p.imagen}" alt="${escapeHtml(p.nombre)}">`
+      : `<span class="vp-ph">${ICONO_IMG_SVG}</span>`;
+    return `<div class="vp-ficha${agotado?' vp-agotado':''}" data-codigo="${escapeHtml(p.codigo)}">
+      <button type="button" class="vp-img" data-act="img" aria-label="Agregar una unidad de ${escapeHtml(p.nombre)}">${img}<span class="vp-badge" hidden>0</span></button>
+      <div class="vp-info"><div class="vp-cod">${escapeHtml(p.codigo)}</div><div class="vp-nom">${escapeHtml(p.nombre)}</div></div>
+      <div class="vp-disp"><small>Disponible</small><b>${disp[p.codigo]}</b></div>
+      <div class="vp-ctrl">
+        <button type="button" class="vp-btn" data-act="menos" aria-label="Quitar una unidad">−</button>
+        <span class="vp-cant">0</span>
+        <button type="button" class="vp-btn" data-act="mas" aria-label="Agregar una unidad">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  overlay.innerHTML = `<div class="modal modal-light vp-modal">
     <h3>Agregar producto</h3>
-    <div class="field" style="position:relative;">
-      <label>Producto</label>
-      <input type="text" id="mNombre" placeholder="Escribe para buscar..." autocomplete="off">
-      <div id="mSugerencias" class="sugerencias-lista"></div>
-    </div>
-    <div class="field"><label>Código</label><input type="text" id="mCodigo" disabled></div>
-    <div class="field"><label>Unidad de medida</label><input type="text" id="mUnidad" disabled></div>
-    <div class="field"><label>Precio</label><input type="number" id="mPrecio" step="0.01" min="0" disabled></div>
-    <div class="field"><label>Cantidad</label><input type="number" id="mCantidad" value="1" min="0.01" step="0.01"></div>
-    <div class="row">
+    <div class="vp-lista">${productos.length ? fichas : '<div class="empty-state">No hay productos en el catálogo.</div>'}</div>
+    <div class="row vp-pie">
       <button class="secondary" id="btnCancelarManual">Cancelar</button>
-      <button class="primary" id="btnConfirmarManual">Agregar</button>
+      <button class="primary" id="btnConfirmarManual">Terminar</button>
     </div>
   </div>`;
   document.body.appendChild(overlay);
 
-  const inputNombre = document.getElementById('mNombre');
-  const sugerenciasDiv = document.getElementById('mSugerencias');
-
-  function limpiarSeleccion(){
-    productoSeleccionado = null;
-    document.getElementById('mCodigo').value = '';
-    document.getElementById('mUnidad').value = '';
-    document.getElementById('mPrecio').value = '';
+  function pintar(codigo){
+    const f = overlay.querySelector('.vp-ficha[data-codigo="'+CSS.escape(codigo)+'"]');
+    if(!f) return;
+    const q = sel[codigo] || 0;
+    f.querySelector('.vp-cant').textContent = q;
+    const badge = f.querySelector('.vp-badge');
+    badge.textContent = q;
+    badge.hidden = q <= 0;
+    f.classList.toggle('vp-sel', q > 0);
   }
 
-  function mostrarSugerencias(filtro){
-    const texto = filtro.trim().toLowerCase();
-    const coincidencias = texto
-      ? productos.filter(p=>p.nombre.toLowerCase().includes(texto)).slice(0,8)
-      : productos;
-    if(coincidencias.length===0){
-      sugerenciasDiv.innerHTML = '<div class="sugerencia-item">Sin coincidencias</div>';
-      sugerenciasDiv.style.display='block';
-      return;
+  function cambiar(codigo, delta){
+    const p = mapa[codigo]; if(!p) return;
+    const actual = sel[codigo] || 0;
+    if(delta < 0 && actual <= 0) return;
+    const nuevo = r2(actual + delta);
+    if(delta > 0){
+      if(p.precio==null){ toast('Este producto no tiene precio definido en el catálogo. Agrégalo en Ajustes.', 'error'); return; }
+      if(disp[codigo] <= 0){ toast('Producto agotado: '+p.nombre+'. No hay existencias para vender.', 'error'); return; }
+      if(nuevo > disp[codigo] + 0.001){ toast('Existencia insuficiente de '+p.nombre+'. Disponible: '+disp[codigo], 'error'); return; }
     }
-    sugerenciasDiv.innerHTML = coincidencias.map(p=>`<div class="sugerencia-item" data-codigo="${escapeHtml(p.codigo)}">${escapeHtml(p.nombre)}</div>`).join('');
-    sugerenciasDiv.style.display='block';
-    sugerenciasDiv.querySelectorAll('.sugerencia-item[data-codigo]').forEach(el=>{
-      el.onclick = ()=>{
-        const p = productos.find(pp=>pp.codigo===el.dataset.codigo);
-        productoSeleccionado = p;
-        inputNombre.value = p.nombre;
-        document.getElementById('mCodigo').value = p.codigo;
-        const u = unidadPorCodigo[p.unidadCodigo];
-        document.getElementById('mUnidad').value = u? (u.nombre+' ('+u.abreviatura+')') : '';
-        document.getElementById('mPrecio').value = p.precio!=null? p.precio : '';
-        sugerenciasDiv.innerHTML=''; sugerenciasDiv.style.display='none';
-      };
-    });
+    if(nuevo <= 0) delete sel[codigo]; else sel[codigo] = nuevo;
+    pintar(codigo);
   }
 
-  inputNombre.oninput = ()=>{ limpiarSeleccion(); mostrarSugerencias(inputNombre.value); };
-  inputNombre.onfocus = ()=>{ mostrarSugerencias(inputNombre.value); };
+  overlay.querySelector('.vp-lista').addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    const codigo = btn.closest('.vp-ficha').dataset.codigo;
+    const act = btn.dataset.act;
+    cambiar(codigo, act==='menos' ? -1 : 1);
+  });
 
   document.getElementById('btnCancelarManual').onclick = ()=>overlay.remove();
   document.getElementById('btnConfirmarManual').onclick = async ()=>{
-    if(!productoSeleccionado){ toast('Selecciona un producto de la lista.', 'error'); return; }
-    const precio = parseFloat(document.getElementById('mPrecio').value);
-    const cantidad = parseFloat(document.getElementById('mCantidad').value);
-    if(isNaN(precio) || precio<0){ toast('Precio inválido.', 'error'); return; }
-    if(isNaN(cantidad) || cantidad<=0){ toast('Cantidad inválida.', 'error'); return; }
-    if(!(await validarExistencia(productoSeleccionado.codigo, productoSeleccionado.nombre, cantidad))) return;
-    const u = unidadPorCodigo[productoSeleccionado.unidadCodigo];
-    const unidadMedida = u? u.nombre : '';
-    const linea = {
-      idLinea: uid(), codigo:productoSeleccionado.codigo, nombre:productoSeleccionado.nombre,
-      unidadMedida, precio, costo:productoSeleccionado.costo!=null?productoSeleccionado.costo:null, cantidad, subtotal: +(precio*cantidad).toFixed(2)
-    };
-    reporteActivo.productos.push(linea);
-    reporteActivo.totalReporte = reporteActivo.productos.reduce((s,p)=>s+p.subtotal,0);
+    const codigos = productos.map(p=>p.codigo).filter(c=>sel[c] > 0);
+    if(codigos.length === 0){ toast('Selecciona al menos un producto.', 'warning'); return; }
+    for(const codigo of codigos){
+      const p = mapa[codigo];
+      if(!(await validarExistencia(codigo, p.nombre, sel[codigo]))) return;
+    }
+    for(const codigo of codigos){
+      const p = mapa[codigo];
+      const u = unidadPorCodigo[p.unidadCodigo];
+      const cantidad = sel[codigo];
+      reporteActivo.productos.push({
+        idLinea: uid(), codigo:p.codigo, nombre:p.nombre, unidadMedida: u ? u.nombre : '',
+        precio:p.precio, costo:p.costo!=null?p.costo:null, cantidad, subtotal: +(p.precio*cantidad).toFixed(2)
+      });
+    }
+    reporteActivo.totalReporte = reporteActivo.productos.reduce((t,l)=>t+l.subtotal,0);
     await guardarReporteActivo();
-    renderTab2();
     overlay.remove();
+    renderTab2();
   };
 };
 
