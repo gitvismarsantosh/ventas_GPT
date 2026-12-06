@@ -557,6 +557,52 @@ button.btn-cuad{width:42px;min-height:42px;height:42px;padding:0;flex:none;displ
   .dlg-btn{padding:6px 14px;font-size:13px;}
   .toast{font-size:12px;padding:8px 14px;}
 }
+
+/* Ajuste general de densidad visual para tablet: controles proporcionados y mejor uso del área útil. */
+@media (min-width:761px) and (orientation:landscape){
+  body{font-size:13px;}
+  header{height:54px;padding:0 18px;}
+  main{padding:14px 16px 16px;}
+  nav.tabbar{padding:14px 8px;}
+  nav.tabbar button{min-height:42px;padding:8px 9px;font-size:12px;}
+  .card{padding:14px 15px;margin-bottom:12px;border-radius:9px;}
+  .card h2{font-size:15px;margin-bottom:10px;}
+  .card h3{font-size:13px;}
+  button.primary,button.secondary,button.danger{min-height:36px;padding:7px 11px;font-size:12px;}
+  input[type=text],input[type=number],input[type=password],input[type=file],select,textarea{min-height:36px;padding:7px 9px;font-size:13px;}
+  label{font-size:11px;}
+  .field{margin-bottom:10px;}
+  .row{gap:8px;}
+  .total-final{font-size:19px;margin-top:10px;padding-top:10px;}
+  #tab2.active{gap:0 14px;}
+}
+.acciones-incorporar{justify-content:flex-start!important;align-items:center;gap:8px!important;}
+.btn-incorporar{width:68px!important;height:62px!important;min-height:62px!important;padding:5px!important;flex:0 0 68px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px!important;line-height:1.1;}
+.btn-incorporar-qr{font-weight:750;}
+.incorporar-icono{font-size:24px;line-height:25px;}
+.reporte-usuario{margin:-5px 0 9px;color:var(--muted-dark);font-size:11px;font-weight:600;}
+.venta-cerrada{display:block;margin:0 0 7px;padding:0;background:#fff;border:1px solid var(--border-light);border-radius:8px;overflow:hidden;}
+.venta-resumen{width:100%;min-height:52px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#fff;border:0;color:var(--text-dark);cursor:pointer;font-family:inherit;}
+.venta-resumen-principal{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.venta-resumen-principal b{font-size:12px;}
+.venta-resumen-principal small{font-size:10px;color:var(--muted-dark);line-height:1.3;}
+.venta-resumen-total{flex:none;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;white-space:nowrap;}
+.venta-flecha{font-size:17px;transition:transform .15s;}
+.venta-resumen[aria-expanded="true"] .venta-flecha{transform:rotate(180deg);}
+.venta-cerrada.seleccionada{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);}
+.venta-detalle{padding:8px 10px 9px;border-top:1px solid var(--border-light);}
+.venta-detalle-usuario{font-size:10px;font-weight:600;margin-bottom:5px;color:var(--muted-dark);}
+.venta-producto-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:4px 0;border-bottom:1px solid var(--border-light);}
+.venta-producto-line strong{white-space:nowrap;}
+.venta-extra{font-weight:700;}
+#listaVentasCompletadas{display:flex;flex-direction:column;gap:2px;}
+@media (max-width:760px),(orientation:portrait){
+  .btn-incorporar{width:62px!important;height:58px!important;min-height:58px!important;flex-basis:62px!important;}
+  .venta-resumen{min-height:50px;padding:7px 8px;}
+  .venta-resumen-principal b{font-size:12px;}
+  .venta-resumen-principal small{font-size:9px;}
+}
+
 </style>
 </head>
 <body>
@@ -630,9 +676,9 @@ button.btn-cuad{width:42px;min-height:42px;height:42px;padding:0;flex:none;displ
 
     <div id="reporteActivo" class="card cinta i-cart" style="display:none">
       <h2 id="rNombre">Reporte de venta</h2>
-      <div class="row" style="margin-bottom:12px">
-        <button class="primary" id="btnEscanear" style="padding:6px 14px">Escanear producto</button>
-        <button class="secondary" id="btnAgregarManual" style="padding:6px 14px">Agregar manualmente</button>
+      <div class="row acciones-incorporar" style="margin-bottom:12px">
+        <button class="primary btn-incorporar btn-incorporar-qr" id="btnEscanear" aria-label="Escanear código QR"><span class="incorporar-icono" aria-hidden="true">▦</span><span>QR</span></button>
+        <button class="secondary btn-incorporar" id="btnAgregarManual">Manual</button>
       </div>
       <div id="listaProductos"><div class="empty-state">Aún no hay productos en este reporte.</div></div>
       <div class="total-final" id="rTotal">Total: $0.00</div>
@@ -996,8 +1042,11 @@ document.getElementById('btnNuevoReporte').onclick = async ()=>{
   if(datos===null) return;
   const fecha = todayStr();
   const numero = await siguienteConsecutivo(fecha);
+  const sesionVenta = await obtenerSesion();
   const nuevo = {
     numeroConsecutivo:numero, fecha, cliente: datos.cliente.trim()? datos.cliente.trim(): null,
+    usuario: sesionVenta ? sesionVenta.usuario : 'No identificado',
+    rolUsuario: sesionVenta ? sesionVenta.rol : '',
     metodoPago: datos.metodoPago,
     estado:'en_curso', horaInicio:Date.now(), horaCierre:null, productos:[], totalReporte:0
   };
@@ -1015,6 +1064,7 @@ function renderTab2(){
   document.getElementById('rNombre').textContent = reporteActivo.cliente
     ? reporteActivo.cliente
     : 'Reporte de venta N°'+reporteActivo.numeroConsecutivo;
+  document.getElementById('rUsuario').textContent = 'Usuario: ' + (reporteActivo.usuario || 'No identificado');
   const lista = document.getElementById('listaProductos');
   if(reporteActivo.productos.length===0){
     lista.innerHTML = '<div class="empty-state">Aún no hay productos en este reporte.</div>';
@@ -1050,28 +1100,46 @@ function renderTab2(){
 
 function renderizarVentaHTML(r){
   const nombre = r.cliente ? r.cliente : 'Reporte de venta N°'+r.numeroConsecutivo;
-  const hora = new Date(r.horaCierre).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+  const hora = r.horaCierre ? new Date(r.horaCierre).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}) : '';
   const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto'};
   const pagoTexto = etiquetasPago[r.metodoPago] || '';
-  const productosHtml = r.productos.map(p=>`
+  const productosHtml = (r.productos||[]).map(p=>`
     <div class="venta-producto-line">
       <span>${p.cantidad} - ${escapeHtml(p.nombre)} (${escapeHtml(p.unidadMedida)})&nbsp;&nbsp;x&nbsp;&nbsp;${money(p.precio)}</span>
-      <span>${money(p.subtotal)}</span>
+      <strong>${money(p.subtotal)}</strong>
     </div>`).join('');
   const detalleMixto = r.metodoPago==='mixto'
-    ? `<div class="venta-producto-line" style="font-size:11px; margin-top:4px; font-weight:700;">
-        <span>Efect.: ${money(r.pagoEfectivo)} | Transf.: ${money(r.pagoTransferencia)}</span>
-      </div>`
-    : '';
+    ? `<div class="venta-producto-line venta-extra"><span>Efectivo: ${money(r.pagoEfectivo)} | Transferencia: ${money(r.pagoTransferencia)}</span></div>` : '';
   const detalleNumTransferencia = r.numeroTransferencia
-    ? `<div class="venta-producto-line" style="font-size:11px; margin-top:4px; font-weight:700;">
-        <span>N° Transferencia: ${escapeHtml(r.numeroTransferencia)}</span>
-      </div>`
-    : '';
-  return `<div class="venta-cerrada">
-    <div class="top-item"><span>${escapeHtml(nombre)} · ${hora}${pagoTexto? ' | '+pagoTexto : ''}</span><span>${money(r.totalReporte)}</span></div>
-    <div class="venta-productos">${productosHtml}${detalleMixto}${detalleNumTransferencia}</div>
-  </div>`;
+    ? `<div class="venta-producto-line venta-extra"><span>N.º transferencia: ${escapeHtml(r.numeroTransferencia)}</span></div>` : '';
+  const usuario = r.usuario || 'No identificado';
+  const ventaId = String(r.id != null ? r.id : (r.fecha+'-'+r.numeroConsecutivo));
+  const detalleId = 'detalleVenta-'+ventaId.replace(/[^a-zA-Z0-9_-]/g,'');
+  return `<article class="venta-cerrada" data-venta-id="${escapeHtml(ventaId)}">
+    <button type="button" class="venta-resumen" aria-expanded="false" aria-controls="${detalleId}">
+      <span class="venta-resumen-principal">
+        <b>${escapeHtml(nombre)}</b>
+        <small>${escapeHtml(r.fecha||'')} · ${hora}${pagoTexto?' · '+pagoTexto:''} · Usuario: ${escapeHtml(usuario)}</small>
+      </span>
+      <span class="venta-resumen-total">${money(r.totalReporte)} <span class="venta-flecha" aria-hidden="true">⌄</span></span>
+    </button>
+    <div class="venta-detalle" id="${detalleId}" hidden>
+      <div class="venta-detalle-usuario">Usuario que realizó la operación: <b>${escapeHtml(usuario)}</b></div>
+      ${productosHtml}${detalleMixto}${detalleNumTransferencia}
+    </div>
+  </article>`;
+}
+
+function activarSeleccionVentas(contenedor){
+  contenedor.querySelectorAll('.venta-resumen').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const detalle = document.getElementById(btn.getAttribute('aria-controls'));
+      const abrir = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(abrir));
+      detalle.hidden = !abrir;
+      btn.closest('.venta-cerrada').classList.toggle('seleccionada', abrir);
+    });
+  });
 }
 
 async function renderListaVentas(){
@@ -1084,6 +1152,7 @@ async function renderListaVentas(){
     return;
   }
   cont.innerHTML = cerradosHoy.map(renderizarVentaHTML).join('');
+  activarSeleccionVentas(cont);
 }
 
 function escapeHtml(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -1477,6 +1546,7 @@ function renderVentaPorDiaActual(){
   const fecha = historicoFechas[historicoIndice];
   const ventasDelDia = historicoVentasPorFecha[fecha].sort((a,b)=>b.horaCierre-a.horaCierre);
   cont.innerHTML = `<div style="text-align:center;font-size:12px;color:var(--muted-dark);margin-bottom:6px;">${fecha}</div>` + ventasDelDia.map(renderizarVentaHTML).join('');
+  activarSeleccionVentas(cont);
   contador.textContent = (historicoIndice+1) + ' / ' + historicoFechas.length;
 }
 
