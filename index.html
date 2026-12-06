@@ -466,6 +466,97 @@ button.img-quitar{position:absolute;top:-8px;right:-8px;width:22px;height:22px;m
 .cat-fila select{flex:1;min-width:0;}
 button.btn-cuad{width:42px;min-height:42px;height:42px;padding:0;flex:none;display:block;text-align:center;font-size:24px;font-weight:700;line-height:38px;}
 
+
+/* =========================================================
+   AJUSTE DE TAMAÑOS · elementos más compactos
+   Solo cambia dimensiones (alturas, espacios, letras e iconos); no toca la lógica.
+   ========================================================= */
+#btnAgregarProducto{width:auto;align-self:flex-start;min-height:32px;padding:5px 14px;font-size:12px;}
+@media (min-width:761px) and (orientation:landscape){
+  /* Estructura general */
+  header{left:150px;height:54px;padding:0 22px;}
+  header h1{font-size:15px;}
+  header .fecha{font-size:12px;}
+  main{top:54px;left:150px;padding:16px 22px 18px;}
+  nav.tabbar{width:150px;padding:16px 10px;gap:5px;}
+  nav.tabbar::before{padding:4px 10px 16px;font-size:12.5px;letter-spacing:1px;}
+  nav.tabbar button{flex:0 0 42px;min-height:42px;padding:0 11px;gap:10px;font-size:13px;border-radius:8px;}
+  nav.tabbar .icon{width:18px;height:18px;flex:0 0 18px;}
+  nav.tabbar .icon svg{width:18px;height:18px;}
+  /* Tarjetas y textos */
+  .card,.card.cv1,.card.cinta{margin:0 0 12px;padding:14px 16px;border-radius:10px;}
+  .card h2{margin:0 0 10px;font-size:13px;}
+  .card.cv1 h2,.card.cinta h2{margin:0 0 9px;font-size:11px;}
+  .card.cv1 .stat-big,.stat-big{font-size:24px;}
+  #inicioTarjetas .card.cv1:first-child .stat-big{font-size:27px;}
+  #tab3 .stat-big{font-size:20px;}
+  .stat-label{font-size:11px;}
+  .top-item{font-size:12px;padding:7px 0;}
+  .card.cv1 .empty-state,.empty-state{font-size:12px;padding:12px 8px;}
+  .inicio-top{margin:0 0 14px;gap:12px;}
+  .inicio-top .negocio-nombre{font-size:15px;}
+  .ub-nombre{font-size:12px;}
+  .ub-rol{font-size:10px;}
+  .ub-salir{font-size:11px;}
+  #inicioTarjetas[style=""]{gap:0 12px;}
+  #inicioTarjetas > .card.cv1{margin:0 0 12px;}
+  /* Botones y campos */
+  button.primary,button.btn-premium{min-height:36px;padding:7px 14px;font-size:13px;}
+  button.btn-premium.principal{min-height:34px;padding:6px 8px;font-size:12px;}
+  button.secondary,button.danger{min-height:34px;padding:6px 12px;font-size:12px;}
+  input[type=text],input[type=number],input[type=password],input[type=file],select,textarea{min-height:36px;padding:7px 10px;font-size:13px;}
+  label{font-size:11px;}
+  .field{margin-bottom:10px;}
+  .row{gap:8px;}
+  #cardAcceso,#tab1 .cardAcceso{max-width:440px;margin:24px auto 0;}
+  #cardAcceso .acceso-fila label{width:56px;font-size:12px;}
+  #cardAcceso .acceso-fila input{font-size:13px;}
+  /* Venta */
+  #reporteActivo .row:first-of-type button{min-height:36px;}
+  #sinReporte p{font-size:13px!important;}
+  .producto-line{gap:10px;padding:8px 0;font-size:12px;}
+  .producto-line .nombre{font-size:13px;}
+  .producto-line .detalle{font-size:11px;}
+  .stock-cols{font-size:10px;}
+  .stock-cols b{font-size:12px;}
+  .total-final{margin-top:10px;padding-top:10px;font-size:19px;}
+  .venta-cerrada{padding:9px 0;}
+  .venta-cerrada .top-item{padding:8px;}
+  .venta-producto-line{font-size:11px;padding:3px 0;}
+  .sugerencia-item{padding:8px 10px;font-size:13px;}
+  /* Catálogo */
+  .producto-tarjeta{gap:10px;margin:0 0 8px;padding:8px 10px;}
+  .producto-imagen{width:44px;height:44px;flex:0 0 44px;}
+  .producto-imagen-vacia{font-size:20px;}
+  .producto-acciones{gap:5px;}
+  .producto-acciones button{min-height:28px;padding:4px 9px!important;font-size:11px!important;}
+  .btn-volver{margin-bottom:10px;}
+  #ajusteProductos>.card,#ajusteUnidades>.card{height:calc(100% - 44px);}
+  /* Ajustes */
+  #tab4 .ajustes-grid{gap:10px;margin-bottom:12px;}
+  .ajuste-icono{min-height:96px;padding:14px 10px;gap:8px;font-size:12px;border-radius:9px;}
+  .ajuste-icono::before{width:22px;height:22px;}
+  /* Análisis y Asesor */
+  .hallazgo-item{padding:10px 0;}
+  .hallazgo-categoria{font-size:10px;}
+  .hallazgo-texto{font-size:12px;}
+  .ipb-tabla{font-size:11px;}
+  .ipb-tabla th,.ipb-tabla td{padding:5px 7px;}
+  /* Ventanas y mensajes */
+  .modal-overlay{padding:18px;}
+  .modal,.modal-light{width:min(480px,calc(100vw - 48px));max-width:480px;padding:18px 20px;}
+  .modal h3,.modal-light h3{font-size:15px;margin-bottom:12px;}
+  .img-fila{margin-bottom:12px;}
+  button.btn-img{width:60px;height:60px;min-height:60px;padding:15px 0 0;}
+  button.btn-img svg{width:28px;height:28px;}
+  .img-prev{width:60px;height:60px;}
+  button.btn-cuad{width:36px;min-height:36px;height:36px;font-size:20px;line-height:32px;}
+  .dlg{max-width:380px;padding:14px 16px;}
+  .dlg-titulo{font-size:14px;}
+  .dlg-msg{font-size:13px;margin-bottom:12px;}
+  .dlg-btn{padding:6px 14px;font-size:13px;}
+  .toast{font-size:12px;padding:8px 14px;}
+}
 </style>
 </head>
 <body>
