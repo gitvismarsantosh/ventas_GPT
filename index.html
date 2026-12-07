@@ -310,7 +310,8 @@ nav.tabbar .icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke
 #inicioTarjetas[style=""]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;align-items:stretch;}
 #inicioTarjetas > .card.cv1{margin:0 0 16px;min-width:0;}
 #inicioTarjetas > .row{display:contents;}
-#inicioTarjetas > .card.cv1:nth-of-type(4){grid-column:span 2;}
+#inicioTarjetas > .card.datos-ventas{grid-column:1 / -1;}
+#inicioTarjetas > .card.mas-vendidos{grid-column:span 2;}
 #inicioTarjetas > .card.cv1:last-child{grid-column:span 1;}
 #inicioTarjetas .stat-big{font-variant-numeric:tabular-nums;}
 #inicioTarjetas .card.cv1:first-child .stat-big{font-size:32px;color:#1676C5;}
@@ -450,7 +451,7 @@ video{max-height:56vh;object-fit:contain;background:#0B1723;border-radius:8px;}
 }
 @media (max-width:420px){
   #inicioTarjetas[style=""]{grid-template-columns:1fr;}
-  #inicioTarjetas > .card.cv1:nth-of-type(4){grid-column:auto;}
+  #inicioTarjetas > .card.mas-vendidos,#inicioTarjetas > .card.datos-ventas{grid-column:auto;}
   .inicio-top .negocio-nombre{font-size:14px;}
   .row{gap:7px;}
 }
@@ -709,6 +710,54 @@ button.vp-cat.activo{background:#1676C5;color:#FFFFFF;border-color:#1676C5;}
 .vp-vacio[hidden]{display:none;}
 .modal.ev-modal .ev-pie{justify-content:center;gap:12px;}
 .modal.ev-modal .ev-pie > button{flex:0 0 auto;width:auto;min-width:96px;min-height:34px;padding:6px 22px;font-size:13px;}
+
+/* ===== Salir del sistema, barra inactiva sin usuario, acceso centrado ===== */
+nav.tabbar button.tab-salir{margin-top:6px;}
+nav.tabbar button.tab-salir.armado{background:#FDECEE;color:#C83D4B;}
+nav.tabbar button.inactiva{opacity:.4;cursor:default;pointer-events:none;}
+.pantalla-cerrada{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+.pc-caja{width:min(320px,calc(100vw - 48px));padding:22px 20px;text-align:center;background:#FFFFFF;border:1px solid var(--border);border-radius:11px;}
+.pc-caja h3{margin:0 0 6px;color:#18334D;font-size:16px;}
+.pc-caja p{margin:0 0 14px;color:#718398;font-size:13px;}
+.pc-caja button{width:auto;min-height:36px;padding:6px 18px;}
+
+#tab1.sin-sesion{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;}
+#tab1.sin-sesion .inicio-top{position:absolute;top:0;left:0;right:0;margin:0;}
+#tab1.sin-sesion #cardAcceso{width:min(320px,100%);max-width:320px;margin:0;padding:16px 18px;}
+#cardAcceso h2{margin-bottom:10px;}
+#cardAcceso .acceso-fila{margin-bottom:8px;}
+#cardAcceso .acceso-fila label{width:56px;font-size:12px;}
+#cardAcceso .acceso-fila input{min-height:34px;padding:5px 9px;font-size:13px;}
+#cardAcceso #btnEntrar{width:100%;min-height:36px;padding:6px 14px;margin-top:4px;font-size:13px;}
+
+/* ===== Inicio: Datos de ventas y Más vendidos ===== */
+.dv-grid{display:grid;grid-template-columns:1.15fr .85fr 1.6fr;align-items:stretch;}
+.dv-bloque{min-width:0;padding:0 22px;border-left:1px solid var(--border-light);}
+.dv-bloque:first-child{padding-left:0;border-left:0;}
+.dv-bloque:last-child{padding-right:0;}
+.dv-rotulo{margin:0 0 8px;color:#60758A;font-size:11px;font-weight:700;letter-spacing:.35px;text-transform:uppercase;}
+#inicioTarjetas .dv-total .stat-big{font-size:32px;color:#1676C5;}
+#inicioTarjetas .dv-reportes .stat-big{font-size:32px;color:#173B5B;}
+.dv-pagos .top-item{padding:5px 0;font-size:12px;}
+.dv-pagos .top-item:first-child{padding-top:0;}
+
+.mv-ficha{display:grid;grid-template-columns:24px 46px minmax(0,1.5fr) repeat(3,minmax(70px,.6fr));align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;}
+.mv-ficha:last-child{margin-bottom:0;}
+.mv-rank{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#EAF4FE;color:#1676C5;font-size:11px;font-weight:700;}
+.mv-nom{color:#18334D;font-size:13px;font-weight:700;overflow-wrap:anywhere;}
+.mv-uni{color:#718398;font-size:11px;}
+.mv-dato{text-align:center;border-left:1px solid #E8EEF5;padding-left:8px;}
+.mv-dato small{display:block;color:#718398;font-size:10px;font-weight:600;}
+.mv-dato b{color:#18334D;font-size:14px;font-variant-numeric:tabular-nums;}
+.mv-pct b{color:#1676C5;}
+.mv-barra{display:block;height:4px;margin-top:4px;background:#E8EEF5;border-radius:2px;overflow:hidden;}
+.mv-barra i{display:block;height:100%;background:#59A9F5;border-radius:2px;}
+@media (max-width:760px), (orientation:portrait){
+  .dv-grid{grid-template-columns:1fr;}
+  .dv-bloque,.dv-bloque:first-child,.dv-bloque:last-child{padding:10px 0;border-left:0;border-top:1px solid var(--border-light);}
+  .dv-bloque:first-child{border-top:0;padding-top:0;}
+  .mv-ficha{grid-template-columns:24px 46px minmax(0,1fr) repeat(3,minmax(54px,auto));gap:6px;}
+}
 </style>
 </head>
 <body>
@@ -740,25 +789,28 @@ button.vp-cat.activo{background:#1676C5;color:#FFFFFF;border-color:#1676C5;}
       </div>
     </div>
     <div id="inicioTarjetas" style="display:none">
-    <div class="card cv1">
-      <h2>Total vendido hoy<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span></h2>
-      <div class="stat-big" id="t1-total">$0.00</div>
-    </div>
-    <div class="row" style="margin:34px 0 12px;">
-      <div class="card cv1">
-        <h2>Reportes cerrados<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span></h2>
-        <div class="stat-big" id="t1-reportes">0</div>
+    <div class="card cv1 datos-ventas">
+      <h2>Datos de ventas</h2>
+      <div class="dv-grid">
+        <div class="dv-bloque dv-total">
+          <div class="dv-rotulo">Total vendido hoy</div>
+          <div class="stat-big" id="t1-total">$0.00</div>
+        </div>
+        <div class="dv-bloque dv-reportes">
+          <div class="dv-rotulo">Reportes cerrados</div>
+          <div class="stat-big" id="t1-reportes">0</div>
+        </div>
+        <div class="dv-bloque dv-pagos">
+          <div class="dv-rotulo">Pagos por tipo</div>
+          <div id="t1-pagos">
+            <div class="top-item"><span>Transferencia:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
+            <div class="top-item"><span>Efectivo:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
+            <div class="top-item"><span>Mixto:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="card cv1">
-      <h2>Pagos por tipo<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span></h2>
-      <div id="t1-pagos">
-        <div class="top-item"><span>Transferencia:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
-        <div class="top-item"><span>Efectivo:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
-        <div class="top-item"><span>Mixto:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
-      </div>
-    </div>
-    <div class="card cv1">
+    <div class="card cv1 mas-vendidos">
       <h2>Más vendidos hoy (por cantidad)<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></h2>
       <div id="t1-top3"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
     </div>
@@ -776,7 +828,7 @@ button.vp-cat.activo{background:#1676C5;color:#FFFFFF;border-color:#1676C5;}
   <section id="tab2" class="tab-content">
     <div id="sinReporte" class="card cinta i-doc">
       <h2>Sin reporte activo</h2>
-      <p style="font-size:14px;color:var(--muted);margin-top:0">Crea un nuevo reporte de venta para empezar a escanear productos.</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:0">Crea un nuevo reporte de venta. Puedes agregar los productos manualmente o escaneando su código QR.</p>
       <button type="button" class="btn-nueva-venta" id="btnNuevoReporte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5l1.8 10h10.8l1.9-7.5H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M12.5 7.5v4 M10.5 9.5h4"/></svg><span>Nueva venta</span></button>
     </div>
 
@@ -954,6 +1006,7 @@ button.vp-cat.activo{background:#1676C5;color:#FFFFFF;border-color:#1676C5;}
   <button data-tab="3"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Análisis</button>
   <button data-tab="4"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ajustes</button>
   <button data-tab="5"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></span>Asesor</button>
+  <button type="button" class="tab-salir" id="btnSalirSistema" aria-label="Salir del sistema"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></span>Salir</button>
 </nav>
 
 <div id="toast" class="toast"></div>
@@ -1882,11 +1935,30 @@ async function renderTab1(){
     <div class="top-item"><span>Mixto:&nbsp;&nbsp;[${porMixto.length}]</span><span>${money(totalMixto)}</span></div>`;
 
   const top3 = document.getElementById('t1-top3');
-  if(!resumen || resumen.topProductos.length===0){
+  const conteo = {};
+  cerradosHoy.forEach(r=>(r.productos||[]).forEach(l=>{
+    const c = conteo[l.nombre] || (conteo[l.nombre] = {codigo:l.codigo, unidad:l.unidadMedida, cantidad:0});
+    c.cantidad += l.cantidad;
+  }));
+  const top = Object.entries(conteo).sort((x,y)=>y[1].cantidad-x[1].cantidad).slice(0,6);
+  if(top.length===0){
     top3.innerHTML = '<div class="empty-state">Aún no hay ventas cerradas hoy.</div>';
   } else {
-    top3.innerHTML = resumen.topProductos.map((p,i)=>`
-      <div class="top-item"><span>${i+1}. ${escapeHtml(p.nombre)}</span><span>${p.cantidad}</span></div>`).join('');
+    const cat = await catalogoPorCodigo();
+    top3.innerHTML = top.map(([nombre,d],i)=>{
+      const prod = cat[d.codigo];
+      const vendido = r2(d.cantidad);
+      const inicio = prod ? (prod.existenciaInicial||0) : null;
+      const pct = (inicio && inicio > 0) ? Math.round(vendido/inicio*1000)/10 : null;
+      return `<div class="mv-ficha">
+        <span class="mv-rank">${i+1}</span>
+        ${miniImagenHTML(prod, nombre)}
+        <div class="mv-info"><div class="mv-nom">${escapeHtml(nombre)}</div><div class="mv-uni">${escapeHtml(d.unidad||'')}</div></div>
+        <div class="mv-dato"><small>Vendido</small><b>${vendido}</b></div>
+        <div class="mv-dato"><small>Inicio del día</small><b>${inicio===null ? '—' : inicio}</b></div>
+        <div class="mv-dato mv-pct"><small>% del inicio</small><b>${pct===null ? '—' : pct+'%'}</b><span class="mv-barra"><i style="width:${pct===null?0:Math.min(100,pct)}%"></i></span></div>
+      </div>`;
+    }).join('');
   }
 }
 
@@ -2606,6 +2678,11 @@ async function renderAcceso(){
   document.getElementById('cardAcceso').style.display = ses ? 'none' : '';
   document.getElementById('inicioTarjetas').style.display = ses ? '' : 'none';
   document.querySelector('.inicio-top').classList.toggle('con-sesion', !!ses);
+  document.getElementById('tab1').classList.toggle('sin-sesion', !ses);
+  document.querySelectorAll('nav.tabbar button[data-tab]').forEach(b=>{
+    b.disabled = !ses;
+    b.classList.toggle('inactiva', !ses);
+  });
   if(ses){
     document.getElementById('ubNombre').textContent = ses.usuario;
     document.getElementById('ubRol').textContent = ROL_TEXTO[ses.rol] || ses.rol;
@@ -3065,10 +3142,33 @@ async function renderAsesor(){
     </div>`).join('');
 }
 
+/* ======================= SALIR DEL SISTEMA ======================= */
+let salirArmado = false, salirTemporizador = null;
+document.getElementById('btnSalirSistema').onclick = async ()=>{
+  const boton = document.getElementById('btnSalirSistema');
+  if(!salirArmado){
+    salirArmado = true;
+    boton.classList.add('armado');
+    toast('Para salir del sistema debes presionar dos veces.');
+    salirTemporizador = setTimeout(()=>{ salirArmado = false; boton.classList.remove('armado'); }, 3000);
+    return;
+  }
+  clearTimeout(salirTemporizador);
+  salirArmado = false; boton.classList.remove('armado');
+  await descartarVentasSinTerminar();
+  await idbDelete('config','sesion');
+  const pantalla = document.createElement('div');
+  pantalla.className = 'pantalla-cerrada';
+  pantalla.innerHTML = '<div class="pc-caja"><h3>Sistema cerrado</h3><p>Ya puedes cerrar la aplicación.</p><button type="button" class="secondary" id="btnVolverEntrar">Volver a entrar</button></div>';
+  document.body.appendChild(pantalla);
+  document.getElementById('btnVolverEntrar').onclick = ()=>location.reload();
+  setTimeout(()=>{ try{ window.close(); }catch(e){} }, 150);
+};
+
 /* ======================= NAVEGACIÓN DE PESTAÑAS ======================= */
-document.querySelectorAll('nav.tabbar button').forEach(btn=>{
+document.querySelectorAll('nav.tabbar button[data-tab]').forEach(btn=>{
   btn.onclick = async ()=>{
-    document.querySelectorAll('nav.tabbar button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('nav.tabbar button[data-tab]').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
     btn.classList.add('active');
     const n = btn.dataset.tab;
