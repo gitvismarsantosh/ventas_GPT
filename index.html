@@ -700,6 +700,15 @@ button.ev-agregar{min-height:32px;padding:4px 12px;font-size:12px;}
   .modal.ev-modal{width:calc(100vw - 24px);}
   .ev-linea{flex-wrap:wrap;}
 }
+
+/* ===== Filtro por categorías (Agregar producto) y botones de Editar venta ===== */
+.vp-cats{flex:0 0 auto;display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 8px;padding:8px;background:#F3F8FD;border:1px solid #DCE6F0;border-radius:9px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+button.vp-cat{flex:0 0 auto;width:auto;min-height:32px;padding:4px 14px;margin:0;background:#FFFFFF;color:#1676C5;border:1px solid #59A9F5;border-radius:16px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:none;}
+button.vp-cat.activo{background:#1676C5;color:#FFFFFF;border-color:#1676C5;}
+.vp-ficha.vp-oculta{display:none;}
+.vp-vacio[hidden]{display:none;}
+.modal.ev-modal .ev-pie{justify-content:center;gap:12px;}
+.modal.ev-modal .ev-pie > button{flex:0 0 auto;width:auto;min-width:96px;min-height:34px;padding:6px 22px;font-size:13px;}
 </style>
 </head>
 <body>
@@ -1083,6 +1092,16 @@ async function siguienteConsecutivo(fecha){
   if(cfg && cfg.valor.fecha === fecha) n = cfg.valor.numero + 1;
   await idbPut('config',{clave:'ultimoConsecutivo', valor:{fecha, numero:n}});
   return n;
+}
+
+// Regla: toda operación de venta sin completar (reporte en curso) se descarta al abrir la app y al cerrar sesión.
+async function descartarVentasSinTerminar(){
+  let descartadas = 0;
+  for(const r of await idbGetAll('reportes')){
+    if(r.estado==='en_curso'){ await idbDelete('reportes', r.id); descartadas++; }
+  }
+  reporteActivo = null;
+  return descartadas;
 }
 
 async function cargarReporteActivo(){
@@ -1567,7 +1586,7 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
     }
     reporteActivo.numeroTransferencia = numTransf;
   }
-  if(!(await confirmar('¿Finalizar y guardar esta venta? No podrá modificarse después.'))) return;
+  if(!(await confirmar('Está a punto de terminar la venta. ¿Desea continuar? Después podrá modificar los datos de la venta si lo desea.'))) return;
   reporteActivo.estado='cerrado';
   reporteActivo.horaCierre=Date.now();
   await guardarReporteActivo();
@@ -1598,12 +1617,21 @@ async function abrirSelectorProductos(opc){
 
   const overlay = document.createElement('div');
   overlay.className='modal-overlay';
+  // Categorías: las del catálogo más las que usen los productos
+  const categorias = [];
+  const vistas = new Set();
+  [...(await obtenerCategorias()), ...productos.map(p=>p.categoria||'')].forEach(c=>{
+    const t = String(c||'').trim(); if(!t || vistas.has(t.toLowerCase())) return;
+    vistas.add(t.toLowerCase()); categorias.push(t);
+  });
+  const botonesCat = '<button type="button" class="vp-cat activo" data-cat="">Todos</button>' +
+    categorias.map(c=>`<button type="button" class="vp-cat" data-cat="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</button>`).join('');
   const fichas = productos.map(p=>{
     const agotado = disp[p.codigo] <= 0;
     const img = p.imagen
       ? `<img src="${p.imagen}" alt="${escapeHtml(p.nombre)}">`
       : `<span class="vp-ph">${ICONO_IMG_SVG}</span>`;
-    return `<div class="vp-ficha${agotado?' vp-agotado':''}" data-codigo="${escapeHtml(p.codigo)}">
+    return `<div class="vp-ficha${agotado?' vp-agotado':''}" data-codigo="${escapeHtml(p.codigo)}" data-cat="${escapeHtml(String(p.categoria||'').trim().toLowerCase())}">
       <button type="button" class="vp-img" data-act="img" aria-label="Agregar una unidad de ${escapeHtml(p.nombre)}">${img}<span class="vp-badge" hidden>0</span></button>
       <div class="vp-info"><div class="vp-cod">${escapeHtml(p.codigo)}</div><div class="vp-nom">${escapeHtml(p.nombre)}</div></div>
       <div class="vp-disp"><small>Disponible</small><b>${disp[p.codigo]}</b></div>
@@ -1616,7 +1644,8 @@ async function abrirSelectorProductos(opc){
   }).join('');
   overlay.innerHTML = `<div class="modal modal-light vp-modal">
     <h3>Agregar producto</h3>
-    <div class="vp-lista">${productos.length ? fichas : '<div class="empty-state">No hay productos en el catálogo.</div>'}</div>
+    <div class="vp-cats" id="vpCats">${botonesCat}</div>
+    <div class="vp-lista">${productos.length ? fichas : '<div class="empty-state">No hay productos en el catálogo.</div>'}<div class="empty-state vp-vacio" hidden>No hay productos en esta categoría.</div></div>
     <div class="row vp-pie">
       <button class="secondary" id="btnCancelarManual">Cancelar</button>
       <button class="primary" id="btnConfirmarManual">Terminar</button>
@@ -1648,6 +1677,21 @@ async function abrirSelectorProductos(opc){
     if(nuevo <= 0) delete sel[codigo]; else sel[codigo] = nuevo;
     pintar(codigo);
   }
+
+  overlay.querySelector('#vpCats').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.vp-cat'); if(!btn) return;
+    const cat = btn.dataset.cat;
+    overlay.querySelectorAll('.vp-cat').forEach(b=>b.classList.toggle('activo', b===btn));
+    let visibles = 0;
+    overlay.querySelectorAll('.vp-ficha').forEach(f=>{
+      const oculta = cat !== '' && f.dataset.cat !== cat;
+      f.classList.toggle('vp-oculta', oculta);
+      if(!oculta) visibles++;
+    });
+    const vacio = overlay.querySelector('.vp-vacio');
+    if(vacio) vacio.hidden = visibles > 0 || productos.length === 0;
+    overlay.querySelector('.vp-lista').scrollTop = 0;
+  });
 
   overlay.querySelector('.vp-lista').addEventListener('click', (e)=>{
     const btn = e.target.closest('[data-act]');
@@ -2587,9 +2631,11 @@ document.getElementById('btnEntrar').onclick = async ()=>{
   toast('Sesión iniciada: '+user.usuario);
 };
 document.getElementById('btnSalir').onclick = async ()=>{
+  const descartadas = await descartarVentasSinTerminar();
   await idbDelete('config','sesion');
+  renderTab2();
   await renderAcceso();
-  toast('Sesión cerrada.');
+  toast(descartadas ? 'Sesión cerrada. La venta sin terminar fue descartada.' : 'Sesión cerrada.');
 };
 document.getElementById('btnCrearUsuario').onclick = async ()=>{
   const ses = await obtenerSesion();
@@ -3045,6 +3091,7 @@ document.querySelectorAll('nav.tabbar button').forEach(btn=>{
   await depurarDatosDePruebaUnaVez();
   await depurarDatosOperativosV2UnaVez();
   await asegurarJornada();
+  await descartarVentasSinTerminar();
   await cargarReporteActivo();
   await renderTab1();
   await renderListaVentas();
