@@ -758,12 +758,38 @@ nav.tabbar button.inactiva{opacity:.4;cursor:default;pointer-events:none;}
   .dv-bloque:first-child{border-top:0;padding-top:0;}
   .mv-ficha{grid-template-columns:24px 46px minmax(0,1fr) repeat(3,minmax(54px,auto));gap:6px;}
 }
+/* ===== Cambios 07/12: marca con icono y versión, Fin de jornada al final, scroll en Venta y Análisis, tarjetas de Ajustes ===== */
+nav.tabbar::before{content:none!important;display:none!important;}
+.marca{display:none;}
+@media (min-width:761px) and (orientation:landscape){
+  .marca{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:2px 4px 16px;}
+  .marca-ico{width:30px;height:30px;flex:0 0 30px;border-radius:7px;object-fit:cover;}
+  .marca-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15;}
+  .marca-nombre{color:#18334D;font-size:12px;font-weight:800;letter-spacing:.9px;white-space:nowrap;}
+  .marca-ver{margin-top:2px;color:#718398;font-size:10px;font-weight:600;white-space:nowrap;}
+}
+#inicioTarjetas > .card.cv1:last-child{grid-column:1 / -1;}
+#sinReporte{background:transparent;}
+.vd-linea .vd-dato:nth-last-child(2){margin-right:14px;}
+.vd-sep{flex:0 0 auto;align-self:center;color:#8BA0B4;font-size:14px;line-height:1;}
+@media (min-width:761px) and (orientation:landscape){
+  #tab2.active{grid-template-rows:minmax(0,1fr);}
+  #tab2 > .card.i-cal{align-self:stretch;min-height:0;display:flex;flex-direction:column;}
+  #tab2 > .card.i-cal h2{flex:0 0 auto;}
+  #tab2 > .card.i-cal #listaVentasCompletadas{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;}
+  #listaVentasCompletadas > *{flex:0 0 auto;}
+  #tab3.active{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;}
+}
+#tab4 .ajustes-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+#tab4 .ajuste-icono{flex:0 0 auto;width:auto;min-height:0;padding:10px 14px;gap:3px;white-space:nowrap;font-size:12px;}
+#tab4 .ajuste-icono::before{width:20px;height:20px;}
+#tab4 #cardCrearUsuario,#tab4 #ajusteDiagnostico{width:fit-content;max-width:100%;padding:12px 14px;}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Ventas QR v. 1.0.0</h1>
+  <h1 id="headerNegocio">TCP La Gloria de Dios</h1>
   <span class="fecha" id="fechaHoy"></span>
 </header>
 
@@ -773,7 +799,6 @@ nav.tabbar button.inactiva{opacity:.4;cursor:default;pointer-events:none;}
   <section id="tab1" class="tab-content active">
     <div class="inicio-top">
       <div class="inicio-lado"></div>
-      <div class="negocio-nombre">TCP La Gloria de Dios</div>
       <div class="inicio-lado inicio-user" id="userBox">
         <div class="ub-nombre" id="ubNombre"></div>
         <div class="ub-rol" id="ubRol"></div>
@@ -1001,6 +1026,7 @@ nav.tabbar button.inactiva{opacity:.4;cursor:default;pointer-events:none;}
 </main>
 
 <nav class="tabbar">
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.40</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Venta</button>
   <button data-tab="3"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Análisis</button>
@@ -1330,6 +1356,7 @@ function renderizarVentaDiaHTML(r, cat){
         <div class="vd-uni">${escapeHtml(p.unidadMedida)}</div>
       </div>
       <div class="vd-dato"><small>Cantidad</small><b>${p.cantidad}</b></div>
+      <span class="vd-sep" aria-hidden="true">|</span>
       <div class="vd-dato"><small>Precio</small><b>${money(p.precio)}</b></div>
       <div class="vd-dato vd-imp"><small>Importe</small><b>${money(p.subtotal)}</b></div>
     </div>`).join('');
@@ -2545,12 +2572,12 @@ function pdfEnsamblar(paginas){
   for(let i=0;i<pdf.length;i++) bytes[i] = pdf.charCodeAt(i) & 255;
   return bytes;
 }
-const IPB_CABECERAS = ['Código','Producto','U/M','Precio','Inicial','Vendido hoy','Existencia','Importe hoy'];
+const IPB_CABECERAS = ['Producto','U/M','Costo','Precio','Inicial','Vendido hoy','% de venta','Existencia','Importe hoy'];
 function construirPdfEstadoOperaciones({titulo, negocio, fecha, filas}){
   const PH = 595, ML = 36, RH = 18, MARGEN_INF = 40;
-  const anchos = [70,200,45,60,150,70,85,90];
+  const anchos = [180,45,60,60,150,66,66,72,80];
   const cabeceras = IPB_CABECERAS;
-  const alinea = ['l','l','l','r','r','r','r','r'];
+  const alinea = ['l','l','r','r','r','r','r','r','r'];
   const paginas = [];
   let c = '', rowTop = 0;
 
@@ -2605,9 +2632,12 @@ async function datosIPB(){
       ? unidadPorCodigo[p.unidadCodigo].abreviatura
       : (p.unidadMedida || '');
     const inicial = String(r2(p.existenciaInicial||0)) + (p.agregados||[]).map(a=>' ['+r2(a)+']').join('');
+    const vendido = r2(p.vendidoJornada||0);
+    const inicio = p.existenciaInicial||0;
+    const pct = (inicio && inicio > 0) ? Math.round(vendido/inicio*1000)/10 : null;
     return [
-      p.codigo, p.nombre, unidadTexto, p.precio!=null ? money(p.precio) : money(0),
-      inicial, String(r2(p.vendidoJornada||0)), String(existenciaActual(p)), money(importes[p.codigo]||0)
+      p.nombre, unidadTexto, p.costo!=null ? money(p.costo) : '—', p.precio!=null ? money(p.precio) : money(0),
+      inicial, String(vendido), pct===null ? '—' : pct+'%', String(existenciaActual(p)), money(importes[p.codigo]||0)
     ];
   });
   const negocio = (await obtenerDatosGenerales()).negocio;
@@ -2624,8 +2654,8 @@ async function renderIPB(){
     tabla.innerHTML = '<tr><td>No hay productos en el catálogo.</td></tr>';
     return;
   }
-  tabla.innerHTML = '<thead><tr>' + IPB_CABECERAS.map((h,i)=>`<th class="${i>=3?'num':''}">${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>'
-    + d.filas.map(f=>'<tr>'+f.map((v,i)=>`<td class="${i>=3?'num':''}">${escapeHtml(v)}</td>`).join('')+'</tr>').join('')
+  tabla.innerHTML = '<thead><tr>' + IPB_CABECERAS.map((h,i)=>`<th class="${i>=2?'num':''}">${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>'
+    + d.filas.map(f=>'<tr>'+f.map((v,i)=>`<td class="${i>=2?'num':''}">${escapeHtml(v)}</td>`).join('')+'</tr>').join('')
     + '</tbody>';
 }
 
@@ -2739,7 +2769,7 @@ async function obtenerDatosGenerales(){
 }
 async function aplicarNombreNegocio(){
   const d = await obtenerDatosGenerales();
-  const el = document.querySelector('.negocio-nombre');
+  const el = document.getElementById('headerNegocio');
   if(el) el.textContent = d.negocio;
 }
 async function cargarFormDatosGenerales(){
@@ -2940,7 +2970,7 @@ document.getElementById('btnDiagnostico').onclick = async ()=>{
 
 /* ======================= EXPORTAR PDF (PESTAÑA ANÁLISIS) ======================= */
 document.getElementById('btnExportarPDF').onclick = async ()=>{
-  const nombreNegocio = document.querySelector('.negocio-nombre')?.textContent.trim() || '';
+  const nombreNegocio = document.getElementById('headerNegocio')?.textContent.trim() || '';
   const fechaHoy = new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
 
   const imgHoras = document.getElementById('chartHoras').toDataURL('image/png');
@@ -3180,6 +3210,15 @@ document.querySelectorAll('nav.tabbar button[data-tab]').forEach(btn=>{
     if(n==='5') await renderAsesor();
   };
 });
+
+/* ======================= VERSIÓN (según el caché de la app) ======================= */
+(async function mostrarVersion(){
+  try{
+    if(!('caches' in window)) return;
+    const nums = (await caches.keys()).map(k=>/^ventas-qr-v(\d+)$/.exec(k)).filter(Boolean).map(m=>parseInt(m[1],10));
+    if(nums.length) document.getElementById('marcaVer').textContent = 'Ver. 1.0.'+Math.max(...nums);
+  }catch(e){}
+})();
 
 /* ======================= INICIO ======================= */
 (async function init(){
