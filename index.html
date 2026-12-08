@@ -820,13 +820,19 @@ nav.tabbar::before{content:none!important;display:none!important;}
 .deudor-nombre,.deuda-nombre{font-weight:750;font-size:14px;color:#18334D;}
 .deudor-meta,.deuda-meta,.caja-meta{font-size:11px;color:#718398;margin-top:3px;}
 .deuda-linea{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #E8EEF5;font-size:12px;color:#526A80;}
+.deuda-pagos{margin-top:7px;padding:7px 9px;background:#F7FAFD;border:1px solid #E5EDF5;border-radius:7px;}
+.deuda-pagos-titulo{font-size:11px;font-weight:750;color:#31516D;margin-bottom:4px;}
+.deuda-pago{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid #E8EEF5;font-size:11px;color:#60758A;}
+.deuda-pago b{color:#25845B;font-size:12px;white-space:nowrap;}
 .deuda-total{display:flex;justify-content:space-between;border-top:1px solid #DCE6F0;padding-top:9px;margin-top:7px;font-weight:800;color:#18334D;}
 .caja-resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px;}
 .caja-kpi{background:#FFFFFF;border:1px solid var(--border);border-radius:9px;padding:12px;min-width:0;}
 .caja-kpi small{display:block;color:#718398;font-size:11px;}
 .caja-kpi b{display:block;color:#18334D;font-size:18px;margin-top:4px;overflow-wrap:anywhere;}
 .caja-acciones{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
-.caja-acciones button{width:auto;}
+.caja-acciones button{width:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.caja-acciones #btnCajaIngreso{background:transparent;color:#31516D;border:1px solid #C9D8E7;}
+.caja-btn-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .caja-mov{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 11px;}
 .caja-mov b{font-size:13px;color:#18334D;}
 .caja-mov .monto{font-weight:800;white-space:nowrap;}
@@ -1098,7 +1104,7 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
   <section id="tab6" class="tab-content">
     <div class="card">
       <h2>Control de deudas</h2>
-      <p style="font-size:12px;color:#718398;margin-top:-5px">Ventas a crédito agrupadas por deudor, abonos recibidos y saldo pendiente.</p>
+      <p style="font-size:12px;color:#718398;margin-top:-5px">Ventas a crédito agrupadas por deudor, liquidaciones realizadas y saldo pendiente.</p>
       <div id="resumenDeudas"></div>
       <div id="listaDeudas"><div class="empty-state">No hay ventas a crédito registradas.</div></div>
     </div>
@@ -1110,8 +1116,8 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
       <h2>Control de caja</h2>
       <div id="resumenCaja"></div>
       <div class="caja-acciones">
-        <button class="primary" id="btnCajaIngreso">+ Registrar ingreso</button>
-        <button class="secondary" id="btnCajaEgreso">− Registrar egreso</button>
+        <button class="primary" id="btnCajaIngreso"><svg class="caja-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg><span>Registrar ingreso</span></button>
+        <button class="secondary" id="btnCajaEgreso"><svg class="caja-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg><span>Registrar egreso</span></button>
       </div>
       <h2>Operaciones de caja</h2>
       <div id="listaCaja"><div class="empty-state">No hay operaciones registradas.</div></div>
@@ -1121,7 +1127,7 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.44</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.45</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Venta</button>
   <button data-tab="3"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Análisis</button>
@@ -3036,15 +3042,15 @@ async function calcularDeudas(){
 }
 async function renderDeudas(){
   const datos=await calcularDeudas();const total=datos.reduce((s,d)=>s+d.total,0),abonado=datos.reduce((s,d)=>s+d.abonado,0),saldo=datos.reduce((s,d)=>s+d.saldo,0);
-  document.getElementById('resumenDeudas').innerHTML=`<div class="caja-resumen"><div class="caja-kpi"><small>Ventas a crédito</small><b>${money(total)}</b></div><div class="caja-kpi"><small>Abonos recibidos</small><b>${money(abonado)}</b></div><div class="caja-kpi"><small>Saldo pendiente</small><b>${money(saldo)}</b></div></div>`;
+  document.getElementById('resumenDeudas').innerHTML=`<div class="caja-resumen"><div class="caja-kpi"><small>Ventas a crédito</small><b>${money(total)}</b></div><div class="caja-kpi"><small>Liquidaciones efectivas</small><b>${money(abonado)}</b></div><div class="caja-kpi"><small>Saldo pendiente</small><b>${money(saldo)}</b></div></div>`;
   const cont=document.getElementById('listaDeudas');
-  cont.innerHTML=datos.length?datos.map(d=>`<article class="deuda-ficha"><div class="deuda-cab"><div><div class="deuda-nombre">${escapeHtml(d.nombre)}</div><div class="deuda-meta">Identidad: ${escapeHtml(d.identidad||'—')} · Teléfono: ${escapeHtml(d.telefono||'—')}</div><div class="deuda-meta">Dirección: ${escapeHtml(d.direccion||'—')}</div></div><div style="text-align:right"><b style="color:${d.saldo>0?'#C83D4B':'#25845B'}">${money(d.saldo)}</b><div class="deuda-meta">Pendiente</div></div></div><div style="margin-top:9px;font-size:12px;font-weight:700;color:#526A80">Ventas a crédito</div>${d.ventas.sort((a,b)=>(b.horaCierre||0)-(a.horaCierre||0)).map(r=>`<div class="deuda-linea"><div style="min-width:0">${escapeHtml(r.fecha)} · Venta #${r.numeroConsecutivo}<br><small>${new Date(r.horaCierre||r.horaInicio||Date.now()).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · Usuario: ${escapeHtml(r.usuario||'No identificado')}</small><details style="margin-top:4px"><summary>${(r.productos||[]).length} producto(s) · Ver detalle</summary>${(r.productos||[]).map(p=>`<div class="deuda-linea"><span>${escapeHtml(p.codigo)} · ${escapeHtml(p.nombre)}<br><small>${p.cantidad} ${escapeHtml(p.unidadMedida||'')} × ${money(p.precio)}</small></span><b>${money(p.subtotal)}</b></div>`).join('')}</details></div><b>${money(r.totalReporte)}</b></div>`).join('')}<div class="deuda-linea"><span>Total vendido: ${money(d.total)} · Abonado: ${money(d.abonado)}</span><b>Saldo: ${money(d.saldo)}</b></div>${d.saldo>0?`<button class="primary" data-abonar="${d.id}" style="margin-top:9px">Registrar abono</button>`:''}</article>`).join(''):'<div class="empty-state">No hay ventas a crédito registradas.</div>';
+  cont.innerHTML=datos.length?datos.map(d=>`<article class="deuda-ficha"><div class="deuda-cab"><div><div class="deuda-nombre">${escapeHtml(d.nombre)}</div><div class="deuda-meta">Identidad: ${escapeHtml(d.identidad||'—')} · Teléfono: ${escapeHtml(d.telefono||'—')}</div><div class="deuda-meta">Dirección: ${escapeHtml(d.direccion||'—')}</div></div><div style="text-align:right"><b style="color:${d.saldo>0?'#C83D4B':'#25845B'}">${money(d.saldo)}</b><div class="deuda-meta">Pendiente</div></div></div><div style="margin-top:9px;font-size:12px;font-weight:700;color:#526A80">Ventas a crédito</div>${d.ventas.sort((a,b)=>(b.horaCierre||0)-(a.horaCierre||0)).map(r=>`<div class="deuda-linea"><div style="min-width:0">${escapeHtml(r.fecha)} · Venta #${r.numeroConsecutivo}<br><small>${new Date(r.horaCierre||r.horaInicio||Date.now()).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · Usuario: ${escapeHtml(r.usuario||'No identificado')}</small><details style="margin-top:4px"><summary>${(r.productos||[]).length} producto(s) · Ver detalle</summary>${(r.productos||[]).map(p=>`<div class="deuda-linea"><span>${escapeHtml(p.codigo)} · ${escapeHtml(p.nombre)}<br><small>${p.cantidad} ${escapeHtml(p.unidadMedida||'')} × ${money(p.precio)}</small></span><b>${money(p.subtotal)}</b></div>`).join('')}</details></div><b>${money(r.totalReporte)}</b></div>`).join('')}<div class="deuda-linea"><span>Total vendido: ${money(d.total)} · Abonado: ${money(d.abonado)}</span><b>Saldo: ${money(d.saldo)}</b></div><div class="deuda-pagos"><div class="deuda-pagos-titulo">Pagos realizados</div>${d.pagos.length?d.pagos.slice().sort((a,b)=>(b.momento||0)-(a.momento||0)).map(p=>`<div class="deuda-pago"><span>${escapeHtml(p.fecha||new Date(p.momento||Date.now()).toLocaleDateString('es'))}</span><b>${money(p.importe)}</b></div>`).join(''):'<div class="deuda-meta">Sin pagos registrados.</div>'}</div>${d.saldo>0?`<button class="primary" data-abonar="${d.id}" style="margin-top:9px">Liquidar deuda</button>`:''}</article>`).join(''):'<div class="empty-state">No hay ventas a crédito registradas.</div>';
 }
 async function registrarAbono(deudorId){
   const d=await idbGet('deudores',deudorId);if(!d)return;
   const datos=(await calcularDeudas()).find(x=>x.id===deudorId);if(!datos||datos.saldo<=0)return;
-  const ov=modalFormulario('Registrar abono',`<p style="font-size:12px;color:#718398">Deudor: <b>${escapeHtml(d.nombre)}</b><br>Saldo pendiente: <b>${money(datos.saldo)}</b></p><div class="field"><label>Importe del abono</label><input id="abImporte" type="number" min="0.01" max="${datos.saldo}" step="0.01"></div><div class="field"><label>Forma de recepción</label><select id="abMetodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select></div><div class="field"><label>Observación / referencia</label><input id="abNota" type="text"></div><div class="row"><button class="secondary" id="abCancelar">Cancelar</button><button class="primary" id="abGuardar">Guardar abono</button></div>`);
-  ov.querySelector('#abCancelar').onclick=()=>ov.remove();ov.querySelector('#abGuardar').onclick=async()=>{const importe=r2(parseFloat(ov.querySelector('#abImporte').value));if(!(importe>0)||importe>datos.saldo+0.001){toast('El abono debe ser mayor que cero y no superar el saldo pendiente.','warning');return;}const ses=await obtenerSesionUsuario(),metodo=ov.querySelector('#abMetodo').value;await idbAdd('cajaMovimientos',{tipo:'ingreso',origen:'abono_deuda',categoria:'cobro_deuda',deudorId,metodo,importe,concepto:'Abono de deuda · '+d.nombre+(ov.querySelector('#abNota').value.trim()?' · '+ov.querySelector('#abNota').value.trim():''),fecha:todayStr(),momento:Date.now(),usuario:ses});ov.remove();await renderDeudas();await renderCaja();toast('Abono registrado en caja.');};
+  const ov=modalFormulario('Liquidar deuda',`<p style="font-size:12px;color:#718398">Deudor: <b>${escapeHtml(d.nombre)}</b><br>Saldo pendiente: <b>${money(datos.saldo)}</b></p><div class="field"><label>Importe de la liquidación</label><input id="abImporte" type="number" min="0.01" max="${datos.saldo}" step="0.01"></div><div class="field"><label>Forma de recepción</label><select id="abMetodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select></div><div class="field"><label>Observación / referencia</label><input id="abNota" type="text"></div><div class="row"><button class="secondary" id="abCancelar">Cancelar</button><button class="primary" id="abGuardar">Registrar liquidación</button></div>`);
+  ov.querySelector('#abCancelar').onclick=()=>ov.remove();ov.querySelector('#abGuardar').onclick=async()=>{const importe=r2(parseFloat(ov.querySelector('#abImporte').value));if(!(importe>0)||importe>datos.saldo+0.001){toast('La liquidación debe ser mayor que cero y no superar el saldo pendiente.','warning');return;}const ses=await obtenerSesionUsuario(),metodo=ov.querySelector('#abMetodo').value;await idbAdd('cajaMovimientos',{tipo:'ingreso',origen:'abono_deuda',categoria:'cobro_deuda',deudorId,metodo,importe,concepto:'Abono de deuda · '+d.nombre+(ov.querySelector('#abNota').value.trim()?' · '+ov.querySelector('#abNota').value.trim():''),fecha:todayStr(),momento:Date.now(),usuario:ses});ov.remove();await renderDeudas();await renderCaja();toast('Liquidación registrada en caja.');};
 }
 document.getElementById('listaDeudas').addEventListener('click',e=>{const b=e.target.closest('[data-abonar]');if(b)registrarAbono(Number(b.dataset.abonar));});
 async function registrarMovimientoManual(tipo){
@@ -3061,7 +3067,10 @@ async function renderCaja(){
   const balanceEfectivo=movs.filter(m=>m.metodo==='efectivo').reduce((s,m)=>s+(m.tipo==='ingreso'?1:-1)*Number(m.importe||0),0);
   const totalVentas=ventas.reduce((s,r)=>s+Number(r.totalReporte||0),0),ventasHoy=ventas.filter(r=>r.fecha===todayStr()).reduce((s,r)=>s+Number(r.totalReporte||0),0);
   document.getElementById('resumenCaja').innerHTML=`<div class="caja-resumen"><div class="caja-kpi"><small>Ventas acumuladas</small><b>${money(totalVentas)}</b></div><div class="caja-kpi"><small>Ventas de hoy</small><b>${money(ventasHoy)}</b></div><div class="caja-kpi"><small>Balance efectivo</small><b>${money(balanceEfectivo)}</b></div></div><div class="caja-resumen"><div class="caja-kpi"><small>Ingresos registrados</small><b>${money(ingresos)}</b></div><div class="caja-kpi"><small>Egresos registrados</small><b>${money(egresos)}</b></div><div class="caja-kpi"><small>Balance de movimientos</small><b>${money(ingresos-egresos)}</b></div></div>`;
-  const cont=document.getElementById('listaCaja');cont.innerHTML=movs.length?movs.map(m=>`<div class="caja-mov"><div><b>${escapeHtml(m.concepto||'Movimiento')}</b><div class="caja-meta">${escapeHtml(m.fecha||'')} · ${new Date(m.momento||Date.now()).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · ${escapeHtml(m.usuario||'')} · ${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</div></div><div class="monto" style="color:${m.tipo==='egreso'?'#C83D4B':'#25845B'}">${m.tipo==='egreso'?'−':'+'}${money(m.importe)}</div></div>`).join(''):'<div class="empty-state">No hay operaciones registradas.</div>';
+  const cont=document.getElementById('listaCaja');
+  // La caja registra efectivo: se excluyen las transferencias de ventas, incluida la parte transferida de pagos mixtos.
+  const movsVisibles=movs.filter(m=>!(m.origen==='venta'&&m.metodo==='transferencia'));
+  cont.innerHTML=movsVisibles.length?movsVisibles.map(m=>`<div class="caja-mov"><div><b>${escapeHtml(m.concepto||'Movimiento')}</b><div class="caja-meta">${escapeHtml(m.fecha||'')} · ${new Date(m.momento||Date.now()).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · ${escapeHtml(m.usuario||'')} · ${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</div></div><div class="monto" style="color:${m.tipo==='egreso'?'#C83D4B':'#25845B'}">${m.tipo==='egreso'?'−':'+'}${money(m.importe)}</div></div>`).join(''):'<div class="empty-state">No hay operaciones registradas.</div>';
 }
 
 function mostrarPanelAjustes(){
