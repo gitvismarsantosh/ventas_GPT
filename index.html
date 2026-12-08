@@ -794,6 +794,56 @@ nav.tabbar::before{content:none!important;display:none!important;}
 }
 .ipb-pct{min-width:84px;text-align:center;}
 .ipb-pct b{font-size:14px;font-variant-numeric:tabular-nums;}
+
+/* ===== Ampliación: selector de productos, deudas y caja ===== */
+.modal-overlay.vp-overlay{align-items:center;padding:8px;}
+.modal.vp-modal{width:calc(100vw - 16px);max-width:none;height:94vh;max-height:94vh;border-radius:12px;padding:14px 16px;}
+.vp-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-content:start;}
+.vp-ficha{min-width:0;margin:0;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;gap:7px 9px;padding:9px;border:1px solid #D4E0EC;border-radius:9px;}
+.vp-img{grid-row:1 / span 2;width:56px;height:56px;min-height:56px;}
+.vp-info{grid-column:2;grid-row:1;}
+.vp-disp{grid-column:2;grid-row:2;text-align:left;min-width:0;}
+.vp-ctrl{grid-column:1 / -1;justify-content:flex-end;border-top:1px solid #E8EEF5;padding-top:6px;}
+.vp-cod{font-size:10px;}
+.vp-nom{font-size:12px;line-height:1.25;}
+.vp-disp small{display:inline;margin-right:5px;}
+.vp-disp b{font-size:12px;}
+.vp-btn{touch-action:manipulation;}
+.vp-buscador{flex:0 0 auto;position:relative;margin:0 0 9px;}
+.vp-buscador label{display:block;margin-bottom:4px;color:#60758A;font-size:11px;}
+.vp-buscador input{min-height:38px;padding:7px 10px;font-size:13px;}
+.vp-ficha.vp-coincide{outline:2px solid #59A9F5;outline-offset:1px;}
+.vp-cats{margin-bottom:8px;}
+.vp-vacio{grid-column:1/-1;}
+.deudor-ficha,.deuda-ficha,.caja-mov{background:#FFFFFF;border:1px solid var(--border);border-radius:9px;padding:12px;margin:0 0 10px;color:#29445E;}
+.deudor-cab,.deuda-cab,.caja-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.deudor-nombre,.deuda-nombre{font-weight:750;font-size:14px;color:#18334D;}
+.deudor-meta,.deuda-meta,.caja-meta{font-size:11px;color:#718398;margin-top:3px;}
+.deuda-linea{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #E8EEF5;font-size:12px;color:#526A80;}
+.deuda-total{display:flex;justify-content:space-between;border-top:1px solid #DCE6F0;padding-top:9px;margin-top:7px;font-weight:800;color:#18334D;}
+.caja-resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+.caja-kpi{background:#FFFFFF;border:1px solid var(--border);border-radius:9px;padding:12px;min-width:0;}
+.caja-kpi small{display:block;color:#718398;font-size:11px;}
+.caja-kpi b{display:block;color:#18334D;font-size:18px;margin-top:4px;overflow-wrap:anywhere;}
+.caja-acciones{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.caja-acciones button{width:auto;}
+.caja-mov{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 11px;}
+.caja-mov b{font-size:13px;color:#18334D;}
+.caja-mov .monto{font-weight:800;white-space:nowrap;}
+.foto-comprobante{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #9BB7D0;border-radius:7px;background:#FFFFFF;color:#176FB7;font-size:19px;}
+.foto-mini{width:54px;height:54px;object-fit:cover;border:1px solid #CBD8E5;border-radius:6px;}
+@media(max-width:650px){.vp-lista{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:420px){.vp-lista{grid-template-columns:1fr;}.caja-resumen{grid-template-columns:1fr;}.modal.vp-modal{height:96vh;max-height:96vh;padding:11px;}}
+@media(max-width:760px),(orientation:portrait){
+ nav.tabbar{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;}
+ nav.tabbar button{flex:0 0 64px;min-width:64px;}
+}
+@media(min-width:761px) and (orientation:landscape){
+ #tab6.active,#tab7.active{height:100%;overflow:auto;}
+ #tab6>.card,#tab7>.card{max-width:1200px;}
+}
+
 </style>
 </head>
 <body>
@@ -879,9 +929,11 @@ nav.tabbar::before{content:none!important;display:none!important;}
         <div class="field"><label>Pagado por transferencia</label><input type="number" id="inPagoTransferencia" step="0.01" min="0"></div>
         <div class="field"><label>Pagado en efectivo</label><input type="number" id="inPagoEfectivo" step="0.01" min="0"></div>
         <div class="field"><label>Número de transferencia</label><input type="text" id="inNumTransferenciaMixta"></div>
+        <div class="field"><label>Comprobante de transferencia</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="btnFotoTransferenciaMixta" aria-label="Tomar foto">📷</button><input type="file" id="fotoTransferenciaMixta" accept="image/*" capture="environment" hidden><img id="previewFotoMixta" class="foto-mini" hidden alt="Comprobante"></div></div>
       </div>
       <div id="campoTransferenciaSimple" style="display:none; margin-top:10px;">
         <div class="field"><label>Número de transferencia</label><input type="text" id="inNumTransferenciaSimple"></div>
+        <div class="field"><label>Comprobante de transferencia</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="btnFotoTransferenciaSimple" aria-label="Tomar foto">📷</button><input type="file" id="fotoTransferenciaSimple" accept="image/*" capture="environment" hidden><img id="previewFotoSimple" class="foto-mini" hidden alt="Comprobante"></div></div>
       </div>
       <div class="row" style="margin-top:14px">
         <button class="danger" id="btnBorrarReporte">Eliminar reporte</button>
@@ -956,6 +1008,7 @@ nav.tabbar::before{content:none!important;display:none!important;}
         <button class="ajuste-icono" data-ajuste="Datos"><span class="ico">🏢</span>Datos generales</button>
         <button class="ajuste-icono" data-ajuste="Productos"><span class="ico">📦</span>Catálogo de productos</button>
         <button class="ajuste-icono" data-ajuste="Unidades"><span class="ico">📏</span>Catálogo de unidades de medida</button>
+        <button class="ajuste-icono" data-ajuste="Deudores"><span class="ico">👥</span>Deudores</button>
         <button class="ajuste-icono" data-ajuste="IPB"><span class="ico"><svg viewBox="0 0 40 48" width="34" height="40" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">PDF</text></svg></span>Generar IPB</button>
       </div>
       <div class="card" id="cardCrearUsuario" style="display:none">
@@ -1004,6 +1057,14 @@ nav.tabbar::before{content:none!important;display:none!important;}
       <div id="listaUnidades"><div class="empty-state">Aún no hay unidades registradas.</div></div>
     </div>
     </div>
+    <div id="ajusteDeudores" class="ajuste-vista" style="display:none">
+      <button class="secondary btn-volver" data-volver>← Ajustes</button>
+      <div class="card">
+        <h2>Catálogo de deudores</h2>
+        <button class="primary" id="btnNuevoDeudor" style="margin-bottom:12px">+ Crear deudor</button>
+        <div id="listaDeudores"><div class="empty-state">Aún no hay deudores registrados.</div></div>
+      </div>
+    </div>
     <div id="ajusteIPB" class="ajuste-vista" style="display:none">
       <button class="secondary btn-volver" data-volver>← Ajustes</button>
       <div class="card">
@@ -1033,15 +1094,41 @@ nav.tabbar::before{content:none!important;display:none!important;}
     </div>
   </section>
 
+  <!-- PESTAÑA 6: DEUDAS -->
+  <section id="tab6" class="tab-content">
+    <div class="card">
+      <h2>Control de deudas</h2>
+      <p style="font-size:12px;color:#718398;margin-top:-5px">Ventas a crédito agrupadas por deudor, abonos recibidos y saldo pendiente.</p>
+      <div id="resumenDeudas"></div>
+      <div id="listaDeudas"><div class="empty-state">No hay ventas a crédito registradas.</div></div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 7: CAJA -->
+  <section id="tab7" class="tab-content">
+    <div class="card">
+      <h2>Control de caja</h2>
+      <div id="resumenCaja"></div>
+      <div class="caja-acciones">
+        <button class="primary" id="btnCajaIngreso">+ Registrar ingreso</button>
+        <button class="secondary" id="btnCajaEgreso">− Registrar egreso</button>
+      </div>
+      <h2>Operaciones de caja</h2>
+      <div id="listaCaja"><div class="empty-state">No hay operaciones registradas.</div></div>
+    </div>
+  </section>
+
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.42</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.44</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Venta</button>
   <button data-tab="3"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Análisis</button>
   <button data-tab="4"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ajustes</button>
   <button data-tab="5"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></span>Asesor</button>
+  <button data-tab="6"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M19 8v6m-3-3h6"/></svg></span>Deudas</button>
+  <button data-tab="7"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span>Caja</button>
   <button type="button" class="tab-salir" id="btnSalirSistema" aria-label="Salir del sistema"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></span>Salir</button>
 </nav>
 
@@ -1084,7 +1171,7 @@ document.getElementById('fechaHoy').textContent = new Date().toLocaleDateString(
 let db;
 function openDB(){
   return new Promise((resolve,reject)=>{
-    const req = indexedDB.open('comprasq-db', 3);
+    const req = indexedDB.open('comprasq-db', 4);
     req.onupgradeneeded = (e)=>{
       const d = e.target.result;
       if(!d.objectStoreNames.contains('reportes')) d.createObjectStore('reportes',{keyPath:'id',autoIncrement:true});
@@ -1092,6 +1179,8 @@ function openDB(){
       if(!d.objectStoreNames.contains('config')) d.createObjectStore('config',{keyPath:'clave'});
       if(!d.objectStoreNames.contains('productos')) d.createObjectStore('productos',{keyPath:'codigo'});
       if(!d.objectStoreNames.contains('unidades')) d.createObjectStore('unidades',{keyPath:'codigo'});
+      if(!d.objectStoreNames.contains('deudores')) d.createObjectStore('deudores',{keyPath:'id',autoIncrement:true});
+      if(!d.objectStoreNames.contains('cajaMovimientos')) d.createObjectStore('cajaMovimientos',{keyPath:'id',autoIncrement:true});
     };
     req.onsuccess = (e)=>{db=e.target.result; resolve(db);};
     req.onerror = (e)=>reject(e);
@@ -1200,44 +1289,38 @@ async function cargarReporteActivo(){
 }
 
 /* ======================= PESTAÑA 2: VENTA ======================= */
-function pedirNombreCliente(){
+async function pedirNombreCliente(){
+  const deudores=(await idbGetAll('deudores')).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
   return new Promise((resolve)=>{
     const overlay = document.createElement('div');
     overlay.className='modal-overlay';
-    overlay.innerHTML = `<div class="modal">
+    overlay.innerHTML = `<div class="modal modal-light">
       <h3>Nuevo reporte de venta</h3>
-      <div class="field">
-        <label>Nombre del cliente (opcional)</label>
-        <input type="text" id="inputCliente" placeholder="Dejar en blanco si no aplica">
-      </div>
-      <div class="field">
-        <label>Método de pago</label>
-        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
-          <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text);">
-            <input type="radio" name="metodoPago" value="transferencia"> Transferencia
-          </label>
-          <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text);">
-            <input type="radio" name="metodoPago" value="efectivo" checked> Efectivo
-          </label>
-          <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text);">
-            <input type="radio" name="metodoPago" value="mixto"> Mixto
-          </label>
-        </div>
-      </div>
-      <div class="row">
-        <button class="secondary" id="btnCancelarCliente">Cancelar</button>
-        <button class="primary" id="btnConfirmarCliente">Crear reporte</button>
-      </div>
+      <div class="field" id="campoClienteVenta"><label>Nombre del cliente (opcional)</label><input type="text" id="inputCliente" placeholder="Dejar en blanco si no aplica"></div>
+      <div class="field" id="campoDeudorVenta" style="display:none"><label>Seleccionar deudor (obligatorio)</label><select id="selectDeudorVenta"><option value="">Selecciona un deudor</option>${deudores.map(d=>`<option value="${d.id}">${escapeHtml(d.nombre)} · ${escapeHtml(d.identidad||'Sin identidad')}</option>`).join('')}</select>${deudores.length?'':'<small style="color:#C83D4B">No hay deudores registrados. Créalo desde Ajustes → Deudores.</small>'}</div>
+      <div class="field"><label>Método de pago</label><div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);"><input type="radio" name="metodoPago" value="transferencia"> Transferencia</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);"><input type="radio" name="metodoPago" value="efectivo" checked> Efectivo</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);"><input type="radio" name="metodoPago" value="mixto"> Mixto</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);"><input type="radio" name="metodoPago" value="deuda"> Deuda</label>
+      </div></div>
+      <div class="row"><button class="secondary" id="btnCancelarCliente">Cancelar</button><button class="primary" id="btnConfirmarCliente">Crear reporte</button></div>
     </div>`;
     document.body.appendChild(overlay);
-    const input = document.getElementById('inputCliente');
+    const input=overlay.querySelector('#inputCliente');
+    const campoCliente=overlay.querySelector('#campoClienteVenta');
+    const campoDeudor=overlay.querySelector('#campoDeudorVenta');
+    const selectDeudor=overlay.querySelector('#selectDeudorVenta');
+    function actualizarCampos(){const deuda=overlay.querySelector('input[name=metodoPago]:checked').value==='deuda';campoCliente.style.display=deuda?'none':'';campoDeudor.style.display=deuda?'':'none';}
+    overlay.querySelectorAll('input[name=metodoPago]').forEach(x=>x.addEventListener('change',actualizarCampos));
     input.focus();
-    document.getElementById('btnCancelarCliente').onclick = ()=>{overlay.remove(); resolve(null);};
-    document.getElementById('btnConfirmarCliente').onclick = ()=>{
-      const valor = input.value;
-      const metodoPago = overlay.querySelector('input[name=metodoPago]:checked').value;
-      overlay.remove();
-      resolve({cliente:valor, metodoPago});
+    overlay.querySelector('#btnCancelarCliente').onclick=()=>{overlay.remove();resolve(null);};
+    overlay.querySelector('#btnConfirmarCliente').onclick=()=>{
+      const metodoPago=overlay.querySelector('input[name=metodoPago]:checked').value;
+      if(metodoPago==='deuda' && !selectDeudor.value){toast('Debes seleccionar un deudor para registrar una venta a crédito.','warning');selectDeudor.focus();return;}
+      const deudor=metodoPago==='deuda'?deudores.find(d=>String(d.id)===selectDeudor.value):null;
+      const valor=input.value;
+      overlay.remove();resolve({cliente:deudor?deudor.nombre:valor,metodoPago,deudorId:deudor?deudor.id:null,deudorNombre:deudor?deudor.nombre:null});
     };
   });
 }
@@ -1252,7 +1335,7 @@ document.getElementById('btnNuevoReporte').onclick = async ()=>{
     numeroConsecutivo:numero, fecha, cliente: datos.cliente.trim()? datos.cliente.trim(): null,
     usuario: sesionVenta ? sesionVenta.usuario : 'No identificado',
     rolUsuario: sesionVenta ? sesionVenta.rol : '',
-    metodoPago: datos.metodoPago,
+    metodoPago: datos.metodoPago, deudorId:datos.deudorId||null, deudorNombre:datos.deudorNombre||null,
     estado:'en_curso', horaInicio:Date.now(), horaCierre:null, productos:[], totalReporte:0
   };
   const id = await idbAdd('reportes',nuevo);
@@ -1271,6 +1354,20 @@ function miniImagenHTML(prod, nombre){
   return (prod && prod.imagen)
     ? `<img class="mini-img" src="${prod.imagen}" alt="${escapeHtml(nombre||'')}">`
     : `<div class="mini-img mini-ph" aria-label="Sin imagen">${ICONO_IMG_SVG}</div>`;
+}
+
+async function convertirFotoComprobante(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{const max=1100,k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',0.72));};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Imagen no válida'));};img.src=url;
+  });
+}
+function enlazarFotoComprobante(btnId,inputId,previewId){
+  const btn=document.getElementById(btnId),inp=document.getElementById(inputId),prev=document.getElementById(previewId);
+  if(!btn||!inp||btn.dataset.bound) return;btn.dataset.bound='1';
+  btn.onclick=()=>inp.click();
+  inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const data=await convertirFotoComprobante(f);reporteActivo.comprobanteTransferencia=data;await guardarReporteActivo();prev.src=data;prev.hidden=false;toast('Comprobante guardado.');}catch(e){toast('No se pudo procesar la fotografía.','error');}};
 }
 
 async function renderTab2(){
@@ -1303,16 +1400,21 @@ async function renderTab2(){
   document.getElementById('rTotal').textContent = 'Total: '+money(reporteActivo.totalReporte);
   const camposMixto = document.getElementById('camposMixto');
   const campoTransferenciaSimple = document.getElementById('campoTransferenciaSimple');
+  if(reporteActivo.metodoPago === 'deuda' && !reporteActivo.deudorId){ toast('Debes seleccionar un deudor antes de terminar esta venta.', 'warning'); return; }
   if(reporteActivo.metodoPago === 'mixto'){
     camposMixto.style.display = 'block';
     campoTransferenciaSimple.style.display = 'none';
     document.getElementById('inPagoTransferencia').value = reporteActivo.pagoTransferencia!=null? reporteActivo.pagoTransferencia : '';
     document.getElementById('inPagoEfectivo').value = reporteActivo.pagoEfectivo!=null? reporteActivo.pagoEfectivo : '';
     document.getElementById('inNumTransferenciaMixta').value = reporteActivo.numeroTransferencia || '';
+    enlazarFotoComprobante('btnFotoTransferenciaMixta','fotoTransferenciaMixta','previewFotoMixta');
+    const pm=document.getElementById('previewFotoMixta');pm.hidden=!reporteActivo.comprobanteTransferencia;if(!pm.hidden)pm.src=reporteActivo.comprobanteTransferencia;
   } else if(reporteActivo.metodoPago === 'transferencia'){
     camposMixto.style.display = 'none';
     campoTransferenciaSimple.style.display = 'block';
     document.getElementById('inNumTransferenciaSimple').value = reporteActivo.numeroTransferencia || '';
+    enlazarFotoComprobante('btnFotoTransferenciaSimple','fotoTransferenciaSimple','previewFotoSimple');
+    const ps=document.getElementById('previewFotoSimple');ps.hidden=!reporteActivo.comprobanteTransferencia;if(!ps.hidden)ps.src=reporteActivo.comprobanteTransferencia;
   } else {
     camposMixto.style.display = 'none';
     campoTransferenciaSimple.style.display = 'none';
@@ -1322,7 +1424,7 @@ async function renderTab2(){
 function renderizarVentaHTML(r){
   const nombre = r.cliente ? r.cliente : 'Reporte de venta N°'+r.numeroConsecutivo;
   const hora = r.horaCierre ? new Date(r.horaCierre).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}) : '';
-  const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto'};
+  const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto', deuda:'Deuda'};
   const pagoTexto = etiquetasPago[r.metodoPago] || '';
   const productosHtml = (r.productos||[]).map(p=>`
     <div class="venta-producto-line">
@@ -1333,6 +1435,8 @@ function renderizarVentaHTML(r){
     ? `<div class="venta-producto-line venta-extra"><span>Efectivo: ${money(r.pagoEfectivo)} | Transferencia: ${money(r.pagoTransferencia)}</span></div>` : '';
   const detalleNumTransferencia = r.numeroTransferencia
     ? `<div class="venta-producto-line venta-extra"><span>N.º transferencia: ${escapeHtml(r.numeroTransferencia)}</span></div>` : '';
+  const detalleDeudor = r.metodoPago==='deuda' ? `<div class="venta-producto-line venta-extra">Deudor: ${escapeHtml(r.deudorNombre||r.cliente||'Sin identificar')}</div>` : '';
+  const fotoComprobante = r.comprobanteTransferencia ? `<div class="venta-producto-line venta-extra"><a href="${r.comprobanteTransferencia}" target="_blank" rel="noopener"><img class="foto-mini" src="${r.comprobanteTransferencia}" alt="Comprobante de transferencia"> Ver comprobante de transferencia</a></div>` : '';
   const usuario = r.usuario || 'No identificado';
   const ventaId = String(r.id != null ? r.id : (r.fecha+'-'+r.numeroConsecutivo));
   const detalleId = 'detalleVenta-'+ventaId.replace(/[^a-zA-Z0-9_-]/g,'');
@@ -1346,7 +1450,7 @@ function renderizarVentaHTML(r){
     </button>
     <div class="venta-detalle" id="${detalleId}" hidden>
       <div class="venta-detalle-usuario">Usuario que realizó la operación: <b>${escapeHtml(usuario)}</b></div>
-      ${productosHtml}${detalleMixto}${detalleNumTransferencia}
+      ${productosHtml}${detalleMixto}${detalleNumTransferencia}${detalleDeudor}${fotoComprobante}
     </div>
   </article>`;
 }
@@ -1355,7 +1459,7 @@ function renderizarVentaDiaHTML(r, cat){
   const nombre = r.cliente ? r.cliente : 'Reporte de venta N°'+r.numeroConsecutivo;
   const ms = r.horaCierre || r.horaInicio;
   const hora = ms ? new Date(ms).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false}) : '';
-  const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto'};
+  const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto', deuda:'Deuda'};
   const pagoTexto = etiquetasPago[r.metodoPago] || '';
   const usuario = r.usuario || 'No identificado';
   const lineas = (r.productos||[]).map(p=>`
@@ -1374,6 +1478,8 @@ function renderizarVentaDiaHTML(r, cat){
     ? `<div class="vd-extra">Efectivo: ${money(r.pagoEfectivo)} | Transferencia: ${money(r.pagoTransferencia)}</div>` : '';
   const extraTransf = r.numeroTransferencia
     ? `<div class="vd-extra">N.º transferencia: ${escapeHtml(r.numeroTransferencia)}</div>` : '';
+  const extraDeudor = r.metodoPago==='deuda' ? `<div class="vd-extra">Deudor: ${escapeHtml(r.deudorNombre||r.cliente||'')}</div>` : '';
+  const extraFoto = r.comprobanteTransferencia ? `<div class="vd-extra foto-comprobante"><a href="${r.comprobanteTransferencia}" target="_blank" rel="noopener"><img class="foto-mini" src="${r.comprobanteTransferencia}" alt="Comprobante de transferencia"> Ver comprobante de transferencia</a></div>` : '';
   return `<article class="vd-venta" data-id="${r.id}">
     <div class="vd-cab">
       <div class="vd-cab-texto">
@@ -1383,7 +1489,7 @@ function renderizarVentaDiaHTML(r, cat){
       <button type="button" class="vd-del" data-del="${r.id}" aria-label="Eliminar venta">×</button>
     </div>
     <div class="vd-lineas">${lineas}</div>
-    ${extraMixto}${extraTransf}
+    ${extraMixto}${extraTransf}${extraDeudor}${extraFoto}
     <div class="vd-pie"><span>Total</span><b>${money(r.totalReporte)}</b></div>
   </article>`;
 }
@@ -1423,6 +1529,10 @@ document.getElementById('listaVentasCompletadas').addEventListener('click', (e)=
 async function eliminarVentaCerrada(id){
   const r = await idbGet('reportes', id);
   if(!r || r.estado!=='cerrado') return;
+  if(r.metodoPago==='deuda' && r.deudorId){
+    const ds=await calcularDeudas();const d=ds.find(x=>Number(x.id)===Number(r.deudorId));
+    if(d && d.abonado > d.total-Number(r.totalReporte||0)+0.001){toast('No se puede eliminar esta venta: el deudor ya tiene abonos registrados que quedarían sin saldo asociado.','warning');return;}
+  }
   if(!(await confirmar('¿Eliminar esta venta? Las existencias vendidas se devolverán al inventario. Esta acción no se puede deshacer.'))) return;
   await asegurarJornada();
   const porCodigo = {};
@@ -1433,6 +1543,7 @@ async function eliminarVentaCerrada(id){
     prod.vendidoJornada = Math.max(0, r2((prod.vendidoJornada||0) - porCodigo[codigo]));
     await idbPut('productos', prod);
   }
+  await eliminarMovimientosVenta(id);
   await idbDelete('reportes', id);
   await actualizarResumenDiario(r.fecha);
   await renderListaVentas();
@@ -1472,14 +1583,18 @@ async function abrirEditarVenta(id){
         <label><input type="radio" name="evMetodo" value="efectivo"> Efectivo</label>
         <label><input type="radio" name="evMetodo" value="transferencia"> Transferencia</label>
         <label><input type="radio" name="evMetodo" value="mixto"> Mixto</label>
+        <label><input type="radio" name="evMetodo" value="deuda"> Deuda</label>
       </div>
+      <div id="evDeudor" class="field" style="display:none"><label>Deudor</label><select id="evSelectDeudor"><option value="">Selecciona un deudor</option></select></div>
       <div id="evMixto" class="ev-campos" style="display:none">
         <div class="field"><label>Pagado por transferencia</label><input type="number" id="evPagoTransf" step="0.01" min="0"></div>
         <div class="field"><label>Pagado en efectivo</label><input type="number" id="evPagoEfec" step="0.01" min="0"></div>
         <div class="field"><label>Número de transferencia</label><input type="text" id="evNumMixto"></div>
+        <div class="field"><label>Comprobante</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="evFotoMixtoBtn">📷</button><input type="file" id="evFotoMixto" accept="image/*" capture="environment" hidden><img id="evFotoMixtoPrev" class="foto-mini" hidden></div></div>
       </div>
       <div id="evTransf" class="ev-campos" style="display:none">
         <div class="field"><label>Número de transferencia</label><input type="text" id="evNumTransf"></div>
+        <div class="field"><label>Comprobante</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="evFotoTransfBtn">📷</button><input type="file" id="evFotoTransf" accept="image/*" capture="environment" hidden><img id="evFotoTransfPrev" class="foto-mini" hidden></div></div>
       </div>
     </div>
     <div class="row ev-pie">
@@ -1488,6 +1603,13 @@ async function abrirEditarVenta(id){
     </div>
   </div>`;
   document.body.appendChild(overlay);
+  const deudoresEdicion=(await idbGetAll('deudores')).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  const selDeudorEd=overlay.querySelector('#evSelectDeudor');
+  selDeudorEd.innerHTML='<option value="">Selecciona un deudor</option>'+deudoresEdicion.map(d=>`<option value="${d.id}">${escapeHtml(d.nombre)}</option>`).join('');
+  if(r.deudorId)selDeudorEd.value=String(r.deudorId);
+  let fotoEditada=r.comprobanteTransferencia||null;
+  const enlazarFotoEd=(btn,input,prev)=>{const b=overlay.querySelector(btn),i=overlay.querySelector(input),v=overlay.querySelector(prev);if(fotoEditada){v.src=fotoEditada;v.hidden=false;}b.onclick=()=>i.click();i.onchange=async()=>{if(!i.files||!i.files[0])return;try{fotoEditada=await convertirFotoComprobante(i.files[0]);v.src=fotoEditada;v.hidden=false;}catch(e){toast('No se pudo procesar la fotografía.','error');}};};
+  enlazarFotoEd('#evFotoMixtoBtn','#evFotoMixto','#evFotoMixtoPrev');enlazarFotoEd('#evFotoTransfBtn','#evFotoTransf','#evFotoTransfPrev');
 
   const cont = overlay.querySelector('#evLineas');
   const total = ()=> r2(lineas.reduce((t,l)=>t + (Number(l.precio)||0)*(Number(l.cantidad)||0), 0));
@@ -1564,6 +1686,7 @@ async function abrirEditarVenta(id){
     const m = metodoActual();
     overlay.querySelector('#evMixto').style.display = m==='mixto' ? 'block' : 'none';
     overlay.querySelector('#evTransf').style.display = m==='transferencia' ? 'block' : 'none';
+    overlay.querySelector('#evDeudor').style.display = m==='deuda' ? 'block' : 'none';
   }
   overlay.querySelectorAll('input[name=evMetodo]').forEach(x=>{ x.onchange = mostrarPago; });
   overlay.querySelector('input[name=evMetodo][value="'+(r.metodoPago||'efectivo')+'"]').checked = true;
@@ -1593,7 +1716,7 @@ async function abrirEditarVenta(id){
     }
     const nuevoTotal = total();
     const metodo = metodoActual();
-    let pagoTransferencia, pagoEfectivo, numeroTransferencia;
+    let pagoTransferencia, pagoEfectivo, numeroTransferencia, deudorSeleccionado=null;
     if(metodo==='mixto'){
       pagoTransferencia = parseFloat(overlay.querySelector('#evPagoTransf').value) || 0;
       pagoEfectivo = parseFloat(overlay.querySelector('#evPagoEfec').value) || 0;
@@ -1602,6 +1725,8 @@ async function abrirEditarVenta(id){
       }
       numeroTransferencia = overlay.querySelector('#evNumMixto').value.trim();
       if(!numeroTransferencia){ toast('Debes introducir el código de la transferencia.', 'error'); return; }
+    } else if(metodo==='deuda'){
+      const did=selDeudorEd.value;deudorSeleccionado=deudoresEdicion.find(d=>String(d.id)===did);if(!deudorSeleccionado){toast('Debes seleccionar un deudor para una venta a crédito.','warning');return;}
     } else if(metodo==='transferencia'){
       numeroTransferencia = overlay.querySelector('#evNumTransf').value.trim();
       if(!numeroTransferencia){ toast('Debes introducir el código de la transferencia.', 'error'); return; }
@@ -1619,10 +1744,13 @@ async function abrirEditarVenta(id){
     r.productos = lineas.map(l=>({...l, precio:Number(l.precio), cantidad:Number(l.cantidad), subtotal:+(Number(l.precio)*Number(l.cantidad)).toFixed(2)}));
     r.totalReporte = r.productos.reduce((t,l)=>t+l.subtotal,0);
     r.metodoPago = metodo;
+    r.deudorId=deudorSeleccionado?deudorSeleccionado.id:null;r.deudorNombre=deudorSeleccionado?deudorSeleccionado.nombre:null;if(deudorSeleccionado)r.cliente=deudorSeleccionado.nombre;else if(metodo!=='deuda' && r.metodoPago==='deuda' && r.cliente===r.deudorNombre)r.cliente=null;
+    r.comprobanteTransferencia=(metodo==='transferencia'||metodo==='mixto')?fotoEditada:null;
     delete r.pagoTransferencia; delete r.pagoEfectivo; delete r.numeroTransferencia;
     if(metodo==='mixto'){ r.pagoTransferencia = pagoTransferencia; r.pagoEfectivo = pagoEfectivo; }
     if(numeroTransferencia) r.numeroTransferencia = numeroTransferencia;
     await idbPut('reportes', r);
+    await actualizarMovimientosVenta(r);
     await actualizarResumenDiario(r.fecha);
     overlay.remove();
     await renderListaVentas();
@@ -1677,10 +1805,12 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
     reporteActivo.numeroTransferencia = numTransf;
   }
   if(!(await confirmar('Está a punto de terminar la venta. ¿Desea continuar? Después podrá modificar los datos de la venta si lo desea.'))) return;
+  if(reporteActivo.metodoPago!=='transferencia' && reporteActivo.metodoPago!=='mixto') delete reporteActivo.comprobanteTransferencia;
   reporteActivo.estado='cerrado';
   reporteActivo.horaCierre=Date.now();
   await guardarReporteActivo();
   await acumularVendidoJornada(reporteActivo);
+  await actualizarMovimientosVenta(reporteActivo);
   await actualizarResumenDiario(reporteActivo.fecha);
   reporteActivo = null;
   renderTab2();
@@ -1696,7 +1826,15 @@ document.getElementById('btnEscanear').onclick = abrirEscaner;
    opc.alTerminar(codigos, sel, mapa, unidadPorCodigo): devuelve true si se debe cerrar la ventana. */
 async function abrirSelectorProductos(opc){
   await asegurarJornada();
-  const productos = (await idbGetAll('productos')).sort((x,y)=>String(x.nombre).localeCompare(String(y.nombre),'es'));
+  const productosBase = await idbGetAll('productos');
+  const reportesHistoricos = (await idbGetAll('reportes')).filter(r=>r.estado==='cerrado');
+  const rankingCantidades = {}, rankingPrimeraAparicion = [];
+  reportesHistoricos.forEach(r=>(r.productos||[]).forEach(l=>{ if(!Object.prototype.hasOwnProperty.call(rankingCantidades,l.nombre)) rankingPrimeraAparicion.push(l.nombre); rankingCantidades[l.nombre]=(rankingCantidades[l.nombre]||0)+Number(l.cantidad||0); }));
+  const posicionRanking = nombre => { const i=rankingPrimeraAparicion.indexOf(nombre); return i<0?Number.MAX_SAFE_INTEGER:i; };
+  const productos = productosBase.sort((x,y)=>{
+    const dy=(rankingCantidades[y.nombre]||0)-(rankingCantidades[x.nombre]||0);
+    return dy || posicionRanking(x.nombre)-posicionRanking(y.nombre) || String(x.nombre).localeCompare(String(y.nombre),'es');
+  });
   const unidades = await idbGetAll('unidades');
   const unidadPorCodigo = {}; unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
   const mapa = {}, disp = {}, sel = {};
@@ -1704,19 +1842,22 @@ async function abrirSelectorProductos(opc){
     mapa[p.codigo] = p;
     disp[p.codigo] = r2(opc.base(p));
   });
+  // En el selector solo se muestran productos con existencia realmente disponible.
+  // Se conserva el catálogo completo en mapa para no alterar otras operaciones.
+  const productosDisponibles = productos.filter(p=>disp[p.codigo] > 0);
 
   const overlay = document.createElement('div');
-  overlay.className='modal-overlay';
+  overlay.className='modal-overlay vp-overlay';
   // Categorías: las del catálogo más las que usen los productos
   const categorias = [];
   const vistas = new Set();
-  [...(await obtenerCategorias()), ...productos.map(p=>p.categoria||'')].forEach(c=>{
+  [...(await obtenerCategorias()), ...productosDisponibles.map(p=>p.categoria||'')].forEach(c=>{
     const t = String(c||'').trim(); if(!t || vistas.has(t.toLowerCase())) return;
     vistas.add(t.toLowerCase()); categorias.push(t);
   });
   const botonesCat = '<button type="button" class="vp-cat activo" data-cat="">Todos</button>' +
     categorias.map(c=>`<button type="button" class="vp-cat" data-cat="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</button>`).join('');
-  const fichas = productos.map(p=>{
+  const fichas = productosDisponibles.map(p=>{
     const agotado = disp[p.codigo] <= 0;
     const img = p.imagen
       ? `<img src="${p.imagen}" alt="${escapeHtml(p.nombre)}">`
@@ -1735,7 +1876,8 @@ async function abrirSelectorProductos(opc){
   overlay.innerHTML = `<div class="modal modal-light vp-modal">
     <h3>Agregar producto</h3>
     <div class="vp-cats" id="vpCats">${botonesCat}</div>
-    <div class="vp-lista">${productos.length ? fichas : '<div class="empty-state">No hay productos en el catálogo.</div>'}<div class="empty-state vp-vacio" hidden>No hay productos en esta categoría.</div></div>
+    <div class="vp-buscador"><label for="vpBuscar">Buscar producto por código o nombre</label><input id="vpBuscar" type="search" list="vpOpciones" placeholder="Escribe para localizar un producto…" autocomplete="off"><datalist id="vpOpciones">${productosDisponibles.map(p=>`<option value="${escapeHtml(p.codigo+' · '+p.nombre)}"></option>`).join('')}</datalist></div>
+    <div class="vp-lista">${productosDisponibles.length ? fichas : '<div class="empty-state">No hay productos con existencias disponibles.</div>'}<div class="empty-state vp-vacio" hidden>No hay productos que coincidan con la búsqueda o categoría.</div></div>
     <div class="row vp-pie">
       <button class="secondary" id="btnCancelarManual">Cancelar</button>
       <button class="primary" id="btnConfirmarManual">Terminar</button>
@@ -1771,6 +1913,7 @@ async function abrirSelectorProductos(opc){
   overlay.querySelector('#vpCats').addEventListener('click', (e)=>{
     const btn = e.target.closest('.vp-cat'); if(!btn) return;
     const cat = btn.dataset.cat;
+    if(buscador) buscador.value='';
     overlay.querySelectorAll('.vp-cat').forEach(b=>b.classList.toggle('activo', b===btn));
     let visibles = 0;
     overlay.querySelectorAll('.vp-ficha').forEach(f=>{
@@ -1779,8 +1922,31 @@ async function abrirSelectorProductos(opc){
       if(!oculta) visibles++;
     });
     const vacio = overlay.querySelector('.vp-vacio');
-    if(vacio) vacio.hidden = visibles > 0 || productos.length === 0;
+    if(vacio) vacio.hidden = visibles > 0 || productosDisponibles.length === 0;
     overlay.querySelector('.vp-lista').scrollTop = 0;
+  });
+
+  const buscador = overlay.querySelector('#vpBuscar');
+  buscador.addEventListener('input', ()=>{
+    const q=buscador.value.trim().toLocaleLowerCase('es');
+    let visibles=0, exacto=null;
+    overlay.querySelectorAll('.vp-ficha').forEach(f=>{
+      const p=mapa[f.dataset.codigo];
+      const coincide=!q || (String(p.codigo+' '+p.nombre).toLocaleLowerCase('es').includes(q));
+      const catActiva=overlay.querySelector('.vp-cat.activo')?.dataset.cat||'';
+      const mostrar=coincide && (!catActiva || f.dataset.cat===catActiva);
+      f.classList.toggle('vp-oculta',!mostrar);
+      f.classList.toggle('vp-coincide',!!q && mostrar);
+      if(mostrar) visibles++;
+      if(q && (String(p.codigo+' · '+p.nombre).toLocaleLowerCase('es')===q || String(p.codigo).toLocaleLowerCase('es')===q || String(p.nombre).toLocaleLowerCase('es')===q)) exacto=f;
+    });
+    const vacio=overlay.querySelector('.vp-vacio'); if(vacio) vacio.hidden=visibles>0;
+    if(exacto) exacto.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+  buscador.addEventListener('change',()=>{
+    const q=buscador.value.trim().toLocaleLowerCase('es');
+    const f=[...overlay.querySelectorAll('.vp-ficha')].find(el=>{const p=mapa[el.dataset.codigo];return String(p.codigo+' · '+p.nombre).toLocaleLowerCase('es')===q || String(p.codigo).toLocaleLowerCase('es')===q || String(p.nombre).toLocaleLowerCase('es')===q;});
+    if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.querySelector('.vp-img')?.focus();}
   });
 
   overlay.querySelector('.vp-lista').addEventListener('click', (e)=>{
@@ -1793,7 +1959,7 @@ async function abrirSelectorProductos(opc){
 
   document.getElementById('btnCancelarManual').onclick = ()=>overlay.remove();
   document.getElementById('btnConfirmarManual').onclick = async ()=>{
-    const codigos = productos.map(p=>p.codigo).filter(c=>sel[c] > 0);
+    const codigos = productosDisponibles.map(p=>p.codigo).filter(c=>sel[c] > 0);
     if(codigos.length === 0){ toast('Selecciona al menos un producto.', 'warning'); return; }
     if(await opc.alTerminar(codigos, sel, mapa, unidadPorCodigo)) overlay.remove();
   };
@@ -1963,13 +2129,15 @@ async function renderTab1(){
   const porTransferencia = cerradosHoy.filter(r=>r.metodoPago==='transferencia');
   const porEfectivo = cerradosHoy.filter(r=>r.metodoPago==='efectivo');
   const porMixto = cerradosHoy.filter(r=>r.metodoPago==='mixto');
+  const porDeuda = cerradosHoy.filter(r=>r.metodoPago==='deuda');
   const totalTransferencia = porTransferencia.reduce((s,r)=>s+r.totalReporte,0) + porMixto.reduce((s,r)=>s+(r.pagoTransferencia||0),0);
   const totalEfectivo = porEfectivo.reduce((s,r)=>s+r.totalReporte,0) + porMixto.reduce((s,r)=>s+(r.pagoEfectivo||0),0);
   const totalMixto = porMixto.reduce((s,r)=>s+r.totalReporte,0);
   document.getElementById('t1-pagos').innerHTML = `
     <div class="top-item"><span>Transferencia:&nbsp;&nbsp;[${porTransferencia.length}]</span><span>${money(totalTransferencia)}</span></div>
     <div class="top-item"><span>Efectivo:&nbsp;&nbsp;[${porEfectivo.length}]</span><span>${money(totalEfectivo)}</span></div>
-    <div class="top-item"><span>Mixto:&nbsp;&nbsp;[${porMixto.length}]</span><span>${money(totalMixto)}</span></div>`;
+    <div class="top-item"><span>Mixto:&nbsp;&nbsp;[${porMixto.length}]</span><span>${money(totalMixto)}</span></div>
+    <div class="top-item"><span>Deuda:&nbsp;&nbsp;[${porDeuda.length}]</span><span>${money(porDeuda.reduce((s,r)=>s+r.totalReporte,0))}</span></div>`;
 
   const top3 = document.getElementById('t1-top3');
   const conteo = {};
@@ -2806,6 +2974,96 @@ document.getElementById('btnGuardarDatos').onclick = async ()=>{
   toast('Datos guardados.');
 };
 
+/* ======================= DEUDORES, DEUDAS Y CAJA ======================= */
+async function obtenerSesionUsuario(){const s=await obtenerSesion();return s?s.usuario:'No identificado';}
+async function eliminarMovimientosVenta(reporteId){
+  const movs=await idbGetAll('cajaMovimientos');
+  for(const m of movs) if(m.origen==='venta' && Number(m.reporteId)===Number(reporteId)) await idbDelete('cajaMovimientos',m.id);
+}
+async function actualizarMovimientosVenta(r){
+  await eliminarMovimientosVenta(r.id);
+  const base={origen:'venta',reporteId:r.id,fecha:r.fecha||todayStr(),momento:r.horaCierre||Date.now(),concepto:'Venta N.º '+r.numeroConsecutivo,usuario:r.usuario||'No identificado',tipo:'ingreso'};
+  if(r.metodoPago==='efectivo') await idbAdd('cajaMovimientos',{...base,metodo:'efectivo',importe:r.totalReporte});
+  else if(r.metodoPago==='transferencia') await idbAdd('cajaMovimientos',{...base,metodo:'transferencia',importe:r.totalReporte,numeroTransferencia:r.numeroTransferencia||''});
+  else if(r.metodoPago==='mixto'){
+    if(Number(r.pagoEfectivo)>0) await idbAdd('cajaMovimientos',{...base,metodo:'efectivo',importe:Number(r.pagoEfectivo),concepto:base.concepto+' · parte efectivo'});
+    if(Number(r.pagoTransferencia)>0) await idbAdd('cajaMovimientos',{...base,metodo:'transferencia',importe:Number(r.pagoTransferencia),numeroTransferencia:r.numeroTransferencia||'',concepto:base.concepto+' · parte transferencia'});
+  }
+  // Las ventas a crédito no ingresan dinero a caja hasta que se registre un abono.
+}
+async function migrarVentasACajaUnaVez(){
+  const flag=await idbGet('config','ventasCajaMigradasV1');if(flag&&flag.valor)return;
+  const cerradas=(await idbGetAll('reportes')).filter(r=>r.estado==='cerrado');
+  for(const r of cerradas) await actualizarMovimientosVenta(r);
+  await idbPut('config',{clave:'ventasCajaMigradasV1',valor:true});
+}
+function modalFormulario(titulo,html){
+  const ov=document.createElement('div');ov.className='modal-overlay';ov.innerHTML=`<div class="modal modal-light"><h3>${titulo}</h3>${html}</div>`;document.body.appendChild(ov);return ov;
+}
+async function renderDeudores(){
+  const ds=(await idbGetAll('deudores')).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  const cont=document.getElementById('listaDeudores');
+  cont.innerHTML=ds.length?ds.map(d=>`<article class="deudor-ficha"><div class="deudor-cab"><div><div class="deudor-nombre">${escapeHtml(d.nombre)}</div><div class="deudor-meta">Identidad: ${escapeHtml(d.identidad||'—')} · Teléfono: ${escapeHtml(d.telefono||'—')}</div><div class="deudor-meta">Dirección: ${escapeHtml(d.direccion||'—')}</div></div><div style="display:flex;gap:5px"><button class="secondary" data-editar-deudor="${d.id}">Editar</button><button class="danger" data-borrar-deudor="${d.id}">×</button></div></div></article>`).join(''):'<div class="empty-state">Aún no hay deudores registrados.</div>';
+}
+async function formularioDeudor(deudor=null){
+  const ov=modalFormulario(deudor?'Editar deudor':'Crear deudor',`<div class="field"><label>Nombre</label><input id="dNombre" type="text" value="${escapeHtml(deudor?.nombre||'')}"></div><div class="field"><label>Número de identidad</label><input id="dIdentidad" type="text" inputmode="numeric" value="${escapeHtml(deudor?.identidad||'')}"></div><div class="field"><label>Dirección</label><input id="dDireccion" type="text" value="${escapeHtml(deudor?.direccion||'')}"></div><div class="field"><label>Teléfono</label><input id="dTelefono" type="tel" value="${escapeHtml(deudor?.telefono||'')}"></div><div class="row"><button class="secondary" id="dCancelar">Cancelar</button><button class="primary" id="dGuardar">Guardar</button></div>`);
+  ov.querySelector('#dCancelar').onclick=()=>ov.remove();
+  ov.querySelector('#dGuardar').onclick=async()=>{
+    const nombre=ov.querySelector('#dNombre').value.trim(),identidad=ov.querySelector('#dIdentidad').value.trim(),direccion=ov.querySelector('#dDireccion').value.trim(),telefono=ov.querySelector('#dTelefono').value.trim();
+    if(!nombre){toast('El nombre del deudor es obligatorio.','warning');return;}
+    const repetido=(await idbGetAll('deudores')).find(x=>x.identidad&&identidad&&x.identidad===identidad&&x.id!==deudor?.id);
+    if(repetido){toast('Ya existe un deudor con ese número de identidad.','error');return;}
+    const val={nombre,identidad,direccion,telefono};if(deudor)await idbPut('deudores',{...deudor,...val});else await idbAdd('deudores',val);
+    ov.remove();await renderDeudores();toast('Deudor guardado.');
+  };
+}
+document.getElementById('btnNuevoDeudor').onclick=()=>formularioDeudor();
+document.getElementById('listaDeudores').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-editar-deudor]');if(ed){const d=await idbGet('deudores',Number(ed.dataset.editarDeudor));if(d)formularioDeudor(d);return;}
+  const del=e.target.closest('[data-borrar-deudor]');if(del){const id=Number(del.dataset.borrarDeudor);const ventas=(await idbGetAll('reportes')).some(r=>r.metodoPago==='deuda'&&Number(r.deudorId)===id);if(ventas){toast('No se puede eliminar: este deudor tiene ventas a crédito registradas.','warning');return;}if(await confirmar('¿Eliminar este deudor?')){await idbDelete('deudores',id);renderDeudores();}}
+});
+async function calcularDeudas(){
+  const reportes=(await idbGetAll('reportes')).filter(r=>r.estado==='cerrado'&&r.metodoPago==='deuda');
+  const movs=(await idbGetAll('cajaMovimientos')).filter(m=>m.categoria==='cobro_deuda');
+  const deudores=await idbGetAll('deudores');
+  return deudores.map(d=>{
+    const ventas=reportes.filter(r=>Number(r.deudorId)===Number(d.id));
+    const total=ventas.reduce((s,r)=>s+Number(r.totalReporte||0),0);
+    const pagos=movs.filter(m=>Number(m.deudorId)===Number(d.id));
+    const abonado=pagos.reduce((s,m)=>s+Number(m.importe||0),0);
+    return {...d,ventas,total,abonado,saldo:r2(Math.max(0,total-abonado)),pagos};
+  }).filter(d=>d.ventas.length||d.pagos.length).sort((a,b)=>b.saldo-a.saldo);
+}
+async function renderDeudas(){
+  const datos=await calcularDeudas();const total=datos.reduce((s,d)=>s+d.total,0),abonado=datos.reduce((s,d)=>s+d.abonado,0),saldo=datos.reduce((s,d)=>s+d.saldo,0);
+  document.getElementById('resumenDeudas').innerHTML=`<div class="caja-resumen"><div class="caja-kpi"><small>Ventas a crédito</small><b>${money(total)}</b></div><div class="caja-kpi"><small>Abonos recibidos</small><b>${money(abonado)}</b></div><div class="caja-kpi"><small>Saldo pendiente</small><b>${money(saldo)}</b></div></div>`;
+  const cont=document.getElementById('listaDeudas');
+  cont.innerHTML=datos.length?datos.map(d=>`<article class="deuda-ficha"><div class="deuda-cab"><div><div class="deuda-nombre">${escapeHtml(d.nombre)}</div><div class="deuda-meta">Identidad: ${escapeHtml(d.identidad||'—')} · Teléfono: ${escapeHtml(d.telefono||'—')}</div><div class="deuda-meta">Dirección: ${escapeHtml(d.direccion||'—')}</div></div><div style="text-align:right"><b style="color:${d.saldo>0?'#C83D4B':'#25845B'}">${money(d.saldo)}</b><div class="deuda-meta">Pendiente</div></div></div><div style="margin-top:9px;font-size:12px;font-weight:700;color:#526A80">Ventas a crédito</div>${d.ventas.sort((a,b)=>(b.horaCierre||0)-(a.horaCierre||0)).map(r=>`<div class="deuda-linea"><div style="min-width:0">${escapeHtml(r.fecha)} · Venta #${r.numeroConsecutivo}<br><small>${new Date(r.horaCierre||r.horaInicio||Date.now()).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · Usuario: ${escapeHtml(r.usuario||'No identificado')}</small><details style="margin-top:4px"><summary>${(r.productos||[]).length} producto(s) · Ver detalle</summary>${(r.productos||[]).map(p=>`<div class="deuda-linea"><span>${escapeHtml(p.codigo)} · ${escapeHtml(p.nombre)}<br><small>${p.cantidad} ${escapeHtml(p.unidadMedida||'')} × ${money(p.precio)}</small></span><b>${money(p.subtotal)}</b></div>`).join('')}</details></div><b>${money(r.totalReporte)}</b></div>`).join('')}<div class="deuda-linea"><span>Total vendido: ${money(d.total)} · Abonado: ${money(d.abonado)}</span><b>Saldo: ${money(d.saldo)}</b></div>${d.saldo>0?`<button class="primary" data-abonar="${d.id}" style="margin-top:9px">Registrar abono</button>`:''}</article>`).join(''):'<div class="empty-state">No hay ventas a crédito registradas.</div>';
+}
+async function registrarAbono(deudorId){
+  const d=await idbGet('deudores',deudorId);if(!d)return;
+  const datos=(await calcularDeudas()).find(x=>x.id===deudorId);if(!datos||datos.saldo<=0)return;
+  const ov=modalFormulario('Registrar abono',`<p style="font-size:12px;color:#718398">Deudor: <b>${escapeHtml(d.nombre)}</b><br>Saldo pendiente: <b>${money(datos.saldo)}</b></p><div class="field"><label>Importe del abono</label><input id="abImporte" type="number" min="0.01" max="${datos.saldo}" step="0.01"></div><div class="field"><label>Forma de recepción</label><select id="abMetodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select></div><div class="field"><label>Observación / referencia</label><input id="abNota" type="text"></div><div class="row"><button class="secondary" id="abCancelar">Cancelar</button><button class="primary" id="abGuardar">Guardar abono</button></div>`);
+  ov.querySelector('#abCancelar').onclick=()=>ov.remove();ov.querySelector('#abGuardar').onclick=async()=>{const importe=r2(parseFloat(ov.querySelector('#abImporte').value));if(!(importe>0)||importe>datos.saldo+0.001){toast('El abono debe ser mayor que cero y no superar el saldo pendiente.','warning');return;}const ses=await obtenerSesionUsuario(),metodo=ov.querySelector('#abMetodo').value;await idbAdd('cajaMovimientos',{tipo:'ingreso',origen:'abono_deuda',categoria:'cobro_deuda',deudorId,metodo,importe,concepto:'Abono de deuda · '+d.nombre+(ov.querySelector('#abNota').value.trim()?' · '+ov.querySelector('#abNota').value.trim():''),fecha:todayStr(),momento:Date.now(),usuario:ses});ov.remove();await renderDeudas();await renderCaja();toast('Abono registrado en caja.');};
+}
+document.getElementById('listaDeudas').addEventListener('click',e=>{const b=e.target.closest('[data-abonar]');if(b)registrarAbono(Number(b.dataset.abonar));});
+async function registrarMovimientoManual(tipo){
+  const ov=modalFormulario(tipo==='ingreso'?'Registrar ingreso':'Registrar egreso',`<div class="field"><label>Concepto</label><input id="cmConcepto" type="text" placeholder="Descripción de la operación"></div><div class="field"><label>Importe</label><input id="cmImporte" type="number" min="0.01" step="0.01"></div><div class="field"><label>Medio</label><select id="cmMetodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia / digital</option></select></div><div class="row"><button class="secondary" id="cmCancelar">Cancelar</button><button class="primary" id="cmGuardar">Guardar</button></div>`);
+  ov.querySelector('#cmCancelar').onclick=()=>ov.remove();ov.querySelector('#cmGuardar').onclick=async()=>{const concepto=ov.querySelector('#cmConcepto').value.trim(),importe=r2(parseFloat(ov.querySelector('#cmImporte').value)),metodo=ov.querySelector('#cmMetodo').value;if(!concepto||!(importe>0)){toast('Escribe un concepto y un importe válido.','warning');return;}await idbAdd('cajaMovimientos',{tipo,origen:'manual',metodo,importe,concepto,fecha:todayStr(),momento:Date.now(),usuario:await obtenerSesionUsuario()});ov.remove();await renderCaja();toast('Operación de caja guardada.');};
+}
+document.getElementById('btnCajaIngreso').onclick=()=>registrarMovimientoManual('ingreso');
+document.getElementById('btnCajaEgreso').onclick=()=>registrarMovimientoManual('egreso');
+async function renderCaja(){
+  const movs=(await idbGetAll('cajaMovimientos')).sort((a,b)=>(b.momento||0)-(a.momento||0));
+  const ventas=(await idbGetAll('reportes')).filter(r=>r.estado==='cerrado');
+  const ingresos=movs.filter(m=>m.tipo==='ingreso').reduce((s,m)=>s+Number(m.importe||0),0);
+  const egresos=movs.filter(m=>m.tipo==='egreso').reduce((s,m)=>s+Number(m.importe||0),0);
+  const balanceEfectivo=movs.filter(m=>m.metodo==='efectivo').reduce((s,m)=>s+(m.tipo==='ingreso'?1:-1)*Number(m.importe||0),0);
+  const totalVentas=ventas.reduce((s,r)=>s+Number(r.totalReporte||0),0),ventasHoy=ventas.filter(r=>r.fecha===todayStr()).reduce((s,r)=>s+Number(r.totalReporte||0),0);
+  document.getElementById('resumenCaja').innerHTML=`<div class="caja-resumen"><div class="caja-kpi"><small>Ventas acumuladas</small><b>${money(totalVentas)}</b></div><div class="caja-kpi"><small>Ventas de hoy</small><b>${money(ventasHoy)}</b></div><div class="caja-kpi"><small>Balance efectivo</small><b>${money(balanceEfectivo)}</b></div></div><div class="caja-resumen"><div class="caja-kpi"><small>Ingresos registrados</small><b>${money(ingresos)}</b></div><div class="caja-kpi"><small>Egresos registrados</small><b>${money(egresos)}</b></div><div class="caja-kpi"><small>Balance de movimientos</small><b>${money(ingresos-egresos)}</b></div></div>`;
+  const cont=document.getElementById('listaCaja');cont.innerHTML=movs.length?movs.map(m=>`<div class="caja-mov"><div><b>${escapeHtml(m.concepto||'Movimiento')}</b><div class="caja-meta">${escapeHtml(m.fecha||'')} · ${new Date(m.momento||Date.now()).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · ${escapeHtml(m.usuario||'')} · ${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</div></div><div class="monto" style="color:${m.tipo==='egreso'?'#C83D4B':'#25845B'}">${m.tipo==='egreso'?'−':'+'}${money(m.importe)}</div></div>`).join(''):'<div class="empty-state">No hay operaciones registradas.</div>';
+}
+
 function mostrarPanelAjustes(){
   document.querySelectorAll('.ajuste-vista').forEach(v=>v.style.display='none');
   document.getElementById('ajustesPanel').style.display = 'block';
@@ -2820,6 +3078,7 @@ async function abrirAjuste(nombre){
   if(nombre==='Datos') await cargarFormDatosGenerales();
   if(nombre==='Productos') await renderCatalogo();
   if(nombre==='Unidades') await renderUnidades();
+  if(nombre==='Deudores') await renderDeudores();
   if(nombre==='IPB') await renderIPB();
 }
 document.querySelectorAll('.ajuste-icono').forEach(b=>{ b.onclick = ()=>abrirAjuste(b.dataset.ajuste); });
@@ -3222,6 +3481,8 @@ document.querySelectorAll('nav.tabbar button[data-tab]').forEach(btn=>{
     if(n==='3') await renderTab3();
     if(n==='4'){ mostrarPanelAjustes(); await renderCatalogo(); await renderUnidades(); }
     if(n==='5') await renderAsesor();
+    if(n==='6') await renderDeudas();
+    if(n==='7') await renderCaja();
   };
 });
 
@@ -3265,6 +3526,7 @@ async function cargarProductosPruebaV1UnaVez(){
   await cargarProductosPruebaV1UnaVez();
   await asegurarJornada();
   await descartarVentasSinTerminar();
+  await migrarVentasACajaUnaVez();
   await cargarReporteActivo();
   await renderTab1();
   await renderListaVentas();
