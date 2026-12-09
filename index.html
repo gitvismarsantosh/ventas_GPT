@@ -930,6 +930,54 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
   #inicioTarjetas > .span2{grid-column:auto;}
   .gr-pasos{grid-template-columns:1fr;}
 }
+/* Rediseño de Análisis y Asesor · lectura comercial */
+#tab3,#tab5{padding-bottom:24px;}
+.analisis-intro{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 18px;margin-bottom:12px;border:1px solid rgba(89,169,245,.32);border-radius:14px;background:linear-gradient(120deg,rgba(89,169,245,.13),rgba(89,169,245,.035));}
+.analisis-intro h2{font-size:19px!important;margin:3px 0 5px!important;color:var(--text-dark)!important;letter-spacing:0!important;}
+.analisis-intro p{font-size:12px;color:var(--muted-dark);margin:0;line-height:1.5;max-width:760px;}
+.analisis-kicker,.analisis-label{font-size:10px;font-weight:800;letter-spacing:1px;color:#4B91D0;}
+.analisis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+.analisis-card,.asesor-card{border:1px solid var(--border)!important;border-radius:13px!important;padding:15px!important;background:rgba(255,255,255,.035)!important;min-width:0;}
+.analisis-card h2,.asesor-card h2{font-size:14px!important;margin:4px 0 11px!important;color:var(--text-dark)!important;letter-spacing:0!important;}
+.analisis-destacado{background:linear-gradient(135deg,rgba(89,169,245,.16),rgba(89,169,245,.045))!important;}
+.analisis-valor{font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--text-dark);margin:5px 0 2px;font-variant-numeric:tabular-nums;}
+.analisis-nota{font-size:11px;color:var(--muted-dark);line-height:1.45;margin:4px 0 10px;}
+.analisis-titulo{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.analisis-chip{font-size:9px;font-weight:800;letter-spacing:.7px;padding:5px 8px;border-radius:20px;background:rgba(89,169,245,.15);color:#4B91D0;}
+#tab3 canvas{display:block;width:100%;height:145px;margin:8px 0 4px;}
+.analisis-compara{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.analisis-compara>div{padding:10px;border-radius:9px;background:rgba(89,169,245,.08);min-width:0;}
+.analisis-compara small,.analisis-compara strong{display:block;}
+.analisis-compara small{font-size:10px;color:var(--muted-dark);}
+.analisis-compara strong{font-size:17px;margin-top:4px;overflow-wrap:anywhere;}
+.analisis-metrica{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--border-light);font-size:12px;}
+.analisis-metrica:last-child{border-bottom:0;}
+.analisis-barra-fila{margin:10px 0;}
+.analisis-barra-fila>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px;}
+.analisis-barra-fila b{white-space:nowrap;font-variant-numeric:tabular-nums;}
+.analisis-barra{height:6px;background:rgba(89,169,245,.13);border-radius:8px;overflow:hidden;margin-top:5px;}
+.analisis-barra i{display:block;height:100%;border-radius:8px;background:#59A9F5;min-width:0;}
+.analisis-subline{display:block;font-size:10px;color:var(--muted-dark);font-weight:400;margin-top:3px;}
+.asesor-intro{margin-bottom:12px;}
+.asesor-resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px;}
+.asesor-mini{padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(89,169,245,.07);min-width:0;}
+.asesor-mini span,.asesor-mini small{display:block;font-size:9px;letter-spacing:.45px;color:var(--muted-dark);}
+.asesor-mini b{display:block;font-size:18px;margin:5px 0;color:var(--text-dark);overflow-wrap:anywhere;}
+.asesor-mini small{font-size:10px;letter-spacing:0;}
+.asesor-producto{padding:11px 0;border-bottom:1px solid var(--border-light);}
+.asesor-producto:last-child{border-bottom:0;}
+.asesor-producto-cab{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;}
+.asesor-producto-cab span{font-size:9px;font-weight:800;letter-spacing:.4px;color:#438BCB;text-align:right;}
+.asesor-producto-cab span.asesor-alerta{color:#D66A52;}
+.asesor-datos{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:10px;color:var(--muted-dark);}
+.asesor-datos b{color:var(--text-dark);}
+.asesor-sugerencia{font-size:11px;margin-top:7px;padding:8px 10px;border-left:3px solid #59A9F5;background:rgba(89,169,245,.07);border-radius:0 7px 7px 0;color:var(--text-dark);}
+.asesor-guia p{font-size:12px;line-height:1.5;color:var(--muted-dark);margin:8px 0;}
+#tab5 .hallazgo-categoria{font-size:9px;letter-spacing:.8px;color:#4B91D0;}
+#tab5 .hallazgo-texto{font-size:12px;line-height:1.45;}
+@media(max-width:520px){.analisis-grid{grid-template-columns:1fr 1fr;gap:8px}.analisis-card,.asesor-card{padding:12px!important}.analisis-valor{font-size:21px}.analisis-intro{padding:14px}.asesor-resumen{gap:6px}.asesor-mini{padding:9px}.asesor-mini b{font-size:15px}.asesor-mini span{font-size:8px}}
+@media(min-width:850px){.analisis-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.analisis-grid>.card:nth-child(n){min-width:0}}
+
 </style>
 </head>
 <body>
@@ -1092,54 +1140,42 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 
   <!-- PESTAÑA 3: ANÁLISIS -->
   <section id="tab3" class="tab-content">
-    <div class="card">
-      <button class="primary" id="btnExportarPDF">Exportar PDF (reporte completo)</button>
+    <div class="analisis-intro">
+      <div><div class="analisis-kicker">INTELIGENCIA COMERCIAL</div><h2>Lectura del negocio</h2>
+      <p>Estudia tendencias, rentabilidad y comportamiento de compra. Estos indicadores describen lo que está ocurriendo; las recomendaciones están en Asesor.</p></div>
+      <button class="btn-pdf" id="btnExportarPDF" aria-label="Exportar informe PDF" title="Exportar informe PDF">PDF</button>
     </div>
-    <div class="card">
-      <h2>Ventas por hora (hoy)</h2>
-      <canvas id="chartHoras"></canvas>
+    <div class="analisis-grid">
+      <div class="card analisis-card analisis-destacado"><div class="analisis-label">VENTA PROMEDIO POR OPERACIÓN</div><div class="analisis-valor" id="an-ticket">$0.00</div><div class="analisis-nota" id="an-ticket-nota">Promedio histórico</div></div>
+      <div class="card analisis-card"><div class="analisis-label">UNIDADES POR OPERACIÓN</div><div class="analisis-valor" id="an-unidades">0</div><div class="analisis-nota">Tamaño medio de compra</div></div>
+      <div class="card analisis-card"><div class="analisis-label">UTILIDAD BRUTA ESTIMADA</div><div class="analisis-valor" id="an-utilidad">$0.00</div><div class="analisis-nota" id="an-margen">Margen no disponible</div></div>
+      <div class="card analisis-card"><div class="analisis-label">DÍAS CON ACTIVIDAD</div><div class="analisis-valor" id="an-dias">0</div><div class="analisis-nota">Días con ventas registradas</div></div>
     </div>
-    <div class="card">
-      <h2>Ranking de productos (hoy)</h2>
-      <div id="ranking"><div class="empty-state">Sin datos aún.</div></div>
+    <div class="card analisis-card">
+      <div class="analisis-titulo"><div><div class="analisis-label">RITMO COMERCIAL</div><h2>Ventas por hora · hoy</h2></div><span class="analisis-chip">HOY</span></div>
+      <canvas id="chartHoras"></canvas><div class="analisis-nota" id="an-hora-nota">Distribución de ingresos durante el día.</div>
     </div>
-    <div class="card">
-      <h2>Tendencia de ventas (últimos 7 días)</h2>
-      <p style="font-size:12px;color:var(--muted-dark);margin-top:-4px">Muestra el total vendido cada día de la última semana, para ver si las ventas suben, bajan o se mantienen.</p>
-      <canvas id="chartTendencia"></canvas>
+    <div class="card analisis-card">
+      <div class="analisis-titulo"><div><div class="analisis-label">EVOLUCIÓN</div><h2>Ventas diarias · últimos 7 días</h2></div></div>
+      <canvas id="chartTendencia"></canvas><div class="analisis-nota" id="an-tendencia-nota">Comparación del ritmo reciente.</div>
     </div>
-    <div class="card">
-      <h2>Semana actual vs. semana anterior</h2>
-      <div class="row">
-        <div>
-          <div class="stat-label">Esta semana</div>
-          <div class="stat-big" id="a-semanaActual">$0.00</div>
-        </div>
-        <div>
-          <div class="stat-label">Semana anterior</div>
-          <div class="stat-big" id="a-semanaAnterior">$0.00</div>
-        </div>
+    <div class="analisis-grid">
+      <div class="card analisis-card"><div class="analisis-label">COMPARACIÓN DE PERÍODOS</div><h2>Últimos 7 días vs. 7 anteriores</h2>
+        <div class="analisis-compara"><div><small>Período reciente</small><strong id="a-semanaActual">$0.00</strong></div><div><small>Período anterior</small><strong id="a-semanaAnterior">$0.00</strong></div></div><div class="analisis-nota" id="an-comparacion">Variación de ventas.</div>
+      </div>
+      <div class="card analisis-card"><div class="analisis-label">CALIDAD DE LA VENTA</div><h2>Composición de cada operación</h2>
+        <div class="analisis-metrica"><span>Productos distintos por venta</span><strong id="an-variedad">0</strong></div>
+        <div class="analisis-metrica"><span>Operaciones registradas</span><strong id="an-operaciones">0</strong></div>
+        <div class="analisis-metrica"><span>Ingreso medio por día activo</span><strong id="an-dia-promedio">$0.00</strong></div>
       </div>
     </div>
-    <div class="card">
-      <h2>Participación de productos en ventas (histórico)</h2>
-      <div id="participacion"><div class="empty-state">Sin datos aún.</div></div>
-    </div>
-    <div class="card">
-      <h2>Ranking histórico de más vendidos</h2>
-      <div id="rankingHistorico"><div class="empty-state">Sin datos aún.</div></div>
-    </div>
-    <div class="card">
-      <h2>Histórico diario</h2>
-      <div id="historico"><div class="empty-state">Sin datos aún.</div></div>
-    </div>
-    <div class="card">
-      <h2>Ventas por día</h2>
-      <div class="row" style="align-items:center; margin-bottom:8px;">
-        <button class="secondary" id="btnVentaAnterior">◀ Anterior</button>
-        <div style="text-align:center; font-size:12px; color:var(--muted-dark); align-self:center;" id="ventaPorDiaContador">0 / 0</div>
-        <button class="secondary" id="btnVentaSiguiente">Siguiente ▶</button>
-      </div>
+    <div class="card analisis-card"><div class="analisis-label">PESO DE CADA PRODUCTO</div><h2>Productos que más ingresos generan</h2><p class="analisis-nota">Participación de cada producto en el ingreso histórico. Permite identificar cuánto depende el negocio de unos pocos artículos.</p><div id="participacion"><div class="empty-state">Sin datos aún.</div></div></div>
+    <div class="card analisis-card"><div class="analisis-label">VOLUMEN Y ROTACIÓN</div><h2>Productos más vendidos</h2><div id="rankingHistorico"><div class="empty-state">Sin datos aún.</div></div></div>
+    <div class="card analisis-card"><div class="analisis-label">RENTABILIDAD</div><h2>Utilidad estimada por producto</h2><p class="analisis-nota">Se calcula con el costo guardado en cada línea de venta. Si el costo no estaba registrado, esa operación no se incluye en el cálculo.</p><div id="an-rentabilidad"><div class="empty-state">Sin datos suficientes.</div></div></div>
+    <div class="card analisis-card"><div class="analisis-label">PATRÓN DE COMPRA</div><h2>Días de mayor movimiento</h2><div id="an-semana"><div class="empty-state">Sin datos aún.</div></div></div>
+    <div class="card analisis-card"><div class="analisis-label">REGISTRO HISTÓRICO</div><h2>Resumen diario</h2><div id="historico"><div class="empty-state">Sin datos aún.</div></div></div>
+    <div class="card analisis-card"><div class="analisis-label">CONSULTA DETALLADA</div><h2>Ventas por día</h2>
+      <div class="row" style="align-items:center;margin-bottom:8px;"><button class="secondary" id="btnVentaAnterior">◀ Anterior</button><div style="text-align:center;font-size:12px;color:var(--muted-dark);align-self:center" id="ventaPorDiaContador">0 / 0</div><button class="secondary" id="btnVentaSiguiente">Siguiente ▶</button></div>
       <div id="ventasPorDia"><div class="empty-state">Sin datos aún.</div></div>
     </div>
   </section>
@@ -1240,11 +1276,14 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 
   <!-- PESTAÑA 5: ASESOR -->
   <section id="tab5" class="tab-content">
-    <div class="card">
-      <h2>Asesor del negocio</h2>
-      <p style="font-size:12px;color:var(--muted-dark);margin-top:-4px">Hallazgos generados automáticamente a partir de tus ventas, no solo estadísticas.</p>
-      <div id="listaHallazgos"><div class="empty-state">Analizando...</div></div>
-    </div>
+    <div class="analisis-intro asesor-intro"><div><div class="analisis-kicker">ASISTENTE DE DECISIONES</div><h2>Asesor del negocio</h2><p>Convierte el historial de ventas y las existencias actuales en señales para planificar compras, proteger la rentabilidad y aprovechar oportunidades.</p></div></div>
+    <div class="asesor-resumen" id="asesorResumen"></div>
+    <div class="card asesor-card"><div class="analisis-label">PLANIFICACIÓN DE COMPRAS</div><h2>Productos que conviene revisar para reponer</h2><p class="analisis-nota">Estimación basada en el ritmo de venta de los últimos 30 días y la existencia disponible. La sugerencia es orientativa: no conoce plazos de entrega ni compras en tránsito.</p><div id="asesorReposicion"><div class="empty-state">Analizando existencias y ventas...</div></div></div>
+    <div class="card asesor-card"><div class="analisis-label">DECISIÓN DE SURTIDO</div><h2>Productos con mayor salida</h2><p class="analisis-nota">Artículos que más unidades han vendido recientemente. Evalúa mantenerlos disponibles y priorizarlos al preparar el próximo pedido.</p><div id="asesorDemanda"></div></div>
+    <div class="card asesor-card"><div class="analisis-label">RENTABILIDAD DEL CATÁLOGO</div><h2>Productos con mayor margen de utilidad</h2><p class="analisis-nota">Margen calculado como (precio de venta − costo registrado) / precio de venta. Compara también la cantidad vendida: un margen alto no garantiza por sí solo una utilidad total alta.</p><div id="asesorMargen"></div></div>
+    <div class="card asesor-card"><div class="analisis-label">ALERTAS COMERCIALES</div><h2>Señales que requieren atención</h2><div id="listaHallazgos"><div class="empty-state">Analizando...</div></div></div>
+    <div class="card asesor-card"><div class="analisis-label">OPORTUNIDADES DE VENTA</div><h2>Productos que suelen comprarse juntos</h2><p class="analisis-nota">Identifica combinaciones frecuentes para organizar exhibición, sugerir complementos o preparar ofertas. No implica que debas rebajar precios.</p><div id="asesorComplementos"></div></div>
+    <div class="card asesor-card"><div class="analisis-label">CRITERIO PARA DECIDIR</div><h2>Cómo interpretar estas recomendaciones</h2><div class="asesor-guia"><p><b>Antes de comprar:</b> revisa existencia física, mercancía en tránsito, disponibilidad de efectivo y condiciones del proveedor.</p><p><b>Al elegir productos:</b> combina velocidad de salida, margen, utilidad total y estabilidad de la demanda; no decidas solo por el ranking de ventas.</p><p><b>Para evitar errores:</b> las estimaciones necesitan costos actualizados y ventas registradas de forma consistente. La aplicación no conoce estacionalidad futura ni compromisos externos.</p></div></div>
   </section>
 
   <!-- PESTAÑA 6: DEUDAS -->
@@ -2465,78 +2504,62 @@ document.getElementById('bvAnalisis').onclick = ()=>{ document.querySelector('na
 
 /* ======================= PESTAÑA 3: ANÁLISIS ======================= */
 async function renderTab3(){
-  const fecha = todayStr();
   const todos = await idbGetAll('reportes');
-  const cerradosHoy = todos.filter(r=>r.fecha===fecha && r.estado==='cerrado');
-
-  // Ventas por hora
-  const horas = new Array(24).fill(0);
-  cerradosHoy.forEach(r=>{const h=new Date(r.horaCierre).getHours(); horas[h]+=r.totalReporte;});
-  dibujarBarras('chartHoras', horas.map((v,h)=>pad(h)), horas, 1);
-
-  // Ranking completo
-  const rank = {};
-  cerradosHoy.forEach(r=>r.productos.forEach(p=>{
-    if(!rank[p.nombre]) rank[p.nombre]={cantidad:0,ingreso:0};
-    rank[p.nombre].cantidad += p.cantidad; rank[p.nombre].ingreso += p.subtotal;
-  }));
-  const rankArr = Object.entries(rank).sort((a,b)=>b[1].cantidad-a[1].cantidad);
-  const rankDiv = document.getElementById('ranking');
-  rankDiv.innerHTML = rankArr.length? rankArr.map(([nombre,d])=>`
-    <div class="rank-row"><span>${escapeHtml(nombre)}</span><span>${d.cantidad} uds · ${money(d.ingreso)}</span></div>`).join('')
-    : '<div class="empty-state">Sin datos aún.</div>';
-
-  // Tendencia de ventas (últimos 7 días)
-  function fechaOffset(n){const d=new Date(); d.setDate(d.getDate()-n); return todayStr(d);}
-  const cerradosTodos = todos.filter(r=>r.estado==='cerrado');
-  const dias7 = [];
-  for(let i=6;i>=0;i--) dias7.push(fechaOffset(i));
-  const totalesPorDia = dias7.map(f=>cerradosTodos.filter(r=>r.fecha===f).reduce((s,r)=>s+r.totalReporte,0));
-  dibujarBarras('chartTendencia', dias7.map(f=>{const [,m,d]=f.split('-'); return d+'-'+m;}), totalesPorDia, 1);
-
-  // Semana actual vs semana anterior
-  const diasSemanaActual = []; for(let i=0;i<7;i++) diasSemanaActual.push(fechaOffset(i));
-  const diasSemanaAnterior = []; for(let i=7;i<14;i++) diasSemanaAnterior.push(fechaOffset(i));
-  const totalSemanaActual = cerradosTodos.filter(r=>diasSemanaActual.includes(r.fecha)).reduce((s,r)=>s+r.totalReporte,0);
-  const totalSemanaAnterior = cerradosTodos.filter(r=>diasSemanaAnterior.includes(r.fecha)).reduce((s,r)=>s+r.totalReporte,0);
-  document.getElementById('a-semanaActual').textContent = money(totalSemanaActual);
-  document.getElementById('a-semanaAnterior').textContent = money(totalSemanaAnterior);
-
-  // Participación de productos en ventas (histórico) y ranking histórico
-  const histAgg = {};
-  cerradosTodos.forEach(r=>r.productos.forEach(p=>{
-    if(!histAgg[p.nombre]) histAgg[p.nombre]={cantidad:0,ingreso:0};
-    histAgg[p.nombre].cantidad += p.cantidad; histAgg[p.nombre].ingreso += p.subtotal;
-  }));
-  const totalHistorico = Object.values(histAgg).reduce((s,d)=>s+d.ingreso,0);
-  const partArr = Object.entries(histAgg).sort((a,b)=>b[1].ingreso-a[1].ingreso).slice(0,8);
-  const partDiv = document.getElementById('participacion');
-  partDiv.innerHTML = partArr.length? partArr.map(([nombre,d])=>{
-    const pct = totalHistorico? (d.ingreso/totalHistorico*100):0;
-    return `<div class="rank-row"><span>${escapeHtml(nombre)}</span><span>${pct.toFixed(1)}%</span></div>`;
-  }).join('') : '<div class="empty-state">Sin datos aún.</div>';
-
-  const rankHistArr = Object.entries(histAgg).sort((a,b)=>b[1].cantidad-a[1].cantidad).slice(0,10);
-  const rankHistDiv = document.getElementById('rankingHistorico');
-  rankHistDiv.innerHTML = rankHistArr.length? rankHistArr.map(([nombre,d])=>`
-    <div class="rank-row"><span>${escapeHtml(nombre)}</span><span>${d.cantidad} uds · ${money(d.ingreso)}</span></div>`).join('')
-    : '<div class="empty-state">Sin datos aún.</div>';
-
-  // Histórico diario
-  const resumenes = (await idbGetAll('resumenDiario')).sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  const hist = document.getElementById('historico');
-  hist.innerHTML = resumenes.length
-    ? resumenes.slice(0,14).map(r=>`
-      <div class="rank-row"><span>${r.fecha}</span><span>${money(r.totalVendido)} · ${r.cantidadReportes} reportes</span></div>`).join('')
-    : '<div class="empty-state">Sin datos aún.</div>';
-
-  // Ventas por día (navegación día por día, mostrando todas las ventas de ese día)
-  const porFecha = {};
-  cerradosTodos.forEach(r=>{ (porFecha[r.fecha] = porFecha[r.fecha] || []).push(r); });
-  historicoFechas = Object.keys(porFecha).sort((a,b)=>b.localeCompare(a));
-  historicoVentasPorFecha = porFecha;
-  historicoIndice = 0;
-  renderVentaPorDiaActual();
+  const cerrados = todos.filter(r=>r.estado==='cerrado');
+  const fecha = todayStr();
+  const cerradosHoy = cerrados.filter(r=>r.fecha===fecha);
+  const dias = n=>{const d=new Date();d.setDate(d.getDate()-n);return todayStr(d);};
+  const total = lista=>lista.reduce((s,r)=>s+(Number(r.totalReporte)||0),0);
+  const lineas = cerrados.flatMap(r=>(r.productos||[]).map(p=>({...p,fecha:r.fecha})));
+  const unidades = lista=>lista.reduce((s,r)=>s+(r.productos||[]).reduce((a,p)=>a+(Number(p.cantidad)||0),0),0);
+  const totalHistorico=total(cerrados), unidadesTotal=unidades(cerrados);
+  const diasActivos=new Set(cerrados.map(r=>r.fecha)).size;
+  const costoConocido=lineas.filter(p=>p.costo!=null && Number.isFinite(Number(p.costo)));
+  const ingresoConCosto=costoConocido.reduce((s,p)=>s+(Number(p.subtotal)||0),0);
+  const utilidad=costoConocido.reduce((s,p)=>s+((Number(p.precio)||0)-(Number(p.costo)||0))*(Number(p.cantidad)||0),0);
+  const margen=ingresoConCosto?utilidad/ingresoConCosto*100:null;
+  const setText=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  setText('an-ticket',money(cerrados.length?totalHistorico/cerrados.length:0));
+  setText('an-unidades',cerrados.length?(unidadesTotal/cerrados.length).toFixed(1):'0');
+  setText('an-utilidad',money(utilidad));
+  setText('an-margen',margen==null?'No hay costos registrados suficientes':`Margen bruto estimado: ${margen.toFixed(1)}% · ${costoConocido.length} líneas con costo`);
+  setText('an-dias',String(diasActivos));
+  setText('an-variedad',cerrados.length?(cerrados.reduce((s,r)=>s+new Set((r.productos||[]).map(p=>p.codigo||p.nombre)).size,0)/cerrados.length).toFixed(1):'0');
+  setText('an-operaciones',String(cerrados.length));
+  setText('an-dia-promedio',money(diasActivos?totalHistorico/diasActivos:0));
+  const horas=new Array(24).fill(0);
+  cerradosHoy.forEach(r=>{const h=new Date(r.horaCierre).getHours();if(Number.isFinite(h))horas[h]+=Number(r.totalReporte)||0;});
+  dibujarBarras('chartHoras',horas.map((v,h)=>pad(h)),horas,2);
+  const horaMax=horas.indexOf(Math.max(...horas));
+  setText('an-hora-nota',cerradosHoy.length?`Mayor ingreso hoy: ${pad(horaMax)}:00–${pad((horaMax+1)%24)}:00 (${money(horas[horaMax])}).`:'Hoy todavía no hay ventas cerradas.');
+  const ultimos7=Array.from({length:7},(_,i)=>dias(6-i));
+  const previos7=Array.from({length:7},(_,i)=>dias(13-i));
+  const vals7=ultimos7.map(f=>total(cerrados.filter(r=>r.fecha===f)));
+  dibujarBarras('chartTendencia',ultimos7.map(f=>{const [,m,d]=f.split('-');return d+'/'+m;}),vals7,1);
+  const t7=total(cerrados.filter(r=>ultimos7.includes(r.fecha)));
+  const p7=total(cerrados.filter(r=>previos7.includes(r.fecha)));
+  setText('a-semanaActual',money(t7));setText('a-semanaAnterior',money(p7));
+  const cambio=p7?((t7-p7)/p7*100):null;
+  setText('an-comparacion',cambio==null?(t7?'No hay período anterior con ventas para comparar.':'Sin actividad en ambos períodos.'):`${cambio>=0?'Aumento':'Disminución'} del ${Math.abs(cambio).toFixed(1)}% respecto a los 7 días anteriores.`);
+  setText('an-tendencia-nota',`Ingresos del período: ${money(t7)}. ${cambio==null?'':cambio>=0?'El ritmo está por encima':'El ritmo está por debajo'}${cambio==null?'': ' del período anterior'}.`);
+  const agg={};
+  lineas.forEach(p=>{const k=p.codigo||p.nombre;if(!agg[k])agg[k]={nombre:p.nombre,cantidad:0,ingreso:0,utilidad:0,ingresoCosto:0};agg[k].cantidad+=Number(p.cantidad)||0;agg[k].ingreso+=Number(p.subtotal)||0;if(p.costo!=null){agg[k].utilidad+=((Number(p.precio)||0)-(Number(p.costo)||0))*(Number(p.cantidad)||0);agg[k].ingresoCosto+=Number(p.subtotal)||0;}});
+  const arr=Object.values(agg);
+  const part=document.getElementById('participacion');
+  part.innerHTML=arr.length?arr.sort((a,b)=>b.ingreso-a.ingreso).slice(0,8).map(p=>{const pct=totalHistorico?p.ingreso/totalHistorico*100:0;return `<div class="analisis-barra-fila"><div><span>${escapeHtml(p.nombre)}</span><b>${pct.toFixed(1)}%</b></div><div class="analisis-barra"><i style="width:${pct.toFixed(1)}%"></i></div></div>`;}).join(''):'<div class="empty-state">Sin datos aún.</div>';
+  const rank=document.getElementById('rankingHistorico');
+  rank.innerHTML=arr.length?arr.sort((a,b)=>b.cantidad-a.cantidad).slice(0,10).map(p=>`<div class="rank-row"><span>${escapeHtml(p.nombre)}</span><span>${r2(p.cantidad)} uds · ${money(p.ingreso)}</span></div>`).join(''):'<div class="empty-state">Sin datos aún.</div>';
+  const rent=document.getElementById('an-rentabilidad');
+  const rentables=arr.filter(p=>p.ingresoCosto>0).sort((a,b)=>b.utilidad-a.utilidad).slice(0,8);
+  rent.innerHTML=rentables.length?rentables.map(p=>`<div class="rank-row"><span>${escapeHtml(p.nombre)}<small class="analisis-subline">${r2(p.cantidad)} uds vendidas</small></span><span>${money(p.utilidad)}<small class="analisis-subline">${(p.utilidad/p.ingresoCosto*100).toFixed(1)}% margen</small></span></div>`).join(''):'<div class="empty-state">No hay costos registrados en las ventas históricas.</div>';
+  const diasSemana=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const semana=Array(7).fill(0);cerrados.forEach(r=>{const d=new Date(r.fecha+'T12:00:00').getDay();semana[d]+=Number(r.totalReporte)||0;});
+  const maxDia=Math.max(...semana,1);
+  document.getElementById('an-semana').innerHTML=semana.map((v,i)=>`<div class="analisis-barra-fila"><div><span>${diasSemana[i]}</span><b>${money(v)}</b></div><div class="analisis-barra"><i style="width:${(v/maxDia*100).toFixed(1)}%"></i></div></div>`).join('');
+  const resumenes=(await idbGetAll('resumenDiario')).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  document.getElementById('historico').innerHTML=resumenes.length?resumenes.slice(0,14).map(r=>`<div class="rank-row"><span>${escapeHtml(r.fecha)}</span><span>${money(r.totalVendido)} · ${r.cantidadReportes} operaciones</span></div>`).join(''):'<div class="empty-state">Sin datos aún.</div>';
+  const porFecha={};cerrados.forEach(r=>{(porFecha[r.fecha]=porFecha[r.fecha]||[]).push(r);});
+  historicoFechas=Object.keys(porFecha).sort((a,b)=>b.localeCompare(a));historicoVentasPorFecha=porFecha;historicoIndice=0;renderVentaPorDiaActual();
 }
 
 let historicoFechas = [];
@@ -3515,7 +3538,7 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
 
   const imgHoras = document.getElementById('chartHoras').toDataURL('image/png');
   const imgTendencia = document.getElementById('chartTendencia').toDataURL('image/png');
-  const rankingHTML = document.getElementById('ranking').innerHTML;
+  const rankingHTML = document.getElementById('ranking')?.innerHTML || '<p>Consulta el ranking histórico incluido en este informe.</p>';
   const semanaActual = document.getElementById('a-semanaActual').textContent;
   const semanaAnterior = document.getElementById('a-semanaAnterior').textContent;
   const participacionHTML = document.getElementById('participacion').innerHTML;
@@ -3546,7 +3569,8 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
     .venta-productos{padding-left:10px;}
     .venta-producto-line{display:flex;justify-content:space-between;font-size:11px;color:#555;}
     .empty-state{color:#777;font-size:12px;}
-  </style></head><body>
+  
+</style></head><body>
     <h1>${escapeHtml(nombreNegocio)}</h1>
     <div class="encabezado-linea2">Datos de operaciones — ${fechaHoy}</div>
     <hr>
@@ -3580,136 +3604,57 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
 
 /* ======================= PESTAÑA 5: ASESOR DEL NEGOCIO ======================= */
 async function renderAsesor(){
-  const cont = document.getElementById('listaHallazgos');
-  const todos = await idbGetAll('reportes');
-  const cerrados = todos.filter(r=>r.estado==='cerrado');
-  if(cerrados.length < 5){
-    cont.innerHTML = '<div class="empty-state">Aún no hay suficientes ventas registradas para generar hallazgos.</div>';
-    return;
-  }
-
-  function fOffset(n){ const d=new Date(); d.setDate(d.getDate()-n); return todayStr(d); }
-  const diasReciente = []; for(let i=0;i<14;i++) diasReciente.push(fOffset(i));
-  const diasAnterior = []; for(let i=14;i<28;i++) diasAnterior.push(fOffset(i));
-  const recientes = cerrados.filter(r=>diasReciente.includes(r.fecha));
-  const anteriores = cerrados.filter(r=>diasAnterior.includes(r.fecha));
-
-  const hallazgos = [];
-
-  function agregarPorProducto(lista){
-    const agg = {};
-    lista.forEach(r=>r.productos.forEach(p=>{
-      if(!agg[p.nombre]) agg[p.nombre] = {cantidad:0, ingreso:0};
-      agg[p.nombre].cantidad += p.cantidad;
-      agg[p.nombre].ingreso += p.subtotal;
-    }));
-    return agg;
-  }
-  const aggReciente = agregarPorProducto(recientes);
-  const aggAnterior = agregarPorProducto(anteriores);
-  const nombresProductos = new Set([...Object.keys(aggReciente), ...Object.keys(aggAnterior)]);
-
-  nombresProductos.forEach(nombre=>{
-    const rec = aggReciente[nombre] || {cantidad:0,ingreso:0};
-    const ant = aggAnterior[nombre] || {cantidad:0,ingreso:0};
-    if(ant.ingreso >= 5){
-      const cambio = (rec.ingreso - ant.ingreso) / ant.ingreso;
-      if(cambio >= 0.20){
-        hallazgos.push({categoria:'OPORTUNIDAD', texto:`El producto ${nombre} aumentó sus ventas un ${Math.round(cambio*100)}% en las últimas 2 semanas.`, peso:cambio});
-      } else if(cambio <= -0.20){
-        hallazgos.push({categoria:'ATENCIÓN', texto:`El producto ${nombre} redujo sus ventas un ${Math.round(Math.abs(cambio)*100)}% en las últimas 2 semanas.`, peso:Math.abs(cambio)});
-      }
-    }
-    if(ant.cantidad>=1 && rec.cantidad >= ant.cantidad*1.3 && rec.cantidad>=3){
-      hallazgos.push({categoria:'REPOSICIÓN', texto:`El ritmo de venta de ${nombre} aumentó en las últimas 2 semanas; considera reabastecerlo pronto.`, peso:(rec.cantidad-ant.cantidad)});
-    }
-  });
-
-  const conteoA = {};
-  const conteoPar = {};
-  cerrados.forEach(r=>{
-    const nombres = [...new Set(r.productos.map(p=>p.nombre))];
-    nombres.forEach(a=>{ conteoA[a] = (conteoA[a]||0)+1; });
-    nombres.forEach(a=>{ nombres.forEach(c=>{
-      if(a===c) return;
-      const key = a+'|'+c;
-      conteoPar[key] = (conteoPar[key]||0)+1;
-    }); });
-  });
-  const paresVistos = new Set();
-  Object.keys(conteoPar).forEach(key=>{
-    const [a,c] = key.split('|');
-    if(paresVistos.has(a)) return;
-    if(conteoA[a] >= 4){
-      const pct = conteoPar[key]/conteoA[a];
-      if(pct >= 0.3){
-        hallazgos.push({categoria:'OPORTUNIDAD', texto:`Los productos ${a} y ${c} aparecen juntos en el ${Math.round(pct*100)}% de las ventas que incluyen ${a}.`, peso:pct});
-        paresVistos.add(a);
-      }
-    }
-  });
-
-  const porCliente = {};
-  cerrados.forEach(r=>{
-    if(!r.cliente) return;
-    (porCliente[r.cliente] = porCliente[r.cliente]||[]).push(r);
-  });
-  Object.entries(porCliente).forEach(([cliente, reportesCliente])=>{
-    if(reportesCliente.length < 3) return;
-    reportesCliente.sort((a,b)=>a.horaCierre-b.horaCierre);
-    const conteoProd = {};
-    reportesCliente.forEach(r=>{
-      const nombres = new Set(r.productos.map(p=>p.nombre));
-      nombres.forEach(n=> conteoProd[n] = (conteoProd[n]||0)+1);
-    });
-    const regulares = Object.entries(conteoProd).filter(([,c])=> c/reportesCliente.length >= 0.6).map(([n])=>n);
-    const ultimos = reportesCliente.slice(-2);
-    const nombresUltimos = new Set();
-    ultimos.forEach(r=>r.productos.forEach(p=>nombresUltimos.add(p.nombre)));
-    regulares.forEach(prod=>{
-      if(!nombresUltimos.has(prod)){
-        hallazgos.push({categoria:'CLIENTE', texto:`El cliente ${cliente} dejó de comprar ${prod}, que solía adquirir regularmente.`, peso:1});
-      }
-    });
-  });
-
-  function pctTransferencia(lista){
-    if(lista.length===0) return null;
-    const conTransf = lista.filter(r=>r.metodoPago==='transferencia' || r.metodoPago==='mixto').length;
-    return conTransf/lista.length;
-  }
-  const pctRec = pctTransferencia(recientes);
-  const pctAnt = pctTransferencia(anteriores);
-  if(pctRec!=null && pctAnt!=null && recientes.length>=5 && anteriores.length>=5){
-    const diferencia = (pctRec - pctAnt)*100;
-    if(diferencia >= 10){
-      hallazgos.push({categoria:'COBRO', texto:`El porcentaje de operaciones con transferencia subió de ${Math.round(pctAnt*100)}% a ${Math.round(pctRec*100)}% respecto al período anterior.`, peso:diferencia});
-    } else if(diferencia <= -10){
-      hallazgos.push({categoria:'COBRO', texto:`El porcentaje de operaciones con transferencia bajó de ${Math.round(pctAnt*100)}% a ${Math.round(pctRec*100)}% respecto al período anterior.`, peso:Math.abs(diferencia)});
-    }
-  }
-
-  hallazgos.sort((a,b)=> (b.peso||0) - (a.peso||0));
-  const top = hallazgos.slice(0,12);
-
-  if(top.length===0){
-    cont.innerHTML = '<div class="empty-state">No se encontraron hallazgos con suficiente evidencia por ahora.</div>';
-    return;
-  }
-
-  const coloresCategoria = {
-    'OPORTUNIDAD': 'var(--primary)',
-    'ATENCIÓN': 'var(--danger)',
-    'REPOSICIÓN': 'var(--primary)',
-    'CLIENTE': 'var(--muted-dark)',
-    'COBRO': 'var(--primary-dark)'
-  };
-
-  cont.innerHTML = top.map(h=>`
-    <div class="hallazgo-item">
-      <div class="hallazgo-categoria" style="color:${coloresCategoria[h.categoria]||'var(--text-dark)'}">${h.categoria}</div>
-      <div class="hallazgo-texto">${escapeHtml(h.texto)}</div>
-    </div>`).join('');
+  await asegurarJornada();
+  const [reportes,productos]=await Promise.all([idbGetAll('reportes'),idbGetAll('productos')]);
+  const cerrados=reportes.filter(r=>r.estado==='cerrado');
+  const offset=n=>{const d=new Date();d.setDate(d.getDate()-n);return todayStr(d);};
+  const recientes=cerrados.filter(r=>r.fecha>=offset(29));
+  const previos=cerrados.filter(r=>r.fecha>=offset(59)&&r.fecha<offset(29));
+  const agg={};
+  recientes.forEach(r=>(r.productos||[]).forEach(p=>{const k=p.codigo||p.nombre;if(!agg[k])agg[k]={nombre:p.nombre,cantidad:0,ingreso:0,utilidad:0,ingresoCosto:0,conCosto:0};const a=agg[k];a.cantidad+=Number(p.cantidad)||0;a.ingreso+=Number(p.subtotal)||0;if(p.costo!=null){a.utilidad+=((Number(p.precio)||0)-(Number(p.costo)||0))*(Number(p.cantidad)||0);a.ingresoCosto+=Number(p.subtotal)||0;a.conCosto++;}}));
+  const arr=Object.values(agg);
+  const ingreso=recientes.reduce((s,r)=>s+(Number(r.totalReporte)||0),0);
+  const unidades=recientes.reduce((s,r)=>s+(r.productos||[]).reduce((a,p)=>a+(Number(p.cantidad)||0),0),0);
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const variacion=previos.reduce((s,r)=>s+(Number(r.totalReporte)||0),0);
+  const variacionPct=variacion?(ingreso-variacion)/variacion*100:null;
+  const resumen=document.getElementById('asesorResumen');
+  resumen.innerHTML=`<div class="asesor-mini"><span>VENTAS · 30 DÍAS</span><b>${money(ingreso)}</b><small>${recientes.length} operaciones cerradas</small></div><div class="asesor-mini"><span>UNIDADES VENDIDAS</span><b>${r2(unidades)}</b><small>En los últimos 30 días</small></div><div class="asesor-mini"><span>TENDENCIA</span><b>${variacionPct==null?'—':(variacionPct>=0?'+':'')+variacionPct.toFixed(1)+'%'}</b><small>Frente a los 30 días previos</small></div>`;
+  // Reposición: 14 días de cobertura objetivo. Sin lead time conocido, no se presenta como pedido definitivo.
+  const repos=productos.map(p=>{
+    const a=agg[p.codigo]||{cantidad:0,ingreso:0};
+    const diario=a.cantidad/30;
+    const stock=Math.max(0,Number(existenciaActual(p))||0);
+    const objetivo=Math.ceil(diario*14);
+    const sugerido=Math.max(0,objetivo-stock);
+    return {...p,demanda:a.cantidad,diario,stock,objetivo,sugerido};
+  }).filter(p=>p.demanda>0).sort((a,b)=>(b.diario/(b.stock+0.25))-(a.diario/(a.stock+0.25)));
+  const reposEl=document.getElementById('asesorReposicion');
+  const urgentes=repos.filter(p=>p.stock<=p.diario*3 && p.diario>0);
+  reposEl.innerHTML=repos.length?repos.slice(0,12).map(p=>`<div class="asesor-producto"><div class="asesor-producto-cab"><b>${escapeHtml(p.nombre)}</b><span class="${p.stock<=p.diario*3?'asesor-alerta':''}">${p.stock<=p.diario*3?'STOCK CRÍTICO':p.stock<p.objetivo?'REVISAR REPOSICIÓN':'COBERTURA'}</span></div><div class="asesor-datos"><span>Existencia: <b>${r2(p.stock)}</b></span><span>Venta diaria: <b>${p.diario.toFixed(2)}</b></span><span>Objetivo 14 días: <b>${p.objetivo}</b></span></div><div class="asesor-sugerencia">${p.sugerido>0?`Sugerencia inicial: evaluar reponer ${p.sugerido} unidades.`:'La existencia cubre el objetivo estimado de 14 días.'}</div></div>`).join(''):'<div class="empty-state">Se necesitan ventas recientes para estimar reposición.</div>';
+  // Demanda de productos
+  const demanda=document.getElementById('asesorDemanda');
+  const topDemanda=arr.slice().sort((a,b)=>b.cantidad-a.cantidad).slice(0,8);
+  demanda.innerHTML=topDemanda.length?topDemanda.map((p,i)=>`<div class="rank-row"><span>${i+1}. ${escapeHtml(p.nombre)}</span><span>${r2(p.cantidad)} uds · ${money(p.ingreso)}</span></div>`).join(''):'<div class="empty-state">Sin ventas en los últimos 30 días.</div>';
+  // Margen por catálogo, con precio/costo vigentes. Aclara que es margen potencial al precio actual.
+  const margenes=productos.filter(p=>Number(p.precio)>0&&p.costo!=null&&Number(p.costo)>=0).map(p=>({...p,margen:(Number(p.precio)-Number(p.costo))/Number(p.precio)*100,ganancia:Number(p.precio)-Number(p.costo),vendido:(agg[p.codigo]||{}).cantidad||0})).sort((a,b)=>b.margen-a.margen);
+  document.getElementById('asesorMargen').innerHTML=margenes.length?margenes.slice(0,10).map(p=>`<div class="rank-row"><span>${escapeHtml(p.nombre)}<small class="analisis-subline">Precio ${money(p.precio)} · Costo ${money(p.costo)} · ${r2(p.vendido)} uds vendidas</small></span><span>${p.margen.toFixed(1)}%<small class="analisis-subline">${money(p.ganancia)} por unidad</small></span></div>`).join(''):'<div class="empty-state">Completa precio y costo en el catálogo para comparar márgenes.</div>';
+  // Parejas de productos observadas en operaciones recientes
+  const pares={};const conteos={};
+  recientes.forEach(r=>{const codigos=[...new Set((r.productos||[]).map(p=>p.codigo||p.nombre))];codigos.forEach(c=>conteos[c]=(conteos[c]||0)+1);for(let i=0;i<codigos.length;i++)for(let j=i+1;j<codigos.length;j++){const k=[codigos[i],codigos[j]].sort().join('||');pares[k]=(pares[k]||0)+1;}});
+  const nombrePorCodigo={};productos.forEach(p=>nombrePorCodigo[p.codigo]=p.nombre);
+  const topPares=Object.entries(pares).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  document.getElementById('asesorComplementos').innerHTML=topPares.length?topPares.map(([k,n])=>{const [a,b]=k.split('||');return `<div class="rank-row"><span>${escapeHtml(nombrePorCodigo[a]||a)} + ${escapeHtml(nombrePorCodigo[b]||b)}</span><span>${n} operaciones</span></div>`;}).join(''):'<div class="empty-state">Todavía no hay suficientes compras combinadas para detectar patrones.</div>';
+  // Hallazgos accionables: caída/crecimiento, cobertura y falta de costos.
+  const hallazgos=[];
+  const anteriorAgg={};
+  previos.forEach(r=>(r.productos||[]).forEach(p=>{const k=p.codigo||p.nombre;anteriorAgg[k]=(anteriorAgg[k]||0)+(Number(p.cantidad)||0);}));
+  arr.forEach(p=>{const ant=anteriorAgg[p.codigo]||anteriorAgg[p.nombre]||0;if(ant>=2&&p.cantidad>=ant*1.25)hallazgos.push({tipo:'OPORTUNIDAD',txt:`${p.nombre}: la cantidad vendida creció frente a los 30 días anteriores. Revisa si la existencia permite sostener ese ritmo.`});else if(ant>=3&&p.cantidad<=ant*.65)hallazgos.push({tipo:'REVISAR',txt:`${p.nombre}: la salida disminuyó notablemente. Antes de volver a comprar, comprueba si existe acumulación o cambio de demanda.`});});
+  urgentes.slice(0,5).forEach(p=>hallazgos.push({tipo:'REPOSICIÓN',txt:`${p.nombre}: al ritmo reciente, la existencia equivale a unos ${p.diario?(p.stock/p.diario).toFixed(1):'0'} días de venta. Verifica mercancía en tránsito y considera reponer.`}));
+  const sinCosto=productos.filter(p=>p.costo==null||!Number.isFinite(Number(p.costo))).length;
+  if(sinCosto)hallazgos.push({tipo:'DATOS',txt:`Hay ${sinCosto} productos sin costo registrado. Completar ese dato mejora la comparación de márgenes y la planificación de compras.`});
+  const hall=document.getElementById('listaHallazgos');
+  hall.innerHTML=hallazgos.length?hallazgos.slice(0,12).map(h=>`<div class="hallazgo-item"><div class="hallazgo-categoria">${h.tipo}</div><div class="hallazgo-texto">${escapeHtml(h.txt)}</div></div>`).join(''):'<div class="empty-state">No hay alertas relevantes con los datos disponibles. Continúa registrando ventas y costos para mejorar el análisis.</div>';
 }
 
 /* ======================= SALIR DEL SISTEMA ======================= */
