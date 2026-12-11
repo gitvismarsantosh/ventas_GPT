@@ -1028,6 +1028,58 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 #cardControlCaja button:disabled{cursor:default}
 #inicioTarjetas[style=""]{align-content:start;grid-auto-rows:max-content;padding-bottom:28px}
 #inicioTarjetas > .card.cv1:last-child{overflow:visible;height:auto;min-height:max-content}
+
+/* ---- Movimientos de productos / exportaciones / tabla IPB ---- */
+.card-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
+.card-cab h2{margin:0;}
+button.btn-mov-prod{flex:0 0 auto;width:auto;min-height:34px;padding:6px 14px;background:transparent;color:#1676C5;border:1px solid #1676C5;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;box-shadow:none;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
+button.btn-mov-prod:active{filter:brightness(.95);}
+.exp-botones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+button.btn-exp{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:38px;padding:6px 14px;}
+button.btn-exp svg{flex:0 0 auto;display:block;}
+.ipb-tabla .ipb-prod{width:1%;padding-right:14px;}
+.ipb-tabla .ipb-um{width:1%;padding-left:0;padding-right:18px;}
+.ipb-tabla .ipb-precio{width:1%;}
+.mov-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start;}
+.mov-layout .card{max-width:none;margin:0 0 14px;}
+.mov-lateral .card:last-child{margin-bottom:0;}
+.mov-sub{margin:-8px 0 10px;color:#718398;font-size:12px;}
+#movLista{max-height:calc(100vh - 330px);max-height:calc(100dvh - 330px);min-height:220px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px;}
+.mov-ficha{background:#FFFFFF;border:1px solid #DCE6F0;border-radius:10px;padding:10px 12px;margin:0 0 10px;}
+.mov-cab{display:flex;align-items:center;gap:10px;}
+.mov-img{flex:0 0 46px;width:46px;height:46px;border-radius:8px;object-fit:cover;background:#F3F8FD;border:1px solid #DCE6F0;display:flex;align-items:center;justify-content:center;color:#9AA9B8;font-size:18px;}
+.mov-id{flex:1 1 auto;min-width:0;}
+.mov-nombre{color:#18334D;font-size:14px;font-weight:700;overflow-wrap:anywhere;}
+.mov-cod{color:#718398;font-size:11px;margin-top:2px;}
+.mov-saldo{flex:0 0 auto;text-align:right;color:#718398;font-size:10px;line-height:1.35;}
+.mov-saldo b{display:block;color:#18334D;font-size:15px;}
+.mov-saldo b.agotado{color:#C83D4B;}
+.mov-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px;}
+.mov-cols.una{grid-template-columns:1fr;}
+.mov-col{background:#F3F8FD;border:1px solid #E8EEF5;border-radius:8px;padding:7px 9px;min-width:0;}
+.mov-col-t{color:#60758A;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;margin-bottom:5px;}
+.mov-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #E8EEF5;font-size:12px;color:#18334D;}
+.mov-item:last-of-type{border-bottom:0;}
+.mov-ref{min-width:0;overflow-wrap:anywhere;}
+.mov-ref small{display:block;color:#718398;font-size:10px;}
+.mov-val{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums;}
+.mov-val.ent{color:#25845B;}
+.mov-val.sal{color:#C83D4B;}
+.mov-vacio{color:#9AA9B8;font-size:11px;padding:3px 0;}
+.mov-tot{display:flex;justify-content:space-between;gap:8px;margin-top:5px;padding-top:5px;border-top:1px solid #DCE6F0;font-size:11px;color:#60758A;font-weight:700;}
+.tri{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;flex:0 0 auto;}
+.tri-up{border-bottom:10px solid #25845B;}
+.tri-dn{border-top:10px solid #C83D4B;}
+.mov-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mov-kpi{background:#F3F8FD;border:1px solid #E8EEF5;border-radius:8px;padding:9px 10px;min-width:0;}
+.mov-kpi small{display:flex;align-items:center;gap:6px;color:#718398;font-size:10px;}
+.mov-kpi b{display:block;margin-top:3px;color:#18334D;font-size:17px;overflow-wrap:anywhere;}
+.mov-top-item{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #E8EEF5;font-size:12px;color:#18334D;}
+.mov-top-item:last-child{border-bottom:0;}
+.mov-top-item span{min-width:0;overflow-wrap:anywhere;}
+.mov-top-item b{flex:0 0 auto;color:#C83D4B;display:inline-flex;align-items:center;gap:6px;}
+.mov-nota{color:#718398;font-size:11px;padding:2px 2px 8px;}
+@media(max-width:900px){.mov-layout{grid-template-columns:1fr;}#movLista{max-height:none;}.mov-cols{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -1178,10 +1230,7 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
         <div class="field"><label>Número de transferencia</label><input type="text" id="inNumTransferenciaMixta"></div>
         <div class="field"><label>Comprobante de transferencia</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="btnFotoTransferenciaMixta" aria-label="Tomar foto">📷</button><input type="file" id="fotoTransferenciaMixta" accept="image/*" capture="environment" hidden><img id="previewFotoMixta" class="foto-mini" hidden alt="Comprobante"></div></div>
       </div>
-      <div id="campoTransferenciaSimple" style="display:none; margin-top:10px;">
-        <div class="field"><label>Número de transferencia</label><input type="text" id="inNumTransferenciaSimple"></div>
-        <div class="field"><label>Comprobante de transferencia</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="btnFotoTransferenciaSimple" aria-label="Tomar foto">📷</button><input type="file" id="fotoTransferenciaSimple" accept="image/*" capture="environment" hidden><img id="previewFotoSimple" class="foto-mini" hidden alt="Comprobante"></div></div>
-      </div>
+      <div id="campoTransferenciaSimple" style="display:none; margin-top:10px;"></div>
       <div class="row" style="margin-top:14px">
         <button class="danger" id="btnBorrarReporte">Eliminar reporte</button>
         <button class="primary" id="btnFinVenta">Terminar venta</button>
@@ -1271,12 +1320,33 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
     <div id="ajusteProductos" class="ajuste-vista" style="display:none">
       <button class="secondary btn-volver" data-volver>← Ajustes</button>
     <div class="card">
-      <h2>Catálogo de productos</h2>
+      <div class="card-cab"><h2>Catálogo de productos</h2><button type="button" class="btn-mov-prod" id="btnMovimientosProductos">Movimientos de productos</button></div>
       <button class="primary" id="btnAgregarProducto" style="margin-bottom:12px">+ Agregar producto</button>
       <div class="vp-cats" id="catFiltroCats"></div>
       <div class="vp-buscador"><label for="catBuscar">Buscar producto por código o nombre</label><input id="catBuscar" type="search" list="catOpciones" placeholder="Escribe para localizar un producto…" autocomplete="off"><datalist id="catOpciones"></datalist></div>
       <div id="listaCatalogo"><div class="empty-state">Aún no hay productos en el catálogo.</div></div>
     </div>
+    </div>
+    <div id="ajusteMovimientos" class="ajuste-vista" style="display:none">
+      <button class="secondary btn-volver" id="btnVolverMovimientos">← Catálogo de productos</button>
+      <div class="mov-layout">
+        <div class="card mov-principal">
+          <h2>Movimientos de productos</h2>
+          <div class="mov-sub" id="movSub"></div>
+          <div class="vp-cats" id="movFiltros">
+            <button type="button" class="vp-cat activo" data-f="todos">Todos</button>
+            <button type="button" class="vp-cat" data-f="entradas">Entradas</button>
+            <button type="button" class="vp-cat" data-f="salidas">Salidas</button>
+          </div>
+          <div class="vp-buscador"><label for="movBuscar">Buscar producto por código o nombre</label><input id="movBuscar" type="search" placeholder="Escribe para localizar un producto…" autocomplete="off"></div>
+          <div id="movLista"></div>
+        </div>
+        <div class="mov-lateral">
+          <div class="card"><h2>Resumen del día</h2><div class="mov-kpis" id="movKpis"></div></div>
+          <div class="card"><h2>Más salidas del día</h2><div id="movTop"></div></div>
+          <div class="card"><h2>Agotados tras los movimientos</h2><div id="movAgotados"></div></div>
+        </div>
+      </div>
     </div>
     <div id="ajusteUnidades" class="ajuste-vista" style="display:none">
       <button class="secondary btn-volver" data-volver>← Ajustes</button>
@@ -1304,6 +1374,7 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
       <div class="card">
         <h2>Transferencias del día</h2>
         <p style="font-size:12px;color:#718398;margin-top:-5px">Pagos por transferencia (y la parte transferida de los pagos mixtos) de hoy. Este listado se elimina al finalizar el día.</p>
+        <div class="exp-botones" style="margin-bottom:12px"><button type="button" class="secondary btn-exp" id="btnTransfPDF"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">PDF</text></svg><span>Exportar PDF</span></button><button type="button" class="secondary btn-exp" id="btnTransfExcel"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#1D6F42" stroke-width="2"/><path d="M26 2v10h10" fill="#D5EBDD" stroke="#1D6F42" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#1D6F42"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">XLS</text></svg><span>Exportar Excel</span></button></div>
         <div id="resumenTransf"></div>
         <div id="listaTransf"></div>
       </div>
@@ -1325,7 +1396,7 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
             <div id="ipbTitulo" style="font-size:15px; font-weight:700; color:var(--text-dark);"></div>
             <div id="ipbSubtitulo" style="font-size:12px; color:var(--muted-dark);"></div>
           </div>
-          <button class="btn-pdf" id="btnIPB" aria-label="Generar PDF" title="Generar PDF"><svg viewBox="0 0 40 48" width="34" height="40" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">PDF</text></svg></button>
+          <div class="exp-botones"><button type="button" class="secondary btn-exp" id="btnIPB"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">PDF</text></svg><span>Exportar PDF</span></button><button type="button" class="secondary btn-exp" id="btnIPBExcel"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#1D6F42" stroke-width="2"/><path d="M26 2v10h10" fill="#D5EBDD" stroke="#1D6F42" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#1D6F42"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">XLS</text></svg><span>Exportar Excel</span></button></div>
         </div>
         <div style="overflow-x:auto; margin-top:12px;"><table class="ipb-tabla" id="ipbTabla"></table></div>
       </div>
@@ -1685,10 +1756,7 @@ async function renderTab2(){
     const pm=document.getElementById('previewFotoMixta');pm.hidden=!reporteActivo.comprobanteTransferencia;if(!pm.hidden)pm.src=reporteActivo.comprobanteTransferencia;
   } else if(reporteActivo.metodoPago === 'transferencia'){
     camposMixto.style.display = 'none';
-    campoTransferenciaSimple.style.display = 'block';
-    document.getElementById('inNumTransferenciaSimple').value = reporteActivo.numeroTransferencia || '';
-    enlazarFotoComprobante('btnFotoTransferenciaSimple','fotoTransferenciaSimple','previewFotoSimple');
-    const ps=document.getElementById('previewFotoSimple');ps.hidden=!reporteActivo.comprobanteTransferencia;if(!ps.hidden)ps.src=reporteActivo.comprobanteTransferencia;
+    campoTransferenciaSimple.style.display = 'none';
   } else {
     camposMixto.style.display = 'none';
     campoTransferenciaSimple.style.display = 'none';
@@ -1866,10 +1934,7 @@ async function abrirEditarVenta(id){
         <div class="field"><label>Número de transferencia</label><input type="text" id="evNumMixto"></div>
         <div class="field"><label>Comprobante</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="evFotoMixtoBtn">📷</button><input type="file" id="evFotoMixto" accept="image/*" capture="environment" hidden><img id="evFotoMixtoPrev" class="foto-mini" hidden></div></div>
       </div>
-      <div id="evTransf" class="ev-campos" style="display:none">
-        <div class="field"><label>Número de transferencia</label><input type="text" id="evNumTransf"></div>
-        <div class="field"><label>Comprobante</label><div class="foto-comprobante"><button type="button" class="btn-foto" id="evFotoTransfBtn">📷</button><input type="file" id="evFotoTransf" accept="image/*" capture="environment" hidden><img id="evFotoTransfPrev" class="foto-mini" hidden></div></div>
-      </div>
+      <div id="evTransf" class="ev-campos" style="display:none"></div>
     </div>
     <div class="row ev-pie">
       <button class="secondary" id="evCancelar">Cancelar</button>
@@ -1883,7 +1948,7 @@ async function abrirEditarVenta(id){
   if(r.deudorId)selDeudorEd.value=String(r.deudorId);
   let fotoEditada=r.comprobanteTransferencia||null;
   const enlazarFotoEd=(btn,input,prev)=>{const b=overlay.querySelector(btn),i=overlay.querySelector(input),v=overlay.querySelector(prev);if(fotoEditada){v.src=fotoEditada;v.hidden=false;}b.onclick=()=>i.click();i.onchange=async()=>{if(!i.files||!i.files[0])return;try{fotoEditada=await convertirFotoComprobante(i.files[0]);v.src=fotoEditada;v.hidden=false;}catch(e){toast('No se pudo procesar la fotografía.','error');}};};
-  enlazarFotoEd('#evFotoMixtoBtn','#evFotoMixto','#evFotoMixtoPrev');enlazarFotoEd('#evFotoTransfBtn','#evFotoTransf','#evFotoTransfPrev');
+  enlazarFotoEd('#evFotoMixtoBtn','#evFotoMixto','#evFotoMixtoPrev');
 
   const cont = overlay.querySelector('#evLineas');
   const total = ()=> r2(lineas.reduce((t,l)=>t + (Number(l.precio)||0)*(Number(l.cantidad)||0), 0));
@@ -1967,7 +2032,6 @@ async function abrirEditarVenta(id){
   overlay.querySelector('#evPagoTransf').value = r.pagoTransferencia!=null ? r.pagoTransferencia : '';
   overlay.querySelector('#evPagoEfec').value = r.pagoEfectivo!=null ? r.pagoEfectivo : '';
   overlay.querySelector('#evNumMixto').value = r.metodoPago==='mixto' ? (r.numeroTransferencia||'') : '';
-  overlay.querySelector('#evNumTransf').value = r.metodoPago==='transferencia' ? (r.numeroTransferencia||'') : '';
   mostrarPago();
 
   overlay.querySelector('#evCancelar').onclick = ()=>overlay.remove();
@@ -2001,9 +2065,6 @@ async function abrirEditarVenta(id){
       if(!numeroTransferencia){ toast('Debes introducir el código de la transferencia.', 'error'); return; }
     } else if(metodo==='deuda'){
       const did=selDeudorEd.value;deudorSeleccionado=deudoresEdicion.find(d=>String(d.id)===did);if(!deudorSeleccionado){toast('Debes seleccionar un deudor para una venta a crédito.','warning');return;}
-    } else if(metodo==='transferencia'){
-      numeroTransferencia = overlay.querySelector('#evNumTransf').value.trim();
-      if(!numeroTransferencia){ toast('Debes introducir el código de la transferencia.', 'error'); return; }
     }
     // Ajuste de existencias: vendido de la jornada = vendido − antes + ahora
     const codigos = new Set([...Object.keys(cantAntes), ...Object.keys(nuevoPorCodigo)]);
@@ -2069,13 +2130,6 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
     }
     reporteActivo.pagoTransferencia = transferencia;
     reporteActivo.pagoEfectivo = efectivo;
-    reporteActivo.numeroTransferencia = numTransf;
-  } else if(reporteActivo.metodoPago === 'transferencia'){
-    const numTransf = document.getElementById('inNumTransferenciaSimple').value.trim();
-    if(!numTransf){
-      toast('Debes introducir el código de la transferencia.', 'error');
-      return;
-    }
     reporteActivo.numeroTransferencia = numTransf;
   }
   if(!(await confirmar('Está a punto de terminar la venta. ¿Desea continuar? Después podrá modificar los datos de la venta si lo desea.'))) return;
@@ -3110,12 +3164,9 @@ function pdfEnsamblar(paginas){
   for(let i=0;i<pdf.length;i++) bytes[i] = pdf.charCodeAt(i) & 255;
   return bytes;
 }
-const IPB_CABECERAS = ['Producto','U/M','Saldo inicial','Entradas','Venta del día','Existencia final'];
-function construirPdfEstadoOperaciones({titulo, negocio, fecha, filas}){
+const IPB_CABECERAS = ['Producto','U/M','Precio','Saldo inicial','Entradas','Venta del día','Existencia final'];
+function construirPdfEstadoOperaciones({titulo, negocio, fecha, filas, cabeceras=IPB_CABECERAS, anchos=[270,55,75,95,90,100,100], alinea=['l','l','r','r','r','r','r'], negrita=null}){
   const PH = 595, ML = 36, RH = 18, MARGEN_INF = 40;
-  const anchos = [300,70,100,100,110,100];
-  const cabeceras = IPB_CABECERAS;
-  const alinea = ['l','l','r','r','r','r'];
   const paginas = [];
   let c = '', rowTop = 0;
 
@@ -3142,8 +3193,9 @@ function construirPdfEstadoOperaciones({titulo, negocio, fecha, filas}){
     if(rowTop-RH < MARGEN_INF) nuevaPagina(false);
     let x = ML;
     f.forEach((v,i)=>{
-      const txt = pdfAjustar(v, anchos[i]-8, 9, false);
-      c += '0 g\n' + pdfT(x+4, rowTop-RH+5.5, txt, 9, false, alinea[i], anchos[i]-8);
+      const esNeg = negrita && negrita(f);
+      const txt = pdfAjustar(v, anchos[i]-8, 9, esNeg);
+      c += '0 g\n' + pdfT(x+4, rowTop-RH+5.5, txt, 9, esNeg, alinea[i], anchos[i]-8);
       x += anchos[i];
     });
     c += '0.80 G\n0.5 w\n'+ML+' '+(rowTop-RH)+' m '+(ML+anchos.reduce((a,b)=>a+b,0))+' '+(rowTop-RH)+' l S\n';
@@ -3166,7 +3218,7 @@ async function datosIPB(){
   const unidadPorCodigo = {}; unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
   const filas = productos.map(p=>{
     const unidadTexto = p.unidadCodigo && unidadPorCodigo[p.unidadCodigo] ? unidadPorCodigo[p.unidadCodigo].abreviatura : (p.unidadMedida || '');
-    return [p.codigo+' - '+p.nombre, unidadTexto, String(r2(p.existenciaInicial||0)), String(totalAgregado(p)), String(r2(p.vendidoJornada||0)), String(existenciaActual(p))];
+    return [p.codigo+' - '+p.nombre, unidadTexto, Number(p.precio||0).toFixed(2), String(r2(p.existenciaInicial||0)), String(totalAgregado(p)), String(r2(p.vendidoJornada||0)), String(existenciaActual(p))];
   });
   const negocio = (await obtenerDatosGenerales()).negocio;
   const fecha = new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
@@ -3186,21 +3238,258 @@ async function renderIPB(){
     tabla.innerHTML = '<tr><td>No hay productos en el catálogo.</td></tr>';
     return;
   }
-  tabla.innerHTML = '<thead><tr>' + IPB_CABECERAS.map((h,i)=>`<th class="${i>=2?'num':''}">${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>'
-    + d.filas.map(f=>'<tr>'+f.map((v,i)=>i===IPB_CABECERAS.indexOf('% de venta') ? celdaPctIPB(v) : `<td class="${i>=2?'num':''}">${escapeHtml(v)}</td>`).join('')+'</tr>').join('')
+  const claseIPB = i=>i===0?'ipb-prod':(i===1?'ipb-um':(i===2?'num ipb-precio':'num'));
+  tabla.innerHTML = '<thead><tr>' + IPB_CABECERAS.map((h,i)=>`<th class="${claseIPB(i)}">${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>'
+    + d.filas.map(f=>'<tr>'+f.map((v,i)=>i===IPB_CABECERAS.indexOf('% de venta') ? celdaPctIPB(v) : `<td class="${claseIPB(i)}">${escapeHtml(v)}</td>`).join('')+'</tr>').join('')
     + '</tbody>';
+}
+
+/* ======================= EXPORTAR (PDF / EXCEL) ======================= */
+const MIME_PDF = 'application/pdf';
+const MIME_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+// Permite elegir dónde se guarda el archivo: selector de guardado del navegador si existe;
+// si no, la hoja de compartir/guardar del sistema; y como último recurso, la descarga normal.
+async function guardarArchivoUsuario(blob, nombre, mime, ext, descripcion){
+  if(typeof window.showSaveFilePicker === 'function'){
+    try{
+      const h = await window.showSaveFilePicker({suggestedName:nombre, types:[{description:descripcion, accept:{[mime]:[ext]}}]});
+      const w = await h.createWritable(); await w.write(blob); await w.close();
+      toast('Archivo guardado.'); return;
+    }catch(e){
+      if(e && e.name==='AbortError') return;
+    }
+  }
+  try{
+    const file = new File([blob], nombre, {type:mime});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:nombre});
+      return;
+    }
+  }catch(e){
+    if(e && e.name==='AbortError') return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 30000);
+  toast('Archivo descargado en la carpeta de descargas del dispositivo.');
+}
+
+function crc32(bytes){
+  if(!crc32.t){ crc32.t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); crc32.t[n]=c>>>0; } }
+  let crc = 0xFFFFFFFF;
+  for(let i=0;i<bytes.length;i++) crc = crc32.t[(crc^bytes[i])&255] ^ (crc>>>8);
+  return (crc ^ 0xFFFFFFFF)>>>0;
+}
+function zipSinCompresion(archivos){
+  const enc = new TextEncoder(), partes = [], central = [];
+  const u16 = n=>[n&255,(n>>8)&255], u32 = n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  let offset = 0;
+  archivos.forEach(a=>{
+    const nom = enc.encode(a.nombre), dat = enc.encode(a.texto), crc = crc32(dat), tam = dat.length;
+    const local = new Uint8Array([0x50,0x4B,3,4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(tam), ...u32(tam), ...u16(nom.length), ...u16(0)]);
+    partes.push(local, nom, dat);
+    central.push(new Uint8Array([0x50,0x4B,1,2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(tam), ...u32(tam), ...u16(nom.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]), nom);
+    offset += local.length + nom.length + dat.length;
+  });
+  let tamCentral = 0; central.forEach(p=>{ tamCentral += p.length; });
+  const fin = new Uint8Array([0x50,0x4B,5,6, ...u16(0), ...u16(0), ...u16(archivos.length), ...u16(archivos.length), ...u32(tamCentral), ...u32(offset), ...u16(0)]);
+  return new Blob([...partes, ...central, fin], {type:MIME_XLSX});
+}
+function xmlEsc(v){ return String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function colExcel(i){ let s=''; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; }
+
+// columnas: [{titulo, ancho, tipo:'t'|'n'|'m'}]  (t = texto, n = número, m = importe con 2 decimales)
+// filas: arreglos de valores; filaTotal (opcional): última fila en negrita
+function crearXlsx({hoja, titulo, subtitulo, columnas, filas, filaTotal}){
+  const filasXml = [];
+  let r = 1;
+  const txt = (ref,v,st)=>'<c r="'+ref+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+  filasXml.push('<row r="'+r+'">'+txt('A'+r,titulo,3)+'</row>'); r++;
+  filasXml.push('<row r="'+r+'">'+txt('A'+r,subtitulo,0)+'</row>'); r++;
+  r++;
+  const filaCab = r;
+  filasXml.push('<row r="'+r+'">'+columnas.map((c,i)=>txt(colExcel(i)+r,c.titulo,1)).join('')+'</row>'); r++;
+  const celda = (c,i,v,neg)=>{
+    const ref = colExcel(i)+r;
+    if(c.tipo==='t' || v===''|| v==null) return txt(ref, v==null?'':v, neg?4:0);
+    const n = Number(v);
+    if(isNaN(n)) return txt(ref, v, neg?4:0);
+    return '<c r="'+ref+'" s="'+(c.tipo==='m'?(neg?5:2):(neg?6:0))+'"><v>'+n+'</v></c>';
+  };
+  filas.forEach(f=>{ filasXml.push('<row r="'+r+'">'+columnas.map((c,i)=>celda(c,i,f[i],false)).join('')+'</row>'); r++; });
+  if(filaTotal){ filasXml.push('<row r="'+r+'">'+columnas.map((c,i)=>celda(c,i,filaTotal[i],true)).join('')+'</row>'); r++; }
+  const ultima = colExcel(columnas.length-1)+(r-1);
+  const hojaXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:'+ultima+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="'+filaCab+'" topLeftCell="A'+(filaCab+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'
+    + columnas.map((c,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+c.ancho+'" customWidth="1"/>').join('')
+    + '</cols><sheetData>'+filasXml.join('')+'</sheetData></worksheet>';
+  const estilos = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    + '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts>'
+    + '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE9F7"/><bgColor indexed="64"/></patternFill></fill></fills>'
+    + '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF9AA9B8"/></left><right style="thin"><color rgb="FF9AA9B8"/></right><top style="thin"><color rgb="FF9AA9B8"/></top><bottom style="thin"><color rgb="FF9AA9B8"/></bottom><diagonal/></border></borders>'
+    + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    + '<cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+    + '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    + '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
+    + '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
+    + '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
+    + '<xf numFmtId="2" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/>'
+    + '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>'
+    + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const nombreHoja = xmlEsc(String(hoja).replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31));
+  return zipSinCompresion([
+    {nombre:'[Content_Types].xml', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {nombre:'_rels/.rels', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {nombre:'xl/workbook.xml', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+nombreHoja+'" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {nombre:'xl/_rels/workbook.xml.rels', texto:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {nombre:'xl/styles.xml', texto:estilos},
+    {nombre:'xl/worksheets/sheet1.xml', texto:hojaXml}
+  ]);
 }
 
 document.getElementById('btnIPB').onclick = async ()=>{
   const d = await datosIPB();
   if(d.filas.length===0){ toast('No hay productos en el catálogo.', 'warning'); return; }
-  const bytes = construirPdfEstadoOperaciones(d);
-  const blob = new Blob([bytes], {type:'application/pdf'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'Estado de operaciones del dia.pdf';
-  a.click();
+  const blob = new Blob([construirPdfEstadoOperaciones(d)], {type:MIME_PDF});
+  await guardarArchivoUsuario(blob, 'Estado de operaciones del dia.pdf', MIME_PDF, '.pdf', 'Documento PDF');
 };
+document.getElementById('btnIPBExcel').onclick = async ()=>{
+  const d = await datosIPB();
+  if(d.filas.length===0){ toast('No hay productos en el catálogo.', 'warning'); return; }
+  const tipos = ['t','t','m','n','n','n','n'], anchos = [46,9,11,14,12,14,16];
+  const blob = crearXlsx({
+    hoja:'Estado de operaciones', titulo:d.titulo, subtitulo:d.negocio ? d.negocio+'   |   '+d.fecha : d.fecha,
+    columnas:IPB_CABECERAS.map((h,i)=>({titulo:h, ancho:anchos[i], tipo:tipos[i]})), filas:d.filas
+  });
+  await guardarArchivoUsuario(blob, 'Estado de operaciones del dia.xlsx', MIME_XLSX, '.xlsx', 'Libro de Microsoft Excel');
+};
+
+/* ---- Transferencias del día: exportación ---- */
+const TRANSF_CABECERAS = ['Hora','Reporte','Nombre','Tipo de pago','Nro carnet','Teléfono','Id Venta','Nro transferencia','Total de la venta','Transferido'];
+async function datosTransferenciasDia(){
+  const hoy = todayStr();
+  const rs = (await idbGetAll('reportes')).filter(r=>r.fecha===hoy&&r.estado==='cerrado'&&(r.metodoPago==='transferencia'||r.metodoPago==='mixto')).sort((a,b)=>(a.horaCierre||0)-(b.horaCierre||0));
+  const imp = r=>r.metodoPago==='mixto'?Number(r.pagoTransferencia||0):Number(r.totalReporte||0);
+  const filas = rs.map(r=>{
+    const d = r.datosTransferencia||{};
+    return [horaCorta(r.horaCierre||r.horaInicio||Date.now()), 'N°'+r.numeroConsecutivo, d.nombre||r.cliente||'', r.metodoPago==='mixto'?'Pago mixto':'Transferencia', d.carnet||'', d.telefono||'', d.idVenta||'', r.numeroTransferencia||'', r2(r.totalReporte).toFixed(2), r2(imp(r)).toFixed(2)];
+  });
+  const total = r2(rs.reduce((t,r)=>t+imp(r),0));
+  const negocio = (await obtenerDatosGenerales()).negocio;
+  const fecha = new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
+  return {titulo:'Transferencias del día', negocio, fecha, filas, total, cantidad:rs.length};
+}
+document.getElementById('btnTransfPDF').onclick = async ()=>{
+  const d = await datosTransferenciasDia();
+  if(d.cantidad===0){ toast('Aún no hay transferencias hoy.', 'warning'); return; }
+  const filas = d.filas.concat([['','','TOTAL ('+d.cantidad+')','','','','','','',d.total.toFixed(2)]]);
+  const bytes = construirPdfEstadoOperaciones({titulo:d.titulo, negocio:d.negocio, fecha:d.fecha, filas, cabeceras:TRANSF_CABECERAS,
+    anchos:[40,48,128,64,80,72,64,100,66,66], alinea:['l','l','l','l','l','l','l','l','r','r'], negrita:f=>String(f[2]).indexOf('TOTAL (')===0});
+  await guardarArchivoUsuario(new Blob([bytes], {type:MIME_PDF}), 'Transferencias del dia.pdf', MIME_PDF, '.pdf', 'Documento PDF');
+};
+document.getElementById('btnTransfExcel').onclick = async ()=>{
+  const d = await datosTransferenciasDia();
+  if(d.cantidad===0){ toast('Aún no hay transferencias hoy.', 'warning'); return; }
+  const tipos = ['t','t','t','t','t','t','t','t','m','m'], anchos = [9,10,30,14,14,14,14,20,16,14];
+  const blob = crearXlsx({
+    hoja:'Transferencias del día', titulo:d.titulo, subtitulo:d.negocio ? d.negocio+'   |   '+d.fecha : d.fecha,
+    columnas:TRANSF_CABECERAS.map((h,i)=>({titulo:h, ancho:anchos[i], tipo:tipos[i]})), filas:d.filas,
+    filaTotal:['','','TOTAL ('+d.cantidad+')','','','','','','',d.total]
+  });
+  await guardarArchivoUsuario(blob, 'Transferencias del dia.xlsx', MIME_XLSX, '.xlsx', 'Libro de Microsoft Excel');
+};
+
+/* ======================= MOVIMIENTOS DE PRODUCTOS ======================= */
+let movFiltro = 'todos', movTxt = '';
+async function datosMovimientos(){
+  await asegurarJornada();
+  const hoy = todayStr();
+  const productos = (await idbGetAll('productos')).sort((a,b)=>a.codigo.localeCompare(b.codigo));
+  const unidades = await idbGetAll('unidades');
+  const unidadPorCodigo = {}; unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
+  const reps = (await idbGetAll('reportes')).filter(r=>r.fecha===hoy&&r.estado==='cerrado').sort((a,b)=>(a.horaCierre||0)-(b.horaCierre||0));
+  const salidasPor = {};
+  reps.forEach(r=>(r.productos||[]).forEach(l=>{
+    (salidasPor[l.codigo] = salidasPor[l.codigo] || []).push({
+      ref:'Reporte N°'+r.numeroConsecutivo,
+      detalle:[horaCorta(r.horaCierre||r.horaInicio||Date.now()), r.cliente || (r.datosTransferencia&&r.datosTransferencia.nombre) || ''].filter(Boolean).join(' · '),
+      cantidad:r2(l.cantidad), importe:r2(l.subtotal)
+    });
+  }));
+  return productos.map(p=>({
+    p,
+    unidad: p.unidadCodigo && unidadPorCodigo[p.unidadCodigo] ? unidadPorCodigo[p.unidadCodigo].abreviatura : (p.unidadMedida||''),
+    inicial: r2(p.existenciaInicial||0),
+    entradas: (p.agregados||[]).map((c,i)=>({ref:'Entrada '+(i+1), cantidad:r2(c)})),
+    salidas: salidasPor[p.codigo] || [],
+    actual: existenciaActual(p)
+  }));
+}
+async function renderMovimientos(){
+  const datos = await datosMovimientos();
+  const negocio = (await obtenerDatosGenerales()).negocio;
+  const fecha = new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('movSub').textContent = negocio ? negocio+'   |   '+fecha : fecha;
+  document.querySelectorAll('#movFiltros .vp-cat').forEach(b=>b.classList.toggle('activo', b.dataset.f===movFiltro));
+
+  // Resumen del día (no depende del filtro)
+  const conMov = datos.filter(x=>x.entradas.length||x.salidas.length);
+  const nEnt = datos.reduce((t,x)=>t+x.entradas.length,0), nSal = datos.reduce((t,x)=>t+x.salidas.length,0);
+  const impSal = r2(datos.reduce((t,x)=>t+x.salidas.reduce((s,y)=>s+y.importe,0),0));
+  document.getElementById('movKpis').innerHTML =
+    '<div class="mov-kpi"><small>Productos con movimiento</small><b>'+conMov.length+'</b></div>'
+    +'<div class="mov-kpi"><small>Sin movimiento</small><b>'+(datos.length-conMov.length)+'</b></div>'
+    +'<div class="mov-kpi"><small>Entradas <i class="tri tri-up"></i></small><b>'+nEnt+'</b></div>'
+    +'<div class="mov-kpi"><small>Salidas <i class="tri tri-dn"></i></small><b>'+nSal+'</b></div>'
+    +'<div class="mov-kpi" style="grid-column:1 / -1"><small>Importe de las salidas</small><b>'+money(impSal)+'</b></div>';
+
+  // Más salidas del día (por importe)
+  const top = datos.map(x=>({x, imp:r2(x.salidas.reduce((s,y)=>s+y.importe,0)), cant:r2(x.salidas.reduce((s,y)=>s+y.cantidad,0))})).filter(t=>t.imp>0).sort((a,b)=>b.imp-a.imp).slice(0,5);
+  document.getElementById('movTop').innerHTML = top.length
+    ? top.map(t=>'<div class="mov-top-item"><span>'+escapeHtml(t.x.p.nombre)+'<br><small style="color:#718398">'+t.cant+' '+escapeHtml(t.x.unidad)+'</small></span><b>'+money(t.imp)+' <i class="tri tri-dn"></i></b></div>').join('')
+    : '<div class="mov-vacio">Aún no hay salidas hoy.</div>';
+
+  // Agotados
+  const ago = datos.filter(x=>x.actual<=0 && (x.salidas.length||x.entradas.length)).slice(0,8);
+  document.getElementById('movAgotados').innerHTML = ago.length
+    ? ago.map(x=>'<div class="mov-top-item"><span>'+escapeHtml(x.p.nombre)+'</span><b style="color:#C83D4B">0 '+escapeHtml(x.unidad)+'</b></div>').join('')
+    : '<div class="mov-vacio">Ningún producto con movimientos hoy está agotado.</div>';
+
+  // Lista principal
+  const q = movTxt.trim().toLocaleLowerCase('es');
+  const verEnt = movFiltro!=='salidas', verSal = movFiltro!=='entradas';
+  const visibles = datos.filter(x=>{
+    if(q && !(x.p.codigo+' '+x.p.nombre).toLocaleLowerCase('es').includes(q)) return false;
+    return (verEnt && x.entradas.length) || (verSal && x.salidas.length);
+  });
+  const cont = document.getElementById('movLista');
+  if(visibles.length===0){
+    cont.innerHTML = '<div class="empty-state">'+(datos.length===0?'Aún no hay productos en el catálogo.':'No hay movimientos que coincidan con el filtro o la búsqueda.')+'</div>';
+    return;
+  }
+  const tri = t=>'<i class="tri '+(t==='e'?'tri-up':'tri-dn')+'"></i>';
+  cont.innerHTML = visibles.map(x=>{
+    const p = x.p, totE = r2(x.entradas.reduce((s,e)=>s+e.cantidad,0)), totS = r2(x.salidas.reduce((s,e)=>s+e.cantidad,0));
+    const img = p.imagen ? '<img class="mov-img" src="'+p.imagen+'" alt="'+escapeHtml(p.nombre)+'">' : '<div class="mov-img" aria-label="Sin imagen">▫</div>';
+    const colE = '<div class="mov-col"><div class="mov-col-t">Entradas del día</div>'
+      + (x.entradas.length ? x.entradas.map(e=>'<div class="mov-item"><span class="mov-ref">'+escapeHtml(e.ref)+'</span><span class="mov-val ent">+'+e.cantidad+' '+tri('e')+'</span></div>').join('') : '<div class="mov-vacio">Sin entradas hoy</div>')
+      + '<div class="mov-tot"><span>Total entradas</span><span class="mov-val ent">+'+totE+' '+tri('e')+'</span></div></div>';
+    const colS = '<div class="mov-col"><div class="mov-col-t">Salidas del día</div>'
+      + (x.salidas.length ? x.salidas.map(e=>'<div class="mov-item"><span class="mov-ref">'+escapeHtml(e.ref)+(e.detalle?'<small>'+escapeHtml(e.detalle)+'</small>':'')+'</span><span class="mov-val sal">−'+e.cantidad+' '+tri('s')+'</span></div>').join('') : '<div class="mov-vacio">Sin salidas hoy</div>')
+      + '<div class="mov-tot"><span>Total salidas</span><span class="mov-val sal">−'+totS+' '+tri('s')+'</span></div></div>';
+    return '<article class="mov-ficha"><div class="mov-cab">'+img
+      +'<div class="mov-id"><div class="mov-nombre">'+escapeHtml(p.nombre)+'</div><div class="mov-cod">'+escapeHtml(p.codigo)+' · '+escapeHtml(x.unidad)+' · Inicial: '+x.inicial+'</div></div>'
+      +'<div class="mov-saldo">Existencia actual<b class="'+(x.actual<=0?'agotado':'')+'">'+x.actual+'</b></div></div>'
+      +'<div class="mov-cols'+((verEnt&&verSal)?'':' una')+'">'+(verEnt?colE:'')+(verSal?colS:'')+'</div></article>';
+  }).join('')
+  + ((datos.length-conMov.length)>0 && movFiltro==='todos' && !q ? '<div class="mov-nota">'+(datos.length-conMov.length)+' productos sin movimientos hoy no se muestran.</div>' : '');
+}
+document.getElementById('btnMovimientosProductos').onclick = ()=>abrirAjuste('Movimientos');
+document.getElementById('btnVolverMovimientos').onclick = ()=>abrirAjuste('Productos');
+document.getElementById('movFiltros').addEventListener('click',e=>{ const b=e.target.closest('.vp-cat'); if(!b) return; movFiltro=b.dataset.f; renderMovimientos(); });
+document.getElementById('movBuscar').addEventListener('input',e=>{ movTxt=e.target.value; renderMovimientos(); });
 
 /* ======================= ACCESO Y USUARIOS ======================= */
 function nuevoSalt(){
@@ -3434,7 +3723,8 @@ async function renderCaja(){
   document.getElementById('cardControlCaja').classList.toggle('inactiva',!est.abierta);
   document.getElementById('btnCajaIngreso').disabled=!est.abierta; document.getElementById('btnCajaEgreso').disabled=!est.abierta;
   document.getElementById('btnAbrirCaja').disabled=!!est.abierta; document.getElementById('cajaFondoInicial').disabled=!!est.abierta; document.getElementById('btnCerrarCaja').disabled=!est.abierta;
-  document.getElementById('cajaEstadoApertura').textContent=est.abierta?'Caja abierta desde las '+horaCorta(est.horaApertura)+' · Efectivo inicial '+money(est.fondo||0):(est.horaApertura?'Caja cerrada. Puedes abrirla de nuevo.':'Caja cerrada.');
+  const textoApertura=est.abierta?'Caja abierta desde las '+horaCorta(est.horaApertura)+' · Efectivo inicial '+money(est.fondo||0):(est.horaApertura?'Caja cerrada. Puedes abrirla de nuevo.':'Caja cerrada.');
+  document.getElementById('cajaEstadoApertura').innerHTML='<b style="color:'+(est.abierta?'#25845B':'#C83D4B')+';font-weight:800">ESTADO ACTUAL: '+(est.abierta?'ABIERTO':'CERRADA')+'</b> '+escapeHtml(textoApertura);
   document.getElementById('cajaEstadoCierre').textContent=est.abierta?'Caja abierta.':(est.horaCierre?'Cerrada a las '+horaCorta(est.horaCierre)+' · Balance final '+money(balanceEfectivo):'Aún no se ha abierto la caja hoy.');
   const cont=document.getElementById('listaCaja');
   // La caja registra efectivo: se excluyen las transferencias de ventas, incluida la parte transferida de pagos mixtos.
@@ -3471,6 +3761,7 @@ async function abrirAjuste(nombre){
   if(nombre==='Unidades') await renderUnidades();
   if(nombre==='Deudores') await renderDeudores();
   if(nombre==='IPB') await renderIPB();
+  if(nombre==='Movimientos') await renderMovimientos();
   if(nombre==='Transferencias') await renderTransferencias();
 }
 document.querySelectorAll('.ajuste-icono').forEach(b=>{ b.onclick = ()=>abrirAjuste(b.dataset.ajuste); });
