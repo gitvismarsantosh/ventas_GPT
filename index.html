@@ -783,7 +783,7 @@ nav.tabbar::before{content:none!important;display:none!important;}
 #tab4 .ajustes-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
 #tab4 .ajuste-icono{flex:0 0 auto;width:auto;min-height:0;padding:10px 14px;gap:3px;white-space:nowrap;font-size:12px;}
 #tab4 .ajuste-icono::before{width:20px;height:20px;}
-#tab4 #cardCrearUsuario,#tab4 #ajusteDiagnostico{width:fit-content;max-width:100%;padding:12px 14px;}
+#tab4 #ajusteDiagnostico{width:fit-content;max-width:100%;padding:12px 14px;}
 /* ===== Cambios (v42): Ventas del día debajo de Sin reporte activo; % de venta del IPB ===== */
 @media (min-width:761px) and (orientation:landscape){
   #tab2.active{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(170px,1fr);}
@@ -884,6 +884,7 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 .al-etq{flex:0 0 auto;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;}
 .al-etq.agotado{background:#FDECEE;color:#C83D4B;}
 .al-etq.bajo{background:#FEF3E4;color:#B8650A;}
+#alLista.al-scroll{max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;}
 
 .gf-barras{display:flex;align-items:flex-end;gap:4px;height:112px;}
 .gf-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;}
@@ -1034,6 +1035,17 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 .card-cab h2{margin:0;}
 button.btn-mov-prod{flex:0 0 auto;width:auto;min-height:34px;padding:6px 14px;background:transparent;color:#1676C5;border:1px solid #1676C5;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;box-shadow:none;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
 button.btn-mov-prod:active{filter:brightness(.95);}
+button.btn-crear-usuario{width:auto;max-width:100%;min-height:0;padding:9px 16px;background:#1676C5;color:#fff;border:0;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;touch-action:manipulation;}
+button.btn-crear-usuario:active{filter:brightness(.92);}
+#tab4 #ajustesPanel > button.btn-crear-usuario{display:block;margin:0 0 12px;}
+.nu-tipos{display:flex;gap:8px;}
+.nu-tipos button{flex:1;min-height:38px;padding:8px 10px;background:#fff;color:#1676C5;border:1px solid #1676C5;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.nu-tipos button.activo{background:#1676C5;color:#fff;}
+.nu-lista{margin-top:12px;max-height:150px;overflow-y:auto;}
+.nu-fila{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #E8EEF5;font-size:13px;color:#18334D;}
+.nu-fila span{color:#718398;font-size:12px;}
+.cat-acciones{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.cat-acciones #btnAgregarProducto{flex:1 1 auto;width:auto;min-width:0;margin:0;}
 .exp-botones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 button.btn-exp{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:38px;padding:6px 14px;}
 button.btn-exp svg{flex:0 0 auto;display:block;}
@@ -1297,14 +1309,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
         <button class="ajuste-icono" data-ajuste="Pruebas" id="btnAjustePruebas" style="display:none"><span class="ico">🧪</span>Datos de prueba</button>
         <button class="ajuste-icono" data-ajuste="IPB"><span class="ico"><svg viewBox="0 0 40 48" width="34" height="40" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">PDF</text></svg></span>Generar IPB</button>
       </div>
-      <div class="card" id="cardCrearUsuario" style="display:none">
-        <h2>Crear usuario</h2>
-        <div class="field"><label>Tipo</label><div style="color:var(--text-dark); font-weight:600;">Cajero</div></div>
-        <div class="field"><label for="nuUsuario">Usuario</label><input type="text" id="nuUsuario" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
-        <div class="field"><label for="nuPin">Pin</label><input type="password" id="nuPin" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
-        <button class="primary" id="btnCrearUsuario">Crear cajero</button>
-        <div id="listaCajeros" style="margin-top:12px;"></div>
-      </div>
+      <button type="button" class="btn-crear-usuario" id="btnCrearUsuario" style="display:none">Crear usuario</button>
     </div>
     <div id="ajusteDatos" class="ajuste-vista" style="display:none">
       <button class="secondary btn-volver" data-volver>← Ajustes</button>
@@ -1320,8 +1325,8 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
     <div id="ajusteProductos" class="ajuste-vista" style="display:none">
       <button class="secondary btn-volver" data-volver>← Ajustes</button>
     <div class="card">
-      <div class="card-cab"><h2>Catálogo de productos</h2><button type="button" class="btn-mov-prod" id="btnMovimientosProductos">Movimientos de productos</button></div>
-      <button class="primary" id="btnAgregarProducto" style="margin-bottom:12px">+ Agregar producto</button>
+      <div class="card-cab"><h2>Catálogo de productos</h2></div>
+      <div class="cat-acciones"><button class="primary" id="btnAgregarProducto">+ Agregar producto</button><button type="button" class="btn-mov-prod" id="btnMovimientosProductos">Movimientos de productos</button></div>
       <div class="vp-cats" id="catFiltroCats"></div>
       <div class="vp-buscador"><label for="catBuscar">Buscar producto por código o nombre</label><input id="catBuscar" type="search" list="catOpciones" placeholder="Escribe para localizar un producto…" autocomplete="off"><datalist id="catOpciones"></datalist></div>
       <div id="listaCatalogo"><div class="empty-state">Aún no hay productos en el catálogo.</div></div>
@@ -1888,6 +1893,7 @@ async function eliminarVentaCerrada(id){
   await eliminarMovimientosVenta(id);
   await idbDelete('reportes', id);
   await actualizarResumenDiario(r.fecha);
+  try{ await actualizarAlertasInventario(); }catch(e){ console.warn('Alertas:', e); }
   await renderListaVentas();
   toast('Venta eliminada.');
 }
@@ -2087,6 +2093,7 @@ async function abrirEditarVenta(id){
     await idbPut('reportes', r);
     await actualizarMovimientosVenta(r);
     await actualizarResumenDiario(r.fecha);
+    try{ await actualizarAlertasInventario(); }catch(e){ console.warn('Alertas:', e); }
     overlay.remove();
     await renderListaVentas();
     toast('Venta modificada.');
@@ -2139,7 +2146,7 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
   reporteActivo.horaCierre=Date.now();
   await guardarReporteActivo();
   await acumularVendidoJornada(reporteActivo);
-  actualizarAlertasInventario().catch(()=>{});
+  try{ await actualizarAlertasInventario(); }catch(e){ console.warn('Alertas:', e); }
   await actualizarMovimientosVenta(reporteActivo);
   await actualizarResumenDiario(reporteActivo.fecha);
   reporteActivo = null;
@@ -2550,10 +2557,12 @@ async function actualizarAlertasInventario(){
   document.getElementById('alAgotados').textContent = agotados.length;
   document.getElementById('alBajos').textContent = bajos.length;
   const unidades = await idbGetAll('unidades'); const abrevU = {}; unidades.forEach(u=>{ abrevU[u.codigo]=u.abreviatura||u.nombre; });
-  const filasAl = agotados.slice(0,3).map(x=>({x,etq:'Agotado',cls:'agotado'})).concat(bajos.slice(0,5-Math.min(3,agotados.length)).map(x=>({x,etq:'Bajo',cls:'bajo'}))).slice(0,5);
+  const porNombre = (a,b)=>String(a.p.nombre||'').localeCompare(String(b.p.nombre||''),'es');
+  const filasAl = agotados.slice().sort(porNombre).map(x=>({x,etq:'Agotado',cls:'agotado'})).concat(bajos.map(x=>({x,etq:'Bajo',cls:'bajo'})));
   document.getElementById('alLista').innerHTML = filasAl.length ? filasAl.map(({x,etq,cls})=>
     '<div class="al-fila">'+miniImagenHTML(x.p, x.p.nombre)+'<div class="al-info"><div class="al-nom">'+escapeHtml(x.p.nombre)+'</div><div class="al-det">'+(cls==='agotado' ? 'Sin existencias' : 'Quedan '+x.actual+' de '+x.inicio)+' · '+escapeHtml(abrevU[x.p.unidadCodigo]||'')+'</div></div><span class="al-etq '+cls+'">'+etq+'</span></div>'
   ).join('') : '<div class="empty-state">Sin alertas: todas las existencias están por encima del 20 %.</div>';
+  document.getElementById('alLista').classList.toggle('al-scroll', filasAl.length>6);
 }
 async function renderInicioExtra(){
   const ses = await obtenerSesion();
@@ -3517,12 +3526,12 @@ async function obtenerSesion(){
   const c = await idbGet('config','sesion');
   return c && c.valor ? c.valor : null;
 }
-const ROL_TEXTO = {admin:'Administrador', cajero:'Cajero'};
-async function renderListaCajeros(){
-  const cajeros = (await obtenerUsuarios()).filter(u=>u.rol==='cajero');
-  document.getElementById('listaCajeros').innerHTML = cajeros.length
-    ? cajeros.map(u=>`<div style="padding:6px 0; border-bottom:1px solid var(--border-light); font-size:13px; color:var(--text-dark);">Cajero: <b>${escapeHtml(u.usuario)}</b></div>`).join('')
-    : '<div class="empty-state">Aún no hay cajeros creados.</div>';
+const ROL_TEXTO = {admin:'Administrador', cajero:'Vendedor'};
+async function renderListaUsuarios(cont){
+  const us = await obtenerUsuarios();
+  cont.innerHTML = us.length
+    ? us.map(u=>`<div class="nu-fila"><b>${escapeHtml(u.usuario)}</b><span>${ROL_TEXTO[u.rol]||escapeHtml(u.rol)}</span></div>`).join('')
+    : '<div class="empty-state">Aún no hay usuarios creados.</div>';
 }
 async function renderAcceso(){
   const ses = await obtenerSesion();
@@ -3540,8 +3549,7 @@ async function renderAcceso(){
   }
   const esAdmin = !!ses && ses.rol==='admin';
   document.getElementById('btnAjustePruebas').style.display = esAdmin ? '' : 'none';
-  document.getElementById('cardCrearUsuario').style.display = esAdmin ? 'block' : 'none';
-  if(esAdmin) await renderListaCajeros();
+  document.getElementById('btnCrearUsuario').style.display = esAdmin ? '' : 'none';
   if(ses){ try{ await renderInicioExtra(); }catch(e){ console.warn('Inicio:', e); } }
 }
 document.getElementById('btnEntrar').onclick = async ()=>{
@@ -3569,19 +3577,35 @@ document.getElementById('btnSalir').onclick = async ()=>{
 };
 document.getElementById('btnCrearUsuario').onclick = async ()=>{
   const ses = await obtenerSesion();
-  if(!ses || ses.rol!=='admin'){ toast('Solo el Admin puede crear usuarios.', 'error'); return; }
-  const u = document.getElementById('nuUsuario').value.trim();
-  const p = document.getElementById('nuPin').value;
-  if(!u || !p){ toast('Usuario y pin son obligatorios.', 'error'); return; }
-  const lista = await obtenerUsuarios();
-  if(lista.some(x=>x.usuario.toLowerCase()===u.toLowerCase())){ toast('Ese usuario ya existe.', 'error'); return; }
-  const salt = nuevoSalt();
-  lista.push({usuario:u, rol:'cajero', salt, hash: await hashPin(p, salt)});
-  await guardarUsuarios(lista);
-  document.getElementById('nuUsuario').value = '';
-  document.getElementById('nuPin').value = '';
-  await renderListaCajeros();
-  toast('Cajero creado: '+u);
+  if(!ses || ses.rol!=='admin'){ toast('Solo un Administrador puede crear usuarios.', 'error'); return; }
+  let tipo = 'cajero'; // 'cajero' es el rol interno del Vendedor
+  const ov = modalFormulario('Crear usuario', `
+    <div class="field"><label>Tipo de usuario</label><div class="nu-tipos"><button type="button" data-tipo="admin">Administrador</button><button type="button" data-tipo="cajero" class="activo">Vendedor</button></div></div>
+    <div class="field"><label for="nuUsuario">Usuario</label><input type="text" id="nuUsuario" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label for="nuPin">Pin</label><input type="password" id="nuPin" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label for="nuPin2">Repetir pin</label><input type="password" id="nuPin2" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+    <div class="row"><button class="secondary" id="nuCancelar" type="button">Cancelar</button><button class="primary" id="nuGuardar" type="button">Crear usuario</button></div>
+    <div class="nu-lista" id="nuLista"></div>`);
+  const lista = ov.querySelector('#nuLista');
+  await renderListaUsuarios(lista);
+  ov.querySelectorAll('.nu-tipos button').forEach(b=>{
+    b.onclick = ()=>{ tipo = b.dataset.tipo; ov.querySelectorAll('.nu-tipos button').forEach(x=>x.classList.toggle('activo', x===b)); };
+  });
+  ov.querySelector('#nuCancelar').onclick = ()=>ov.remove();
+  ov.querySelector('#nuGuardar').onclick = async ()=>{
+    const u = ov.querySelector('#nuUsuario').value.trim();
+    const p = ov.querySelector('#nuPin').value;
+    const p2 = ov.querySelector('#nuPin2').value;
+    if(!u || !p){ toast('Usuario y pin son obligatorios.', 'error'); return; }
+    if(p !== p2){ toast('Los dos pines no coinciden.', 'error'); return; }
+    const usuarios = await obtenerUsuarios();
+    if(usuarios.some(x=>x.usuario.toLowerCase()===u.toLowerCase())){ toast('Ese usuario ya existe.', 'error'); return; }
+    const salt = nuevoSalt();
+    usuarios.push({usuario:u, rol:tipo, salt, hash: await hashPin(p, salt)});
+    await guardarUsuarios(usuarios);
+    ov.remove();
+    toast((tipo==='admin' ? 'Administrador' : 'Vendedor')+' creado: '+u);
+  };
 };
 
 /* ======================= PANEL DE AJUSTES ======================= */
