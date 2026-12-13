@@ -1051,9 +1051,14 @@ button.btn-crear-usuario:active{filter:brightness(.92);}
 .nu-tipos button.activo{background:#1676C5;color:#fff;}
 .nu-lista{margin-top:12px;max-height:150px;overflow-y:auto;}
 .nu-fila{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #E8EEF5;font-size:13px;color:#18334D;}
-.nu-fila span{color:#718398;font-size:12px;}
+.nu-fila span{color:#718398;font-size:12px;margin-left:auto;}
+.nu-fila{align-items:center;}
+#avisoCajaCerrada{display:none;}
+#tab2.caja-cerrada > *{display:none !important;}
+#tab2.caja-cerrada > #avisoCajaCerrada{display:block !important;grid-column:1 / -1;grid-row:1;align-self:start;text-align:center;font-size:15px;line-height:1.6;padding:28px 20px;}
+#avisoCajaCerrada b{color:#C83D4B;}
 .cat-acciones{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-.cat-acciones #btnAgregarProducto{flex:1 1 auto;width:auto;min-width:0;margin:0;}
+.cat-acciones #btnAgregarProducto{flex:0 0 auto;width:auto;min-width:0;margin:0;}
 .exp-botones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 button.btn-exp{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:38px;padding:6px 14px;}
 button.btn-exp svg{flex:0 0 auto;display:block;}
@@ -1224,6 +1229,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 
   <!-- PESTAÑA 2: VENTA -->
   <section id="tab2" class="tab-content">
+    <div id="avisoCajaCerrada" class="card">No se pueden realizar operaciones de venta en este momento porque la caja está <b>CERRADA</b>. Vaya a la opción Caja y proceda a la apertura de la caja para poder hacer operaciones de ventas.</div>
     <div id="sinReporte" class="card cinta i-doc">
       <h2>Sin reporte activo</h2>
       <p style="font-size:14px;color:var(--muted);margin-top:0">Crea un nuevo reporte de venta. Puedes agregar los productos manualmente o escaneando su código QR.</p>
@@ -1683,6 +1689,7 @@ async function pedirNombreCliente(){
 }
 
 document.getElementById('btnNuevoReporte').onclick = async ()=>{
+  if(!(await controlarVentasPorCaja())) return;
   const datos = await pedirNombreCliente();
   if(datos===null) return;
   const fecha = todayStr();
@@ -1727,7 +1734,14 @@ function enlazarFotoComprobante(btnId,inputId,previewId){
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const data=await convertirFotoComprobante(f);reporteActivo.comprobanteTransferencia=data;await guardarReporteActivo();prev.src=data;prev.hidden=false;toast('Comprobante guardado.');}catch(e){toast('No se pudo procesar la fotografía.','error');}};
 }
 
+async function controlarVentasPorCaja(){
+  const abierta = !!(await obtenerEstadoCaja()).abierta;
+  document.getElementById('tab2').classList.toggle('caja-cerrada', !abierta);
+  return abierta;
+}
+
 async function renderTab2(){
+  await controlarVentasPorCaja();
   const cat = await catalogoPorCodigo();
   const sin = document.getElementById('sinReporte');
   const activo = document.getElementById('reporteActivo');
@@ -3564,7 +3578,7 @@ const ROL_TEXTO = {admin:'Administrador', cajero:'Vendedor'};
 async function renderListaUsuarios(cont){
   const us = await obtenerUsuarios();
   cont.innerHTML = us.length
-    ? us.map(u=>`<div class="nu-fila"><b>${escapeHtml(u.nombreCompleto||u.usuario)} <small style="font-weight:400;color:#718398">(${escapeHtml(u.usuario)})</small></b><span>${ROL_TEXTO[u.rol]||escapeHtml(u.rol)}</span></div>`).join('')
+    ? us.map(u=>`<div class="nu-fila"><b>${escapeHtml(u.nombreCompleto||u.usuario)} <small style="font-weight:400;color:#718398">(${escapeHtml(u.usuario)})</small></b><span>${ROL_TEXTO[u.rol]||escapeHtml(u.rol)}</span><button type="button" class="btn-mov-prod" data-modificar="${escapeHtml(u.usuario)}">Modificar</button></div>`).join('')
     : '<div class="empty-state">Aún no hay usuarios creados.</div>';
 }
 async function renderAcceso(){
@@ -3624,21 +3638,52 @@ document.getElementById('btnCrearUsuario').onclick = async ()=>{
   const lista = ov.querySelector('#nuLista');
   await renderListaUsuarios(lista);
   ov.querySelector('#nuTipo').onchange = e=>{ tipo=e.target.value; };
-  ov.querySelector('#nuCancelar').onclick = ()=>ov.remove();
-  ov.querySelector('#nuGuardar').onclick = async ()=>{
-    const nombreCompleto = ov.querySelector('#nuNombre').value.trim();
-    const u = ov.querySelector('#nuUsuario').value.trim();
-    const p = ov.querySelector('#nuPin').value;
-    const p2 = ov.querySelector('#nuPin2').value;
-    if(!nombreCompleto || !u || !p){ toast('Nombre y apellidos, usuario y pin son obligatorios.', 'error'); return; }
-    if(p !== p2){ toast('Los dos pines no coinciden.', 'error'); return; }
+  let editando = null; // nombre de usuario que se está modificando
+  const campo = id=>ov.querySelector('#'+id);
+  const limpiarFormulario = ()=>{
+    editando = null; tipo = 'cajero';
+    ['nuNombre','nuUsuario','nuPin','nuPin2'].forEach(id=>campo(id).value='');
+    campo('nuTipo').value = tipo;
+    campo('nuPin').placeholder = '';
+    campo('nuGuardar').textContent = 'Crear usuario';
+    ov.querySelector('h3').textContent = 'Gestionar usuarios';
+  };
+  lista.onclick = async e=>{
+    const boton = e.target.closest('[data-modificar]'); if(!boton) return;
+    const user = (await obtenerUsuarios()).find(x=>x.usuario===boton.dataset.modificar); if(!user) return;
+    editando = user.usuario; tipo = user.rol;
+    campo('nuNombre').value = user.nombreCompleto || user.usuario;
+    campo('nuUsuario').value = user.usuario;
+    campo('nuTipo').value = user.rol;
+    campo('nuPin').value = ''; campo('nuPin2').value = '';
+    campo('nuPin').placeholder = 'Dejar en blanco para no cambiarlo';
+    campo('nuGuardar').textContent = 'Guardar cambios';
+    ov.querySelector('h3').textContent = 'Modificar usuario: '+user.usuario;
+    ov.querySelector('.modal').scrollTop = 0;
+  };
+  campo('nuCancelar').onclick = ()=>{ if(editando) limpiarFormulario(); else ov.remove(); };
+  campo('nuGuardar').onclick = async ()=>{
+    const nombreCompleto = campo('nuNombre').value.trim();
+    const u = campo('nuUsuario').value.trim();
+    const p = campo('nuPin').value;
+    if(!nombreCompleto || !u || (!editando && !p)){ toast('Nombre y apellidos, usuario y pin son obligatorios.', 'error'); return; }
+    if(p !== campo('nuPin2').value){ toast('Los dos pines no coinciden.', 'error'); return; }
     const usuarios = await obtenerUsuarios();
-    if(usuarios.some(x=>x.usuario.toLowerCase()===u.toLowerCase())){ toast('Ese usuario ya existe.', 'error'); return; }
-    const salt = nuevoSalt();
-    usuarios.push({usuario:u, nombreCompleto, rol:tipo, salt, hash: await hashPin(p, salt)});
+    if(usuarios.some(x=>x.usuario!==editando && x.usuario.toLowerCase()===u.toLowerCase())){ toast('Ese usuario ya existe.', 'error'); return; }
+    const anterior = editando ? usuarios.find(x=>x.usuario===editando) : null;
+    if(anterior && anterior.rol==='admin' && tipo!=='admin' && usuarios.filter(x=>x.rol==='admin').length===1){ toast('Debe quedar al menos un Administrador.', 'error'); return; }
+    const datos = {usuario:u, nombreCompleto, rol:tipo};
+    if(p){ datos.salt = nuevoSalt(); datos.hash = await hashPin(p, datos.salt); }
+    if(anterior) Object.assign(anterior, datos); else usuarios.push(datos);
     await guardarUsuarios(usuarios);
+    const actual = await obtenerSesion();
+    const esSesionActual = !!anterior && !!actual && actual.usuario===editando;
     ov.remove();
-    toast((tipo==='admin' ? 'Administrador' : 'Vendedor')+' creado: '+u);
+    if(esSesionActual){
+      await idbPut('config', {clave:'sesion', valor:{usuario:u, rol:tipo}});
+      await renderAcceso();
+    }
+    toast(anterior ? 'Usuario actualizado: '+u : (tipo==='admin' ? 'Administrador' : 'Vendedor')+' creado: '+u);
   };
 };
 
@@ -4140,7 +4185,7 @@ document.querySelectorAll('nav.tabbar button[data-tab]').forEach(btn=>{
     const n = btn.dataset.tab;
     document.getElementById('tab'+n).classList.add('active');
     if(n==='1') await renderTab1();
-    if(n==='2') await renderListaVentas();
+    if(n==='2'){ await controlarVentasPorCaja(); await renderListaVentas(); }
     if(n==='3') await renderTab3();
     if(n==='4'){ mostrarPanelAjustes(); await renderCatalogo(); await renderUnidades(); }
     if(n==='5') await renderAsesor();
