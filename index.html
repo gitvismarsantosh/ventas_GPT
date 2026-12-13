@@ -1035,8 +1035,9 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 .inv-tabla{width:100%;border-collapse:collapse;min-width:620px;font-size:13px;color:#18334D;}
 .inv-tabla th,.inv-tabla td{padding:10px 9px;border-bottom:1px solid #E4ECF4;text-align:left;white-space:nowrap;}
 .inv-tabla th{background:#EEF6FD;color:#31536F;font-weight:700;}
-.inv-tabla td:nth-child(3),.inv-tabla td:nth-child(4),.inv-tabla td:nth-child(5){text-align:right;font-variant-numeric:tabular-nums;}
-.inv-tabla th:nth-child(3),.inv-tabla th:nth-child(4),.inv-tabla th:nth-child(5){text-align:right;}
+.inv-tabla td:nth-child(2),.inv-tabla td:nth-child(3),.inv-tabla td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;}
+.inv-tabla th:nth-child(2),.inv-tabla th:nth-child(3),.inv-tabla th:nth-child(4){text-align:right;}
+#movFiltros .vp-cat[data-f="inventario"]{margin-left:auto;}
 
 .card-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
 .card-cab h2{margin:0;}
@@ -3463,9 +3464,9 @@ async function renderMovimientos(){
     document.getElementById('movTop').parentElement.style.display='none';
     document.getElementById('movAgotados').parentElement.style.display='none';
     const cont=document.getElementById('movLista');
-    cont.innerHTML = productos.length ? '<div class="inv-tabla-wrap"><table class="inv-tabla"><thead><tr><th>Código</th><th>Producto</th><th>Existencia</th><th>Precio</th><th>Utilidad estimada</th></tr></thead><tbody>'+
+    cont.innerHTML = productos.length ? '<div class="inv-tabla-wrap"><table class="inv-tabla"><thead><tr><th>Producto</th><th>Existencia</th><th>Precio</th><th>Utilidad estimada</th></tr></thead><tbody>'+
       productos.map(p=>{const ex=existenciaActual(p), precio=Number(p.precio)||0, costo=p.costo==null?null:Number(p.costo), utilidad=costo==null?null:r2((precio-costo)*ex);
-        return '<tr><td>'+escapeHtml(p.codigo)+'</td><td>'+escapeHtml(p.nombre)+'</td><td>'+ex+'</td><td>'+money(precio)+'</td><td>'+(utilidad==null?'<span class="mov-vacio">Sin costo</span>':money(utilidad))+'</td></tr>';
+        return '<tr><td>'+escapeHtml(p.codigo)+' - '+escapeHtml(p.nombre)+'</td><td>'+ex+'</td><td>'+money(precio)+'</td><td>'+(utilidad==null?'<span class="mov-vacio">Sin costo</span>':money(utilidad))+'</td></tr>';
       }).join('')+'</tbody></table></div>' : '<div class="empty-state">Aún no hay productos en el catálogo.</div>';
     return;
   }
@@ -3821,7 +3822,7 @@ async function abrirAjuste(nombre){
   if(nombre==='Movimientos') await renderMovimientos();
   if(nombre==='Transferencias') await renderTransferencias();
 }
-document.querySelectorAll('.ajuste-icono').forEach(b=>{ b.onclick = ()=>abrirAjuste(b.dataset.ajuste); });
+document.querySelectorAll('.ajuste-icono[data-ajuste]').forEach(b=>{ b.onclick = ()=>abrirAjuste(b.dataset.ajuste); });
 document.querySelectorAll('[data-volver]').forEach(b=>{ b.onclick = mostrarPanelAjustes; });
 
 async function renderUnidades(){
