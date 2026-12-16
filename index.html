@@ -412,8 +412,17 @@ label{color:#60758A;font-size:12px;font-weight:600;}
 .ipv-tabla{color:#29445E;}
 .ipv-tabla th{background:#EFF5FA;color:#49647D;}
 .ipv-tabla td{border-color:var(--border-light);}
-.modal-disminuciones{width:min(900px,calc(100vw - 30px));max-width:900px;max-height:92vh;overflow:auto;}
-.disminucion-productos,.disminucion-razon,.disminucion-resumen{max-width:none;background:#F8FBFE;border:1px solid #D6E7F5;margin:8px 0;padding:12px;}
+.modal.modal-light.modal-disminuciones{width:min(1800px,96vw);max-width:1800px;max-height:94vh;overflow:hidden;padding:18px;}
+.disminuciones-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;max-height:calc(94vh - 85px);min-height:0;}
+.disminuciones-izquierda,.disminuciones-derecha{min-width:0;min-height:0;overflow-y:auto;padding:2px 5px 8px 2px;}
+.disminucion-productos,.disminucion-razon,.disminucion-resumen,.disminuciones-historial{max-width:none;background:#F8FBFE;border:1px solid #D6E7F5;margin:8px 0;padding:12px;}
+.disminuciones-historial{height:100%;display:flex;flex-direction:column;}
+.disminuciones-historial-lista{overflow-y:auto;min-height:180px;flex:1;padding-right:4px;}
+.dis-hist-item{border:1px solid #C9DCEC;background:#fff;border-radius:7px;padding:10px;margin:8px 0;color:#29445E;font-size:12px;}
+.dis-hist-cab{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #DCE7F0;padding-bottom:6px;margin-bottom:6px;}
+.dis-hist-producto{display:flex;justify-content:space-between;gap:8px;padding:3px 0;}
+.dis-exp-btn{display:inline-flex;align-items:center;gap:7px;}
+@media(max-width:850px){.modal.modal-light.modal-disminuciones{width:96vw;max-width:96vw;max-height:96vh;overflow-y:auto}.disminuciones-layout{grid-template-columns:1fr;max-height:none}.disminuciones-izquierda,.disminuciones-derecha{overflow:visible}.disminuciones-historial{min-height:300px;height:45vh;}}
 .dis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-height:34vh;overflow:auto;}
 .dis-producto{display:flex;align-items:center;gap:9px;border:1px solid #C9DCEC;padding:8px;border-radius:7px;min-width:0;}
 .dis-producto img,.dis-img-vacio{width:48px;height:48px;object-fit:cover;flex:none;background:#EAF4FC;display:grid;place-items:center;}
@@ -1062,7 +1071,8 @@ button.btn-foto{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;
 .inv-tabla th{background:#EEF6FD;color:#31536F;font-weight:700;}
 .inv-tabla td:nth-child(2),.inv-tabla td:nth-child(3),.inv-tabla td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;}
 .inv-tabla th:nth-child(2),.inv-tabla th:nth-child(3),.inv-tabla th:nth-child(4){text-align:right;}
-#movFiltros .vp-cat[data-f="inventario"]{margin-left:auto;}
+#movFiltros .vp-cat[data-f="disminuciones"]{margin-left:auto;}
+#movFiltros .vp-cat[data-f="inventario"]{margin-left:0;}
 
 .card-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
 .card-cab h2{margin:0;}
@@ -3614,54 +3624,96 @@ document.getElementById('movBuscar').addEventListener('input',e=>{ movTxt=e.targ
 
 
 /* ======================= DISMINUCIONES DE INVENTARIO ======================= */
+async function obtenerHistorialDisminuciones(){
+  const cfg=await idbGet('config','registroDisminuciones');
+  return Array.isArray(cfg?.valor)?cfg.valor.slice().sort((a,b)=>(b.momento||0)-(a.momento||0)):[];
+}
+function filasExportarDisminuciones(hist){
+  const filas=[];
+  hist.forEach(op=>{
+    const fecha=op.fecha||'', hora=op.momento?new Date(op.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'';
+    (op.productos||[]).forEach(pr=>filas.push([fecha,hora,op.razon||'',op.usuario?.nombre||op.usuario?.usuario||op.usuario||'',pr.codigo||'',pr.nombre||'',Number(pr.precio)||0,Number(pr.cantidad)||0,r2(Number(pr.importe)||((Number(pr.precio)||0)*(Number(pr.cantidad)||0)))]));
+  });
+  return filas;
+}
+function renderHistorialDisminuciones(contenedor,hist){
+  if(!hist.length){contenedor.innerHTML='<div class="empty-state">Todavía no se han registrado operaciones de disminución.</div>';return;}
+  contenedor.innerHTML=hist.map(op=>{
+    const fecha=op.fecha||'Fecha no disponible',hora=op.momento?new Date(op.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'';
+    const usuario=typeof op.usuario==='string'?op.usuario:(op.usuario?.nombre||op.usuario?.usuario||'');
+    const productos=op.productos||[],total=productos.reduce((t,p)=>t+(Number(p.importe)||((Number(p.precio)||0)*(Number(p.cantidad)||0))),0);
+    return `<article class="dis-hist-item"><div class="dis-hist-cab"><b>${escapeHtml(op.razon||'Disminución')}</b><span>${escapeHtml(fecha)} ${escapeHtml(hora)}</span></div>${usuario?`<div><b>Usuario:</b> ${escapeHtml(usuario)}</div>`:''}${productos.map(p=>`<div class="dis-hist-producto"><span>${escapeHtml(p.codigo||'')} - ${escapeHtml(p.nombre||'')} · ${Number(p.cantidad)||0}</span><b>${money(Number(p.importe)||((Number(p.precio)||0)*(Number(p.cantidad)||0)))}</b></div>`).join('')}<div class="dis-hist-cab" style="margin:6px 0 0;padding:6px 0 0"><b>Total de la operación</b><b>${money(total)}</b></div></article>`;
+  }).join('');
+}
+async function exportarHistorialDisminuciones(tipo){
+  const hist=await obtenerHistorialDisminuciones();
+  if(!hist.length){toast('No hay operaciones de disminución para exportar.','warning');return;}
+  const filas=filasExportarDisminuciones(hist),cab=['Fecha','Hora','Razón','Usuario','Código','Producto','Precio','Cantidad','Importe'];
+  const total= r2(filas.reduce((t,f)=>t+(Number(f[8])||0),0));
+  if(tipo==='excel'){
+    const blob=crearXlsx({hoja:'Disminuciones',titulo:'Registro de disminuciones',subtitulo:'Operaciones registradas: '+hist.length,columnas:cab.map((h,i)=>({titulo:h,ancho:[13,10,15,20,14,30,14,12,16][i],tipo:i===6||i===8?'m':i===7?'n':'t'})),filas,filaTotal:['','','','','','','','TOTAL',total]});
+    await guardarArchivoUsuario(blob,'Registro de disminuciones.xlsx',MIME_XLSX,'.xlsx','Libro de Microsoft Excel');
+  }else{
+    const pdfFilas=filas.map(f=>[f[0],f[1],f[2],f[3],f[4]+' - '+f[5],String(f[7]),money(f[8])]);
+    pdfFilas.push(['','','','','','TOTAL',money(total)]);
+    const bytes=construirPdfEstadoOperaciones({titulo:'Registro de disminuciones',negocio:'Operaciones registradas: '+hist.length,fecha:new Date().toLocaleDateString('es'),filas:pdfFilas,cabeceras:['Fecha','Hora','Razón','Usuario','Producto','Cantidad','Importe'],anchos:[58,38,58,68,155,48,75],alinea:['l','l','l','l','l','r','r'],negrita:f=>f[5]==='TOTAL'});
+    await guardarArchivoUsuario(new Blob([bytes],{type:MIME_PDF}),'Registro de disminuciones.pdf',MIME_PDF,'.pdf','Documento PDF');
+  }
+}
 async function abrirDisminuciones(){
   await asegurarJornada();
   const productos=(await idbGetAll('productos')).sort((a,b)=>a.nombre.localeCompare(b.nombre));
   if(!productos.length){toast('No hay productos en el catálogo.','warning');return;}
   const ov=document.createElement('div');ov.className='modal-overlay';
   ov.innerHTML=`<div class="modal modal-light modal-disminuciones"><h3>Registrar disminución</h3>
-    <div class="disminucion-razon card"><h2>Razón de disminución</h2><select id="disRazon"><option>Deterioro</option><option>Merma</option><option>Robo</option><option>Insumos</option></select></div>
-    <div class="disminucion-productos card"><h2>Seleccionar productos</h2><input id="disBuscar" type="search" placeholder="Buscar producto por código o nombre"><div class="dis-grid" id="disLista"></div></div>
-    <div class="disminucion-resumen card"><h2>Resumen de la disminución</h2><div id="disResumen">Selecciona productos y cantidades.</div><div class="dis-total" id="disTotal">Total: $ 0.00</div></div>
-    <div class="row"><button class="secondary" id="disCancelar">Cancelar</button><button class="primary" id="disTerminar">Terminar disminución</button></div></div>`;
+    <div class="disminuciones-layout"><section class="disminuciones-izquierda">
+      <div class="disminucion-razon card"><h2>Razón de disminución</h2><select id="disRazon"><option>Deterioro</option><option>Merma</option><option>Robo</option><option>Insumos</option></select></div>
+      <div class="disminucion-productos card"><h2>Seleccionar productos</h2><input id="disBuscar" type="search" placeholder="Buscar producto por código o nombre"><div class="dis-grid" id="disLista"></div></div>
+      <div class="disminucion-resumen card"><h2>Resumen de la disminución</h2><div id="disResumen">Selecciona productos y cantidades.</div><div class="dis-total" id="disTotal">Total: $ 0.00</div></div>
+      <div class="row"><button class="secondary" id="disCancelar">Cancelar</button><button class="primary" id="disTerminar">Terminar disminución</button></div>
+    </section><section class="disminuciones-derecha"><div class="disminuciones-historial card"><h2>Operaciones de disminución realizadas</h2>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="secondary dis-exp-btn" id="disExportarExcel"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#1D6F42" stroke-width="2"/><path d="M26 2v10h10" fill="#D5EBDD" stroke="#1D6F42" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#1D6F42"/><text x="20" y="35" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">XLS</text></svg>Exportar Excel</button>
+      <button type="button" class="secondary dis-exp-btn" id="disExportarPDF"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">PDF</text></svg>Exportar PDF</button></div>
+      <div class="disminuciones-historial-lista" id="disHistorialLista"></div></div></section></div></div>`;
   document.body.appendChild(ov);
-  const seleccion={};
-  const lista=ov.querySelector('#disLista'), resumen=ov.querySelector('#disResumen');
-  const fmt=n=>money(n);
+  const seleccion={},lista=ov.querySelector('#disLista'),resumen=ov.querySelector('#disResumen');
   function renderLista(){
     const q=ov.querySelector('#disBuscar').value.trim().toLowerCase();
     lista.innerHTML=productos.filter(p=>(p.codigo+' '+p.nombre).toLowerCase().includes(q)).map(p=>{
-      const disp=existenciaActual(p), qty=seleccion[p.codigo]?.cantidad||0;
+      const disp=existenciaActual(p),qty=seleccion[p.codigo]?.cantidad||0;
       const img=p.imagen?`<img src="${p.imagen}" alt="">`:'<span class="dis-img-vacio">▦</span>';
-      return `<article class="dis-producto">${img}<div class="dis-producto-info"><b>${escapeHtml(p.nombre)}</b><small>${escapeHtml(p.codigo)} · Disponible: ${disp}</small><small>Precio: ${fmt(p.precio)}</small><div class="dis-cantidad"><button type="button" data-menos="${escapeHtml(p.codigo)}">−</button><b>${qty}</b><button type="button" data-mas="${escapeHtml(p.codigo)}">+</button></div></div></article>`;
+      return `<article class="dis-producto">${img}<div class="dis-producto-info"><b>${escapeHtml(p.nombre)}</b><small>${escapeHtml(p.codigo)} · Disponible: ${disp}</small><small>Precio: ${money(p.precio)}</small><div class="dis-cantidad"><button type="button" data-menos="${escapeHtml(p.codigo)}">−</button><b>${qty}</b><button type="button" data-mas="${escapeHtml(p.codigo)}">+</button></div></div></article>`;
     }).join('')||'<div class="empty-state">No se encontraron productos.</div>';
   }
   function renderResumen(){
     const lineas=Object.entries(seleccion).filter(([c,x])=>x.cantidad>0);
-    resumen.innerHTML=lineas.length?lineas.map(([c,x])=>`<div class="dis-res-line"><span>${escapeHtml(x.nombre)} · ${x.cantidad}</span><b>${fmt(x.precio*x.cantidad)}</b></div>`).join(''):'Selecciona productos y cantidades.';
-    ov.querySelector('#disTotal').textContent='Total: '+fmt(lineas.reduce((t,[c,x])=>t+x.precio*x.cantidad,0));
+    resumen.innerHTML=lineas.length?lineas.map(([c,x])=>`<div class="dis-res-line"><span>${escapeHtml(x.nombre)} · ${x.cantidad}</span><b>${money(x.precio*x.cantidad)}</b></div>`).join(''):'Selecciona productos y cantidades.';
+    ov.querySelector('#disTotal').textContent='Total: '+money(lineas.reduce((t,[c,x])=>t+x.precio*x.cantidad,0));
   }
+  async function actualizarHistorial(){renderHistorialDisminuciones(ov.querySelector('#disHistorialLista'),await obtenerHistorialDisminuciones());}
   lista.addEventListener('click',e=>{
-    const mas=e.target.closest('[data-mas]'), menos=e.target.closest('[data-menos]'), cod=(mas||menos)?.dataset[mas?'mas':'menos'];if(!cod)return;
-    const p=productos.find(x=>x.codigo===cod), actual=seleccion[cod]?.cantidad||0, disponible=existenciaActual(p);
-    const nueva=mas?actual+1:Math.max(0,actual-1);
+    const mas=e.target.closest('[data-mas]'),menos=e.target.closest('[data-menos]'),cod=(mas||menos)?.dataset[mas?'mas':'menos'];if(!cod)return;
+    const p=productos.find(x=>x.codigo===cod),actual=seleccion[cod]?.cantidad||0,disponible=existenciaActual(p),nueva=mas?actual+1:Math.max(0,actual-1);
     if(nueva>disponible){toast('La cantidad supera la existencia disponible.','warning');return;}
     seleccion[cod]={nombre:p.nombre,precio:Number(p.precio||0),cantidad:nueva};renderLista();renderResumen();
   });
   ov.querySelector('#disBuscar').addEventListener('input',renderLista);
   ov.querySelector('#disCancelar').onclick=()=>ov.remove();
+  ov.querySelector('#disExportarExcel').onclick=()=>exportarHistorialDisminuciones('excel');
+  ov.querySelector('#disExportarPDF').onclick=()=>exportarHistorialDisminuciones('pdf');
   ov.querySelector('#disTerminar').onclick=async()=>{
     const lineas=Object.entries(seleccion).filter(([c,x])=>x.cantidad>0);
     if(!lineas.length){toast('Selecciona al menos un producto.','warning');return;}
     if(!(await confirmar('¿Registrar la disminución de inventario?')))return;
-    const razon=ov.querySelector('#disRazon').value, ses=await obtenerSesionUsuario(), fecha=todayStr(), momento=Date.now();
+    const razon=ov.querySelector('#disRazon').value,ses=await obtenerSesionUsuario(),fecha=todayStr(),momento=Date.now();
     for(const [codigo,x] of lineas){const p=await idbGet('productos',codigo);if(!p||x.cantidad>existenciaActual(p)){toast('La existencia cambió. Revisa las cantidades.','warning');return;}p.disminucionesJornada=r2((p.disminucionesJornada||0)+x.cantidad);await idbPut('productos',p);}
-    const cfg=await idbGet('config','registroDisminuciones'),hist=cfg?.valor||[];
+    const cfg=await idbGet('config','registroDisminuciones'),hist=Array.isArray(cfg?.valor)?cfg.valor:[];
     hist.push({id:uid(),razon,fecha,momento,usuario:ses,productos:lineas.map(([codigo,x])=>({codigo,nombre:x.nombre,precio:x.precio,cantidad:x.cantidad,importe:r2(x.precio*x.cantidad)}))});
     await idbPut('config',{clave:'registroDisminuciones',valor:hist});
-    ov.remove();await renderMovimientos();await renderIPV();toast('Disminución registrada correctamente.');
+    await actualizarHistorial();await renderMovimientos();await renderIPV();toast('Disminución registrada correctamente.');
+    Object.keys(seleccion).forEach(k=>delete seleccion[k]);renderLista();renderResumen();
   };
-  renderLista();renderResumen();
+  renderLista();renderResumen();await actualizarHistorial();
 }
 /* ======================= ACCESO Y USUARIOS ======================= */
 function nuevoSalt(){
