@@ -1512,15 +1512,23 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
         <button class="primary" id="btnCajaIngreso"><svg class="caja-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg><span>Registrar ingreso</span></button>
         <button class="secondary" id="btnCajaEgreso"><svg class="caja-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg><span>Registrar egreso</span></button>
       </div>
-      <h2>Operaciones de caja</h2>
-      <div id="listaCaja"><div class="empty-state">No hay operaciones registradas.</div></div>
+      <div class="caja-columnas">
+        <div>
+          <h2>Operaciones de caja</h2>
+          <div id="listaCaja"><div class="empty-state">No hay operaciones registradas.</div></div>
+        </div>
+        <aside class="card-divisas">
+          <h2>Compras de divisas</h2>
+          <div id="listaDivisas"></div>
+        </aside>
+      </div>
     </div>
   </section>
 
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.56</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.59</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Ventas</button>
   <button data-tab="7"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span>Caja</button>
@@ -4002,7 +4010,24 @@ document.getElementById('listaDeudas').addEventListener('click',e=>{const b=e.ta
 document.getElementById('filtroDeudorActivo')?.addEventListener('change',()=>renderDeudas());
 async function registrarMovimientoManual(tipo){
   const ov=modalFormulario(tipo==='ingreso'?'Registrar ingreso':'Registrar egreso',`<div class="field"><label>Concepto</label><input id="cmConcepto" type="text" placeholder="Descripción de la operación"></div><div class="field"><label>Importe</label><input id="cmImporte" type="number" min="0.01" step="0.01"></div><div class="field"><label>Medio</label><select id="cmMetodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia / digital</option></select></div><div class="row"><button class="secondary" id="cmCancelar">Cancelar</button><button class="primary" id="cmGuardar">Guardar</button></div>`);
-  ov.querySelector('#cmCancelar').onclick=()=>ov.remove();ov.querySelector('#cmGuardar').onclick=async()=>{const concepto=ov.querySelector('#cmConcepto').value.trim(),importe=r2(parseFloat(ov.querySelector('#cmImporte').value)),metodo=ov.querySelector('#cmMetodo').value;if(!concepto||!(importe>0)){toast('Escribe un concepto y un importe válido.','warning');return;}await idbAdd('cajaMovimientos',{tipo,origen:'manual',metodo,importe,concepto,fecha:todayStr(),momento:Date.now(),usuario:await obtenerSesionUsuario()});ov.remove();await renderCaja();toast('Operación de caja guardada.');};
+  const q=id=>ov.querySelector(id), esCompra=()=>tipo==='egreso'&&q('#cmClase').value==='divisa';
+  const totalDivisa=()=>r2((parseFloat(q('#cmImporte').value)||0)*(parseFloat(q('#cmTasa').value)||0));
+  if(tipo==='egreso'){
+    const caja=q('.modal'); caja.style.maxHeight='92vh'; caja.style.overflowY='auto';
+    const desc=q('#cmConcepto').closest('.field'); desc.querySelector('label').textContent='Descripción';
+    desc.insertAdjacentHTML('beforebegin','<div class="field"><label>Concepto</label><select id="cmClase"><option value="ordinario">Egreso ordinario</option><option value="divisa">Compra de divisa</option></select></div><div class="field" id="cmCampoMoneda"><label>Moneda</label><select id="cmMoneda"><option>EUR | Euro</option><option>USD | Dólar de Estados Unidos</option><option>MXN | Peso mexicano</option><option>CAD | Dólar canadiense</option><option>Otra moneda</option></select></div>');
+    q('#cmImporte').closest('.field').insertAdjacentHTML('afterend','<div class="field" id="cmCampoTasa"><label>Tasa de cambio</label><input id="cmTasa" type="number" min="0.01" step="0.01"></div><div class="divisa-total" id="cmCampoTotal">Cantidad a pagar: <b id="cmTotal"></b></div>');
+    const actualizar=()=>{const c=esCompra();desc.style.display=c?'none':'';['#cmCampoMoneda','#cmCampoTasa','#cmCampoTotal'].forEach(id=>q(id).style.display=c?'':'none');q('#cmImporte').closest('.field').querySelector('label').textContent=c?'Cantidad de divisa a comprar':'Importe';q('#cmTotal').textContent=money(totalDivisa());};
+    q('#cmClase').onchange=q('#cmImporte').oninput=q('#cmTasa').oninput=actualizar; actualizar();
+  }
+  q('#cmCancelar').onclick=()=>ov.remove();q('#cmGuardar').onclick=async()=>{
+    let concepto=q('#cmConcepto').value.trim(),importe=r2(parseFloat(q('#cmImporte').value)),extra={};const metodo=q('#cmMetodo').value;
+    if(esCompra()){
+      const moneda=q('#cmMoneda').value,cantidad=importe,tasa=parseFloat(q('#cmTasa').value);
+      if(!(cantidad>0)||!(tasa>0)){toast('Escribe la cantidad de divisa y la tasa de cambio.','warning');return;}
+      importe=totalDivisa();concepto='Compra de divisa · '+moneda;extra={categoria:'compra_divisa',moneda,cantidad,tasa};
+    }
+    if(!concepto||!(importe>0)){toast('Escribe un concepto y un importe válido.','warning');return;}await idbAdd('cajaMovimientos',{tipo,origen:'manual',metodo,importe,concepto,...extra,fecha:todayStr(),momento:Date.now(),usuario:await obtenerSesionUsuario()});ov.remove();await renderCaja();toast('Operación de caja guardada.');};
 }
 document.getElementById('btnCajaIngreso').onclick=()=>registrarMovimientoManual('ingreso');
 document.getElementById('btnCajaEgreso').onclick=()=>registrarMovimientoManual('egreso');
@@ -4038,6 +4063,14 @@ async function renderCaja(){
   const textoApertura=est.abierta?'Caja abierta desde las '+horaCorta(est.horaApertura)+' · Efectivo inicial '+money(est.fondo||0):(est.horaApertura?'Caja cerrada. Puedes abrirla de nuevo.':'Caja cerrada.');
   document.getElementById('cajaEstadoApertura').innerHTML='<b style="color:'+(est.abierta?'#25845B':'#C83D4B')+';font-weight:800">ESTADO ACTUAL: '+(est.abierta?'ABIERTO':'CERRADA')+'</b> '+escapeHtml(textoApertura);
   document.getElementById('cajaEstadoCierre').textContent=est.abierta?'Caja abierta.':(est.horaCierre?'Cerrada a las '+horaCorta(est.horaCierre)+' · Balance final '+money(balanceEfectivo):'Aún no se ha abierto la caja hoy.');
+  const divisas=movs.filter(m=>m.categoria==='compra_divisa'), porMoneda={};
+  divisas.forEach(m=>{const t=porMoneda[m.moneda]||(porMoneda[m.moneda]={cantidad:0,pagado:0});t.cantidad+=Number(m.cantidad||0);t.pagado+=Number(m.importe||0);});
+  const cifra=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('listaDivisas').innerHTML=divisas.length?
+    '<div class="divisa-total">Total pagado hoy: <b>'+money(divisas.reduce((s,m)=>s+Number(m.importe||0),0))+'</b></div>'
+    +Object.entries(porMoneda).map(([k,t])=>'<div class="divisa-resumen"><span>'+escapeHtml(k)+'</span><b>'+cifra(t.cantidad)+' · '+money(t.pagado)+'</b></div>').join('')
+    +divisas.map(m=>'<div class="caja-mov"><div><b>'+escapeHtml(m.moneda)+'</b><div class="caja-meta">'+horaCorta(m.momento)+' · '+escapeHtml(m.usuario||'')+' · '+(m.metodo==='transferencia'?'Transferencia':'Efectivo')+'<br>'+cifra(m.cantidad)+' × tasa '+money(m.tasa)+'</div></div><div class="monto">'+money(m.importe)+'</div></div>').join('')
+    :'<div class="empty-state">No hay compras de divisas hoy.</div>';
   const cont=document.getElementById('listaCaja');
   // La caja registra efectivo: se excluyen las transferencias de ventas, incluida la parte transferida de pagos mixtos.
   const movsVisibles=movs.filter(m=>!(m.origen==='venta'&&m.metodo==='transferencia'));
@@ -4275,6 +4308,16 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
     .venta-producto-line{display:flex;justify-content:space-between;font-size:11px;color:#555;}
     .empty-state{color:#777;font-size:12px;}
   
+
+/* Compras de divisas (Caja) */
+.caja-columnas{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start;}
+.card-divisas{border:1px solid var(--border);border-radius:9px;background:#FFFFFF;color:#29445E;padding:10px;}
+.card-divisas h2{margin-top:0;color:#18334D;}
+#listaCaja,#listaDivisas{max-height:55vh;overflow-y:auto;}
+.divisa-total{margin:0 0 10px;font-size:15px;}
+.divisa-total b{font-size:18px;}
+.divisa-resumen{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:6px;}
+@media (max-width:700px){.caja-columnas{grid-template-columns:1fr;}}
 </style></head><body>
     <h1>${escapeHtml(nombreNegocio)}</h1>
     <div class="encabezado-linea2">Datos de operaciones — ${fechaHoy}</div>
