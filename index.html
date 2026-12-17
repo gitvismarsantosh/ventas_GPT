@@ -1140,6 +1140,25 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 .mov-top-item b{flex:0 0 auto;color:#C83D4B;display:inline-flex;align-items:center;gap:6px;}
 .mov-nota{color:#718398;font-size:11px;padding:2px 2px 8px;}
 @media(max-width:900px){.mov-layout{grid-template-columns:1fr;}#movLista{max-height:none;}.mov-cols{grid-template-columns:1fr;}}
+
+/* Bitácora de sucesos */
+.bitacora-acceso-card{border:1px solid var(--border);background:#fff;color:#29445E;}
+.bitacora-acceso-card h2{color:#18334D;margin:2px 0 5px;}
+.bitacora-cabecera{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.bitacora-cabecera .analisis-nota{margin:0;}
+.bitacora-panel{margin-top:14px;border-top:1px solid #d8e1ea;padding-top:12px;}
+.bitacora-navegacion{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.bitacora-navegacion button{min-width:36px;min-height:34px;padding:5px 12px;}
+.bitacora-navegacion input{min-height:34px;padding:5px 8px;border:1px solid #9aabba;border-radius:4px;color:#29445E;background:#fff;font:inherit;}
+.bitacora-conteo{font-size:12px;color:#536b80;margin-bottom:8px;}
+.bitacora-tabla-wrap{max-height:48vh;overflow:auto;border:1px solid #d7e0e8;}
+.bitacora-tabla{width:100%;border-collapse:collapse;min-width:660px;color:#29445E;background:#fff;font-size:12px;}
+.bitacora-tabla th,.bitacora-tabla td{padding:8px 9px;border-bottom:1px solid #e1e7ed;text-align:left;vertical-align:top;}
+.bitacora-tabla th{position:sticky;top:0;background:#eaf2f9;color:#18334D;z-index:1;}
+.bitacora-tabla td:first-child,.bitacora-tabla td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums;}
+.bitacora-vacio{text-align:center!important;color:#718398;padding:18px!important;}
+@media(max-width:600px){.bitacora-cabecera{align-items:flex-start}.bitacora-cabecera button{width:100%}.bitacora-navegacion{gap:5px}.bitacora-navegacion input{flex:1;min-width:130px;}}
+
 </style>
 </head>
 <body>
@@ -1467,6 +1486,14 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
   <section id="tab5" class="tab-content">
     <div class="analisis-intro asesor-intro"><div><div class="analisis-kicker">ASISTENTE DE DECISIONES</div><h2>Asesor del negocio</h2><p>Convierte el historial de ventas y las existencias actuales en señales para planificar compras, proteger la rentabilidad y aprovechar oportunidades.</p></div></div>
     <div class="asesor-scroll">
+    <div class="card asesor-card bitacora-acceso-card">
+      <div class="bitacora-cabecera"><div><div class="analisis-label">SEGURIDAD Y CONTROL</div><h2>Registro de actividad</h2><p class="analisis-nota">Consulta las acciones registradas de todos los usuarios por fecha.</p></div><button type="button" class="primary" id="btnAbrirBitacora">Bitácora de sucesos</button></div>
+      <div id="panelBitacora" class="bitacora-panel" hidden>
+        <div class="bitacora-navegacion"><button type="button" class="secondary" id="bitacoraDiaAnterior" aria-label="Día anterior">‹</button><input type="date" id="bitacoraFecha" aria-label="Día de sucesos"><button type="button" class="secondary" id="bitacoraDiaSiguiente" aria-label="Día siguiente">›</button><button type="button" class="secondary" id="bitacoraHoy">Hoy</button></div>
+        <div class="bitacora-conteo" id="bitacoraConteo"></div>
+        <div class="bitacora-tabla-wrap"><table class="bitacora-tabla"><thead><tr><th>Id Suceso</th><th>Usuario</th><th>Fecha - Hora</th><th>Suceso</th></tr></thead><tbody id="bitacoraLista"><tr><td colspan="4">Cargando sucesos...</td></tr></tbody></table></div>
+      </div>
+    </div>
     <div class="asesor-resumen" id="asesorResumen"></div>
     <div class="card asesor-card"><div class="analisis-label">PLANIFICACIÓN DE COMPRAS</div><h2>Productos que conviene revisar para reponer</h2><p class="analisis-nota">Estimación basada en el ritmo de venta de los últimos 30 días y la existencia disponible. La sugerencia es orientativa: no conoce plazos de entrega ni compras en tránsito.</p><div id="asesorReposicion"><div class="empty-state">Analizando existencias y ventas...</div></div></div>
     <div class="card asesor-card"><div class="analisis-label">DECISIÓN DE SURTIDO</div><h2>Productos con mayor salida</h2><p class="analisis-nota">Artículos que más unidades han vendido recientemente. Evalúa mantenerlos disponibles y priorizarlos al preparar el próximo pedido.</p><div id="asesorDemanda"></div></div>
@@ -1578,7 +1605,7 @@ document.getElementById('fechaHoy').textContent = new Date().toLocaleDateString(
 let db;
 function openDB(){
   return new Promise((resolve,reject)=>{
-    const req = indexedDB.open('comprasq-db', 4);
+    const req = indexedDB.open('comprasq-db', 5);
     req.onupgradeneeded = (e)=>{
       const d = e.target.result;
       if(!d.objectStoreNames.contains('reportes')) d.createObjectStore('reportes',{keyPath:'id',autoIncrement:true});
@@ -1588,6 +1615,7 @@ function openDB(){
       if(!d.objectStoreNames.contains('unidades')) d.createObjectStore('unidades',{keyPath:'codigo'});
       if(!d.objectStoreNames.contains('deudores')) d.createObjectStore('deudores',{keyPath:'id',autoIncrement:true});
       if(!d.objectStoreNames.contains('cajaMovimientos')) d.createObjectStore('cajaMovimientos',{keyPath:'id',autoIncrement:true});
+      if(!d.objectStoreNames.contains('bitacora')) d.createObjectStore('bitacora',{keyPath:'id',autoIncrement:true});
     };
     req.onsuccess = (e)=>{db=e.target.result; resolve(db);};
     req.onerror = (e)=>reject(e);
@@ -2422,60 +2450,88 @@ document.getElementById('btnAgregarManual').onclick = ()=>{
 };
 
 async function abrirEscaner(){
-  if(typeof jsQR === 'undefined'){
-    const razon = window.jsQRfalloRed ? '(fallo de red al descargar la librería)' : '(la librería descargó pero no se ejecutó correctamente)';
-    const texto = await pedirTexto('No se pudo cargar el lector de QR '+razon+'.\nIngresa manualmente: codigo;nombre;unidad;precio');
+  const tieneJsQR=typeof jsQR!=='undefined';
+  const tieneDetector=('BarcodeDetector' in window);
+  if(!tieneJsQR && !tieneDetector){
+    const texto=await pedirTexto('Este navegador no dispone de un lector QR sin conexión. Ingresa el contenido del código: codigo;nombre;unidad;precio');
     if(texto) procesarCodigo(texto);
     return;
   }
-  const overlay = document.createElement('div');
-  overlay.className='modal-overlay';
-  overlay.innerHTML = `<div class="modal">
-    <h3>Escanear producto</h3>
-    <video id="videoScan" autoplay playsinline muted></video>
-    <button class="secondary" style="margin-top:12px" id="btnCancelarScan">Cancelar</button>
-  </div>`;
-  document.body.appendChild(overlay);
-  document.getElementById('btnCancelarScan').onclick = ()=>cerrarEscaner(stream, overlay);
-
-  let stream;
-  try{
-    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-  }catch(err){
-    overlay.remove();
-    toast('No se pudo acceder a la cámara.', 'error');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('La cámara no está disponible. Abre la aplicación desde su dirección HTTPS o desde la PWA instalada.', 'error');
     return;
   }
-  const video = document.getElementById('videoScan');
-  video.srcObject = stream;
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d', {willReadFrequently:true});
-  let activo = true;
-  function loop(){
-    if(!activo) return;
-    if(video.readyState === video.HAVE_ENOUGH_DATA){
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      ctx.drawImage(video,0,0,canvas.width,canvas.height);
-      const imageData = ctx.getImageData(0,0,canvas.width,canvas.height);
-      const code = jsQR(imageData.data, imageData.width, imageData.height);
-      if(code){
-        activo=false;
-        cerrarEscaner(stream, overlay);
-        procesarCodigo(code.data);
-        return;
-      }
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.innerHTML=`<div class="modal"><h3>Escanear producto</h3><video id="videoScan" autoplay playsinline muted style="width:100%;max-height:55vh;object-fit:contain;background:#000"></video><p id="scanEstado" style="font-size:12px;color:var(--muted)">Enfoca el código QR dentro de la cámara.</p><button class="secondary" style="margin-top:12px" id="btnCancelarScan">Cancelar</button></div>`;
+  document.body.appendChild(overlay);
+  let stream=null,activo=true,frame=null;
+  const cerrar=()=>{activo=false;if(frame)cancelAnimationFrame(frame);cerrarEscaner(stream,overlay);};
+  document.getElementById('btnCancelarScan').onclick=cerrar;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+    if(!activo){stream.getTracks().forEach(t=>t.stop());return;}
+    const video=document.getElementById('videoScan');
+    video.srcObject=stream;
+    await new Promise((resolve,reject)=>{
+      if(video.readyState>=1){resolve();return;}
+      video.onloadedmetadata=resolve;
+      video.onerror=()=>reject(new Error('No se pudo iniciar el video de la cámara.'));
+    });
+    await video.play();
+    let detector=null;
+    if(tieneDetector){
+      try{detector=new BarcodeDetector({formats:['qr_code']});}catch(e){detector=null;}
     }
-    requestAnimationFrame(loop);
+    if(!detector && !tieneJsQR) throw new Error('El navegador no puede decodificar códigos QR.');
+    const canvas=document.createElement('canvas');
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    let procesando=false;
+    const loop=async()=>{
+      if(!activo) return;
+      if(video.readyState>=2 && video.videoWidth>0 && !procesando){
+        procesando=true;
+        try{
+          let contenido=null;
+          if(detector){
+            try{
+              const codigos=await detector.detect(video);
+              if(codigos && codigos.length) contenido=codigos[0].rawValue;
+            }catch(error){
+              if(tieneJsQR) detector=null;
+              else throw error;
+            }
+          }
+          if(!contenido && !detector && tieneJsQR){
+            canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+            ctx.drawImage(video,0,0,canvas.width,canvas.height);
+            const datos=ctx.getImageData(0,0,canvas.width,canvas.height);
+            const codigo=jsQR(datos.data,datos.width,datos.height,{inversionAttempts:'attemptBoth'});
+            if(codigo) contenido=codigo.data;
+          }
+          if(contenido){
+            cerrar();
+            await procesarCodigo(contenido);
+            return;
+          }
+        }catch(err){console.warn('Lectura QR:',err);}
+        finally{procesando=false;}
+      }
+      if(activo) frame=requestAnimationFrame(loop);
+    };
+    loop();
+  }catch(err){
+    console.error('Error del escáner:',err);
+    cerrar();
+    const mensaje=err.name==='NotAllowedError'?'Permite el acceso a la cámara en los permisos del navegador.':err.name==='NotFoundError'?'No se encontró una cámara disponible.':err.name==='NotReadableError'?'La cámara está siendo utilizada por otra aplicación.':err.message||'No se pudo iniciar la cámara.';
+    toast(mensaje,'error');
   }
-  loop();
-  overlay._stop = ()=>activo=false;
 }
 
 function cerrarEscaner(stream, overlay){
-  if(overlay._stop) overlay._stop();
+  if(overlay && overlay._stop) overlay._stop();
   if(stream) stream.getTracks().forEach(t=>t.stop());
-  overlay.remove();
+  if(overlay) overlay.remove();
 }
 
 async function procesarCodigo(raw){
@@ -3807,12 +3863,15 @@ document.getElementById('btnEntrar').onclick = async ()=>{
     return;
   }
   await idbPut('config', {clave:'sesion', valor:{usuario:user.usuario, rol:user.rol}});
+  await registrarSuceso('Inicio de sesión exitoso',user.usuario);
   document.getElementById('loginUsuario').value = '';
   document.getElementById('loginPin').value = '';
   await renderAcceso();
   toast('Sesión iniciada: '+user.usuario);
 };
 document.getElementById('btnSalir').onclick = async ()=>{
+  const sesionSalida=await obtenerSesion();
+  if(sesionSalida) await registrarSuceso('Cierre de sesión',sesionSalida.usuario);
   const descartadas = await descartarVentasSinTerminar();
   await idbDelete('config','sesion');
   renderTab2();
@@ -4350,8 +4409,80 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
   ventana.onload = ()=> ventana.print();
 };
 
+
+/* ======================= BITÁCORA DE SUCESOS ======================= */
+function textoControlBitacora(el){
+  if(!el) return '';
+  const directo=(el.innerText||el.value||el.getAttribute('aria-label')||el.title||'').replace(/\s+/g,' ').trim();
+  return (directo || el.id || el.tagName || 'acción').slice(0,120);
+}
+async function registrarSuceso(descripcion, usuarioForzado){
+  try{
+    if(!db || !db.objectStoreNames.contains('bitacora')) return;
+    const ses=await obtenerSesion();
+    const ahora=new Date();
+    const usuario=usuarioForzado || (ses && ses.usuario) || 'Sin sesión';
+    await idbAdd('bitacora',{usuario,timestamp:ahora.getTime(),fecha:todayStr(ahora),fechaHora:ahora.toLocaleString('es-ES',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}),suceso:String(descripcion||'Acción realizada').slice(0,500)});
+    const panel=document.getElementById('panelBitacora');
+    if(panel && !panel.hidden && document.getElementById('bitacoraFecha')?.value===todayStr()) await cargarBitacora();
+  }catch(e){console.warn('No se pudo registrar el suceso:',e);}
+}
+function activarRegistroSucesos(){
+  if(window.__bitacoraListenersActivos) return;
+  window.__bitacoraListenersActivos=true;
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('button,[role="button"],a,[data-act],[data-ajuste]');
+    if(!el || el.disabled || ['btnEntrar','btnSalir'].includes(el.id)) return;
+    const accion=textoControlBitacora(el);
+    if(!accion) return;
+    const tab=document.querySelector('.tab-content.active');
+    const nav=document.querySelector('nav.tabbar button.active');
+    const seccion=nav ? textoControlBitacora(nav) : (tab?.querySelector('h2')?.textContent||'Sistema').trim();
+    const dialogo=el.closest('.modal,.dlg')?.querySelector('h2,h3,.dlg-titulo')?.textContent?.trim();
+    setTimeout(()=>registrarSuceso('Acción: '+accion+' · Sección: '+seccion+(dialogo?' · '+dialogo:'')),180);
+  },true);
+  document.addEventListener('change',e=>{
+    const el=e.target;
+    if(!el.matches('input,select,textarea') || ['password','file','hidden'].includes(el.type) || ['loginPin','loginUsuario'].includes(el.id)) return;
+    const label=el.id ? document.querySelector('label[for="'+CSS.escape(el.id)+'"]')?.textContent?.trim() : '';
+    const nombre=label || el.getAttribute('aria-label') || el.name || el.id || 'campo';
+    const tab=document.querySelector('nav.tabbar button.active');
+    setTimeout(()=>registrarSuceso('Modificó el campo «'+nombre+'»'+(tab?' · Sección: '+textoControlBitacora(tab):'')),180);
+  },true);
+}
+async function cargarBitacora(){
+  const fecha=document.getElementById('bitacoraFecha')?.value;
+  const tbody=document.getElementById('bitacoraLista');
+  if(!fecha || !tbody) return;
+  const todos=await idbGetAll('bitacora');
+  const lista=todos.filter(x=>x.fecha===fecha).sort((a,b)=>b.timestamp-a.timestamp);
+  document.getElementById('bitacoraConteo').textContent=lista.length+' suceso(s) registrado(s) para '+fecha.split('-').reverse().join('/');
+  tbody.innerHTML=lista.length?lista.map(x=>`<tr><td>${x.id}</td><td>${escapeHtml(x.usuario)}</td><td>${escapeHtml(x.fechaHora||new Date(x.timestamp).toLocaleString('es-ES'))}</td><td>${escapeHtml(x.suceso)}</td></tr>`).join(''):'<tr><td colspan="4" class="bitacora-vacio">No hay sucesos registrados para este día.</td></tr>';
+  document.getElementById('bitacoraDiaSiguiente').disabled=fecha>=todayStr();
+}
+function moverFechaBitacora(delta){
+  const campo=document.getElementById('bitacoraFecha');
+  const d=new Date(campo.value+'T12:00:00'); d.setDate(d.getDate()+delta);
+  const nueva=todayStr(d); campo.value=nueva>todayStr()?todayStr():nueva; cargarBitacora();
+}
+function iniciarBitacora(){
+  const abrir=document.getElementById('btnAbrirBitacora');
+  if(!abrir || abrir.dataset.iniciado) return;
+  abrir.dataset.iniciado='1';
+  abrir.onclick=async()=>{
+    const panel=document.getElementById('panelBitacora'); panel.hidden=!panel.hidden;
+    abrir.textContent=panel.hidden?'Bitácora de sucesos':'Ocultar bitácora';
+    if(!panel.hidden){document.getElementById('bitacoraFecha').value=todayStr();await cargarBitacora();}
+  };
+  document.getElementById('bitacoraFecha').addEventListener('change',cargarBitacora);
+  document.getElementById('bitacoraDiaAnterior').onclick=()=>moverFechaBitacora(-1);
+  document.getElementById('bitacoraDiaSiguiente').onclick=()=>moverFechaBitacora(1);
+  document.getElementById('bitacoraHoy').onclick=()=>{document.getElementById('bitacoraFecha').value=todayStr();cargarBitacora();};
+}
+
 /* ======================= PESTAÑA 5: ASESOR DEL NEGOCIO ======================= */
 async function renderAsesor(){
+  iniciarBitacora();
   await asegurarJornada();
   const [reportes,productos]=await Promise.all([idbGetAll('reportes'),idbGetAll('productos')]);
   const cerrados=reportes.filter(r=>r.estado==='cerrado');
@@ -4693,6 +4824,7 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
 /* ======================= INICIO ======================= */
 (async function init(){
   await openDB();
+  activarRegistroSucesos();
   await aplicarNombreNegocio();
   try{ await asegurarUsuarios(); await renderAcceso(); }catch(e){ console.warn('Acceso no disponible:', e); }
   await sembrarCatalogosIniciales();
