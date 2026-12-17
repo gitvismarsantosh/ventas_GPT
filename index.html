@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#59A9F5">
 <link rel="icon" href="Icons/icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" onerror="window.jsQRfalloRed=true"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer onerror="window.jsQRfalloRed=true"></script>
 <script>
 window.addEventListener('error', function(e){
   var m = 'Error detectado: '+e.message+' (en '+(e.filename||'?')+' línea '+e.lineno+')';
@@ -1373,6 +1373,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
         <button class="ajuste-icono" data-ajuste="Unidades"><span class="ico">📏</span>Catálogo de unidades de medida</button>
         <button class="ajuste-icono" data-ajuste="Transferencias"><span class="ico">💳</span>Transferencias del día</button>
         <button class="ajuste-icono" data-ajuste="Deudores"><span class="ico">👥</span>Deudores</button>
+        <button class="ajuste-icono" data-ajuste="Bitacora"><span class="ico">📋</span>Bitácora de sucesos</button>
         <button class="ajuste-icono" data-ajuste="Pruebas" id="btnAjustePruebas" style="display:none"><span class="ico">🧪</span>Datos de prueba</button>
         <button class="ajuste-icono" data-ajuste="IPV"><span class="ico"><svg viewBox="0 0 40 48" width="34" height="40" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">PDF</text></svg></span>Generar IPV</button>
         <button type="button" class="ajuste-icono" id="btnCrearUsuario" style="display:none"><span class="ico">👤</span>Gestionar usuarios</button>
@@ -1475,6 +1476,17 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
         <div style="overflow-x:auto; margin-top:12px;"><table class="ipv-tabla" id="ipvTabla"></table></div>
       </div>
     </div>
+    <div id="ajusteBitacora" class="ajuste-vista" style="display:none">
+      <button class="secondary btn-volver" data-volver>← Ajustes</button>
+      <div class="card bitacora-acceso-card">
+        <div class="bitacora-cabecera"><div><div class="analisis-label">SEGURIDAD Y CONTROL</div><h2>Bitácora de sucesos</h2><p class="analisis-nota">Consulta los sucesos registrados de todos los usuarios y conserva el historial de cada día.</p></div><button type="button" class="primary" id="btnAbrirBitacora">Abrir bitácora</button></div>
+        <div id="panelBitacora" class="bitacora-panel" hidden>
+          <div class="bitacora-navegacion"><button type="button" class="secondary" id="bitacoraDiaAnterior" aria-label="Día anterior">‹</button><input type="date" id="bitacoraFecha" aria-label="Día de sucesos"><button type="button" class="secondary" id="bitacoraDiaSiguiente" aria-label="Día siguiente">›</button><button type="button" class="secondary" id="bitacoraHoy">Hoy</button></div>
+          <div class="bitacora-conteo" id="bitacoraConteo"></div>
+          <div class="bitacora-tabla-wrap"><table class="bitacora-tabla"><thead><tr><th>Id Suceso</th><th>Usuario</th><th>Fecha - Hora</th><th>Suceso</th></tr></thead><tbody id="bitacoraLista"><tr><td colspan="4">Cargando sucesos...</td></tr></tbody></table></div>
+        </div>
+      </div>
+    </div>
     <div class="card" id="ajusteDiagnostico">
       <h2>Diagnóstico offline</h2>
       <button class="secondary" id="btnDiagnostico" style="margin-bottom:12px">Verificar estado offline</button>
@@ -1486,14 +1498,6 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
   <section id="tab5" class="tab-content">
     <div class="analisis-intro asesor-intro"><div><div class="analisis-kicker">ASISTENTE DE DECISIONES</div><h2>Asesor del negocio</h2><p>Convierte el historial de ventas y las existencias actuales en señales para planificar compras, proteger la rentabilidad y aprovechar oportunidades.</p></div></div>
     <div class="asesor-scroll">
-    <div class="card asesor-card bitacora-acceso-card">
-      <div class="bitacora-cabecera"><div><div class="analisis-label">SEGURIDAD Y CONTROL</div><h2>Registro de actividad</h2><p class="analisis-nota">Consulta las acciones registradas de todos los usuarios por fecha.</p></div><button type="button" class="primary" id="btnAbrirBitacora">Bitácora de sucesos</button></div>
-      <div id="panelBitacora" class="bitacora-panel" hidden>
-        <div class="bitacora-navegacion"><button type="button" class="secondary" id="bitacoraDiaAnterior" aria-label="Día anterior">‹</button><input type="date" id="bitacoraFecha" aria-label="Día de sucesos"><button type="button" class="secondary" id="bitacoraDiaSiguiente" aria-label="Día siguiente">›</button><button type="button" class="secondary" id="bitacoraHoy">Hoy</button></div>
-        <div class="bitacora-conteo" id="bitacoraConteo"></div>
-        <div class="bitacora-tabla-wrap"><table class="bitacora-tabla"><thead><tr><th>Id Suceso</th><th>Usuario</th><th>Fecha - Hora</th><th>Suceso</th></tr></thead><tbody id="bitacoraLista"><tr><td colspan="4">Cargando sucesos...</td></tr></tbody></table></div>
-      </div>
-    </div>
     <div class="asesor-resumen" id="asesorResumen"></div>
     <div class="card asesor-card"><div class="analisis-label">PLANIFICACIÓN DE COMPRAS</div><h2>Productos que conviene revisar para reponer</h2><p class="analisis-nota">Estimación basada en el ritmo de venta de los últimos 30 días y la existencia disponible. La sugerencia es orientativa: no conoce plazos de entrega ni compras en tránsito.</p><div id="asesorReposicion"><div class="empty-state">Analizando existencias y ventas...</div></div></div>
     <div class="card asesor-card"><div class="analisis-label">DECISIÓN DE SURTIDO</div><h2>Productos con mayor salida</h2><p class="analisis-nota">Artículos que más unidades han vendido recientemente. Evalúa mantenerlos disponibles y priorizarlos al preparar el próximo pedido.</p><div id="asesorDemanda"></div></div>
@@ -1555,7 +1559,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.59</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.61</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Ventas</button>
   <button data-tab="7"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span>Caja</button>
@@ -2187,6 +2191,7 @@ async function abrirEditarVenta(id){
     await idbPut('reportes', r);
     await actualizarMovimientosVenta(r);
     await actualizarResumenDiario(r.fecha);
+    await registrarAccionBitacora('modificó la venta N.º '+r.numeroConsecutivo+'; nuevo importe '+money(r.totalReporte)+'.');
     try{ await actualizarAlertasInventario(); }catch(e){ console.warn('Alertas:', e); }
     overlay.remove();
     await renderListaVentas();
@@ -2248,6 +2253,7 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
   try{ await actualizarAlertasInventario(); }catch(e){ console.warn('Alertas:', e); }
   await actualizarMovimientosVenta(reporteActivo);
   await actualizarResumenDiario(reporteActivo.fecha);
+  await registrarAccionBitacora('realizó la venta N.º '+reporteActivo.numeroConsecutivo+' con un importe de '+money(reporteActivo.totalReporte)+'.',reporteActivo.usuario);
   reporteActivo = null;
   renderTab2();
   await renderListaVentas();
@@ -2272,7 +2278,7 @@ document.getElementById('dtNombre').addEventListener('input', async e=>{
 async function guardarDatosTransf(){ if(!reporteActivo) return; reporteActivo.datosTransferencia=leerDatosTransf(); await guardarReporteActivo(); }
 ['dtNombre','dtCarnet','dtTelefono','dtIdVenta'].forEach(id=>document.getElementById(id).addEventListener('input', guardarDatosTransf));
 
-/* ======================= ESCANEO QR =======================
+/* ======================= ESCANEO QR ======================= */
 document.getElementById('btnEscanear').onclick = abrirEscaner;
 
 /* Selector de productos (ficha por producto con − / + y toque en la imagen).
@@ -2450,63 +2456,62 @@ document.getElementById('btnAgregarManual').onclick = ()=>{
 };
 
 async function abrirEscaner(){
-  const tieneJsQR=typeof jsQR!=='undefined';
-  const tieneDetector=('BarcodeDetector' in window);
-  if(!tieneJsQR && !tieneDetector){
-    const texto=await pedirTexto('Este navegador no dispone de un lector QR sin conexión. Ingresa el contenido del código: codigo;nombre;unidad;precio');
-    if(texto) procesarCodigo(texto);
+  const puedeUsarCamara=!!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  if(!puedeUsarCamara){
+    const texto=await pedirTexto('No se puede acceder a la cámara. Comprueba que Ventas QR se abra desde HTTPS o como PWA instalada. También puedes introducir el contenido: código;nombre;unidad;precio');
+    if(texto) await procesarCodigo(texto);
     return;
   }
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    toast('La cámara no está disponible. Abre la aplicación desde su dirección HTTPS o desde la PWA instalada.', 'error');
+  let detector=null;
+  if('BarcodeDetector' in window){
+    try{
+      const formatos=typeof BarcodeDetector.getSupportedFormats==='function' ? await BarcodeDetector.getSupportedFormats() : ['qr_code'];
+      if(formatos.includes('qr_code')) detector=new BarcodeDetector({formats:['qr_code']});
+    }catch(e){ console.warn('BarcodeDetector no disponible:',e); }
+  }
+  const tieneJsQR=typeof window.jsQR==='function';
+  if(!detector && !tieneJsQR){
+    const texto=await pedirTexto('Este navegador no dispone de un decodificador QR compatible. Introduce el contenido del código en el formato: código;nombre;unidad;precio');
+    if(texto) await procesarCodigo(texto);
     return;
   }
   const overlay=document.createElement('div');
   overlay.className='modal-overlay';
-  overlay.innerHTML=`<div class="modal"><h3>Escanear producto</h3><video id="videoScan" autoplay playsinline muted style="width:100%;max-height:55vh;object-fit:contain;background:#000"></video><p id="scanEstado" style="font-size:12px;color:var(--muted)">Enfoca el código QR dentro de la cámara.</p><button class="secondary" style="margin-top:12px" id="btnCancelarScan">Cancelar</button></div>`;
+  overlay.innerHTML=`<div class="modal"><h3>Escanear producto</h3><video id="videoScan" autoplay playsinline muted style="width:100%;max-height:55vh;object-fit:contain;background:#000"></video><p id="scanEstado" style="font-size:12px;color:var(--muted)">Solicitando acceso a la cámara…</p><button class="secondary" style="margin-top:12px" id="btnCancelarScan">Cancelar</button></div>`;
   document.body.appendChild(overlay);
-  let stream=null,activo=true,frame=null;
+  let stream=null,activo=true,frame=null,procesando=false;
   const cerrar=()=>{activo=false;if(frame)cancelAnimationFrame(frame);cerrarEscaner(stream,overlay);};
-  document.getElementById('btnCancelarScan').onclick=cerrar;
+  overlay.querySelector('#btnCancelarScan').onclick=cerrar;
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
     if(!activo){stream.getTracks().forEach(t=>t.stop());return;}
-    const video=document.getElementById('videoScan');
+    const video=overlay.querySelector('#videoScan');
     video.srcObject=stream;
     await new Promise((resolve,reject)=>{
-      if(video.readyState>=1){resolve();return;}
+      if(video.readyState>=1 && video.videoWidth>0){resolve();return;}
       video.onloadedmetadata=resolve;
       video.onerror=()=>reject(new Error('No se pudo iniciar el video de la cámara.'));
     });
     await video.play();
-    let detector=null;
-    if(tieneDetector){
-      try{detector=new BarcodeDetector({formats:['qr_code']});}catch(e){detector=null;}
-    }
-    if(!detector && !tieneJsQR) throw new Error('El navegador no puede decodificar códigos QR.');
+    overlay.querySelector('#scanEstado').textContent='Enfoca el código QR dentro de la cámara.';
     const canvas=document.createElement('canvas');
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    let procesando=false;
+    if(!ctx) throw new Error('No se pudo preparar el lector de imagen.');
     const loop=async()=>{
-      if(!activo) return;
+      if(!activo)return;
       if(video.readyState>=2 && video.videoWidth>0 && !procesando){
         procesando=true;
         try{
           let contenido=null;
           if(detector){
-            try{
-              const codigos=await detector.detect(video);
-              if(codigos && codigos.length) contenido=codigos[0].rawValue;
-            }catch(error){
-              if(tieneJsQR) detector=null;
-              else throw error;
-            }
+            const codigos=await detector.detect(video);
+            if(codigos && codigos.length) contenido=codigos[0].rawValue;
           }
-          if(!contenido && !detector && tieneJsQR){
+          if(!contenido && tieneJsQR){
             canvas.width=video.videoWidth;canvas.height=video.videoHeight;
             ctx.drawImage(video,0,0,canvas.width,canvas.height);
             const datos=ctx.getImageData(0,0,canvas.width,canvas.height);
-            const codigo=jsQR(datos.data,datos.width,datos.height,{inversionAttempts:'attemptBoth'});
+            const codigo=window.jsQR(datos.data,datos.width,datos.height,{inversionAttempts:'attemptBoth'});
             if(codigo) contenido=codigo.data;
           }
           if(contenido){
@@ -2514,8 +2519,10 @@ async function abrirEscaner(){
             await procesarCodigo(contenido);
             return;
           }
-        }catch(err){console.warn('Lectura QR:',err);}
-        finally{procesando=false;}
+        }catch(err){
+          console.warn('Lectura QR:',err);
+          if(overlay.isConnected) overlay.querySelector('#scanEstado').textContent='No se pudo leer ese cuadro. Mantén el QR enfocado y estable.';
+        }finally{procesando=false;}
       }
       if(activo) frame=requestAnimationFrame(loop);
     };
@@ -2523,11 +2530,10 @@ async function abrirEscaner(){
   }catch(err){
     console.error('Error del escáner:',err);
     cerrar();
-    const mensaje=err.name==='NotAllowedError'?'Permite el acceso a la cámara en los permisos del navegador.':err.name==='NotFoundError'?'No se encontró una cámara disponible.':err.name==='NotReadableError'?'La cámara está siendo utilizada por otra aplicación.':err.message||'No se pudo iniciar la cámara.';
+    const mensaje=err.name==='NotAllowedError'?'Permite el acceso a la cámara en los permisos de Android o del navegador.':err.name==='NotFoundError'?'No se encontró una cámara disponible.':err.name==='NotReadableError'?'La cámara está siendo utilizada por otra aplicación.':err.name==='OverconstrainedError'?'No se pudo abrir la cámara trasera. Comprueba la cámara del dispositivo.':err.message||'No se pudo iniciar la cámara.';
     toast(mensaje,'error');
   }
 }
-
 function cerrarEscaner(stream, overlay){
   if(overlay && overlay._stop) overlay._stop();
   if(stream) stream.getTracks().forEach(t=>t.stop());
@@ -3048,6 +3054,7 @@ window.editarProductoCatalogo = async function(codigo){
     if(costo!==null && (isNaN(costo) || costo<0)){ toast('Costo inválido.', 'error'); return; }
     if(!tieneOps && (isNaN(existenciaInicial) || existenciaInicial<0)){ toast('La existencia inicial no es válida.', 'error'); return; }
     await idbPut('productos', {...prod, nombre, unidadCodigo, categoria, precio, costo, imagen:imagenProducto, existenciaInicial});
+    await registrarAccionBitacora('actualizó el producto «'+nombre+'» (código '+prod.codigo+') desde Ajustes/Catálogo de productos.');
     if(categoria){
       const lista = await obtenerCategorias();
       if(!lista.some(c=>c.toLowerCase()===categoria.toLowerCase())) await guardarCategorias(lista.concat([categoria]));
@@ -3082,6 +3089,7 @@ window.agregarCantidadProducto = async function(codigo){
     const actual = await idbGet('productos', codigo);
     actual.agregados = (actual.agregados||[]).concat([r2(cantidad)]);
     await idbPut('productos', actual);
+    await registrarAccionBitacora('agregó '+r2(cantidad)+' unidades al producto «'+actual.nombre+'» (código '+codigo+').');
     overlay.remove();
     renderCatalogo();
   };
@@ -3095,6 +3103,7 @@ window.eliminarProductoCatalogo = async function(codigo){
   }
   if(!(await confirmar('¿Eliminar este producto del catálogo?'))) return;
   await idbDelete('productos', codigo);
+  await registrarAccionBitacora('eliminó el producto de código '+codigo+' del catálogo.');
   renderCatalogo();
 };
 
@@ -3232,6 +3241,7 @@ document.getElementById('btnAgregarProducto').onclick = async ()=>{
     const existente = await idbGet('productos', codigo);
     if(existente){ toast('Ya existe un producto con ese código.', 'error'); return; }
     await idbAdd('productos', { codigo, nombre, unidadCodigo, categoria, precio, costo, imagen:imagenProducto, existenciaInicial, agregados:[], vendidoJornada:0, fechaJornada:todayStr() });
+    await registrarAccionBitacora('agregó el nuevo producto «'+nombre+'» (código '+codigo+') desde Ajustes/Agregar producto.');
     overlay.remove();
     renderCatalogo();
   };
@@ -3774,6 +3784,7 @@ async function abrirDisminuciones(){
     const cfg=await idbGet('config','registroDisminuciones'),hist=Array.isArray(cfg?.valor)?cfg.valor:[];
     hist.push({id:uid(),razon,fecha,momento,usuario:ses,productos:lineas.map(([codigo,x])=>({codigo,nombre:x.nombre,precio:x.precio,cantidad:x.cantidad,importe:r2(x.precio*x.cantidad)}))});
     await idbPut('config',{clave:'registroDisminuciones',valor:hist});
+    await registrarAccionBitacora('registró una disminución de inventario por motivo «'+(razon||'Sin especificar')+'»: '+lineas.map(([c,x])=>x.nombre+' ('+x.cantidad+')').join(', ')+'.',ses);
     await actualizarHistorial();await renderMovimientos();await renderIPV();toast('Disminución registrada correctamente.');
     Object.keys(seleccion).forEach(k=>delete seleccion[k]);renderLista();renderResumen();
   };
@@ -3863,7 +3874,8 @@ document.getElementById('btnEntrar').onclick = async ()=>{
     return;
   }
   await idbPut('config', {clave:'sesion', valor:{usuario:user.usuario, rol:user.rol}});
-  await registrarSuceso('Inicio de sesión exitoso',user.usuario);
+  await registrarSuceso('El usuario '+user.usuario+' inició sesión.',user.usuario);
+  await registrarAccionBitacora('accedió a la sección Inicio.',user.usuario);
   document.getElementById('loginUsuario').value = '';
   document.getElementById('loginPin').value = '';
   await renderAcceso();
@@ -3871,7 +3883,7 @@ document.getElementById('btnEntrar').onclick = async ()=>{
 };
 document.getElementById('btnSalir').onclick = async ()=>{
   const sesionSalida=await obtenerSesion();
-  if(sesionSalida) await registrarSuceso('Cierre de sesión',sesionSalida.usuario);
+  if(sesionSalida) await registrarSuceso('El usuario '+sesionSalida.usuario+' cerró sesión.',sesionSalida.usuario);
   const descartadas = await descartarVentasSinTerminar();
   await idbDelete('config','sesion');
   renderTab2();
@@ -3949,6 +3961,7 @@ document.getElementById('btnCrearUsuario').onclick = async ()=>{
     if(p){ datos.salt = nuevoSalt(); datos.hash = await hashPin(p, datos.salt); }
     if(anterior) Object.assign(anterior, datos); else usuarios.push(datos);
     await guardarUsuarios(usuarios);
+    await registrarAccionBitacora((anterior?'actualizó los datos del usuario ':'creó el usuario ')+u+'.');
     const actual = await obtenerSesion();
     const esSesionActual = !!anterior && !!actual && actual.usuario===editando;
     ov.remove();
@@ -3988,6 +4001,7 @@ document.getElementById('btnGuardarDatos').onclick = async ()=>{
     vendedor: document.getElementById('dgVendedor').value.trim()
   }});
   await aplicarNombreNegocio();
+  await registrarAccionBitacora('actualizó los datos generales del negocio.');
   toast('Datos guardados.');
 };
 
@@ -4031,13 +4045,14 @@ async function formularioDeudor(deudor=null){
     const repetido=(await idbGetAll('deudores')).find(x=>x.identidad&&identidad&&x.identidad===identidad&&x.id!==deudor?.id);
     if(repetido){toast('Ya existe un deudor con ese número de identidad.','error');return;}
     const val={nombre,identidad,direccion,telefono};if(deudor)await idbPut('deudores',{...deudor,...val});else await idbAdd('deudores',val);
+    await registrarAccionBitacora((deudor?'actualizó el registro del deudor ':'registró un nuevo deudor ')+nombre+'.');
     ov.remove();await renderDeudores();toast('Deudor guardado.');
   };
 }
 document.getElementById('btnNuevoDeudor').onclick=()=>formularioDeudor();
 document.getElementById('listaDeudores').addEventListener('click',async e=>{
   const ed=e.target.closest('[data-editar-deudor]');if(ed){const d=await idbGet('deudores',Number(ed.dataset.editarDeudor));if(d)formularioDeudor(d);return;}
-  const del=e.target.closest('[data-borrar-deudor]');if(del){const id=Number(del.dataset.borrarDeudor);const ventas=(await idbGetAll('reportes')).some(r=>r.metodoPago==='deuda'&&Number(r.deudorId)===id);if(ventas){toast('No se puede eliminar: este deudor tiene ventas a crédito registradas.','warning');return;}if(await confirmar('¿Eliminar este deudor?')){await idbDelete('deudores',id);renderDeudores();}}
+  const del=e.target.closest('[data-borrar-deudor]');if(del){const id=Number(del.dataset.borrarDeudor);const ventas=(await idbGetAll('reportes')).some(r=>r.metodoPago==='deuda'&&Number(r.deudorId)===id);if(ventas){toast('No se puede eliminar: este deudor tiene ventas a crédito registradas.','warning');return;}if(await confirmar('¿Eliminar este deudor?')){await idbDelete('deudores',id);await registrarAccionBitacora('eliminó el registro del deudor con ID '+id+'.');renderDeudores();}}
 });
 async function calcularDeudas(){
   const reportes=(await idbGetAll('reportes')).filter(r=>r.estado==='cerrado'&&r.metodoPago==='deuda');
@@ -4063,7 +4078,7 @@ async function registrarAbono(deudorId){
   const d=await idbGet('deudores',deudorId);if(!d)return;
   const datos=(await calcularDeudas()).find(x=>x.id===deudorId);if(!datos||datos.saldo<=0)return;
   const ov=modalFormulario('Liquidar deuda',`<p style="font-size:12px;color:#718398">Deudor: <b>${escapeHtml(d.nombre)}</b><br>Saldo pendiente: <b>${money(datos.saldo)}</b></p><div class="field"><label>Importe de la liquidación</label><input id="abImporte" type="number" min="0.01" max="${datos.saldo}" step="0.01"></div><div class="field"><label>Forma de recepción</label><select id="abMetodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select></div><div class="field"><label>Observación / referencia</label><input id="abNota" type="text"></div><div class="row"><button class="secondary" id="abCancelar">Cancelar</button><button class="primary" id="abGuardar">Registrar liquidación</button></div>`);
-  ov.querySelector('#abCancelar').onclick=()=>ov.remove();ov.querySelector('#abGuardar').onclick=async()=>{const importe=r2(parseFloat(ov.querySelector('#abImporte').value));if(!(importe>0)||importe>datos.saldo+0.001){toast('La liquidación debe ser mayor que cero y no superar el saldo pendiente.','warning');return;}const ses=await obtenerSesionUsuario(),metodo=ov.querySelector('#abMetodo').value;const cfg=await idbGet('config','liquidacionesDeuda');const pagos=cfg?.valor||[];pagos.push({tipo:'ingreso',origen:'abono_deuda',categoria:'cobro_deuda',deudorId,metodo,importe,concepto:'Liquidación de deuda · '+d.nombre+(ov.querySelector('#abNota').value.trim()?' · '+ov.querySelector('#abNota').value.trim():''),fecha:todayStr(),momento:Date.now(),usuario:ses});await idbPut('config',{clave:'liquidacionesDeuda',valor:pagos});ov.remove();await renderDeudas();toast('Liquidación registrada. No modifica el efectivo en caja.');};
+  ov.querySelector('#abCancelar').onclick=()=>ov.remove();ov.querySelector('#abGuardar').onclick=async()=>{const importe=r2(parseFloat(ov.querySelector('#abImporte').value));if(!(importe>0)||importe>datos.saldo+0.001){toast('La liquidación debe ser mayor que cero y no superar el saldo pendiente.','warning');return;}const ses=await obtenerSesionUsuario(),metodo=ov.querySelector('#abMetodo').value;const cfg=await idbGet('config','liquidacionesDeuda');const pagos=cfg?.valor||[];pagos.push({tipo:'ingreso',origen:'abono_deuda',categoria:'cobro_deuda',deudorId,metodo,importe,concepto:'Liquidación de deuda · '+d.nombre+(ov.querySelector('#abNota').value.trim()?' · '+ov.querySelector('#abNota').value.trim():''),fecha:todayStr(),momento:Date.now(),usuario:ses});await idbPut('config',{clave:'liquidacionesDeuda',valor:pagos});await registrarAccionBitacora('registró una liquidación de deuda de '+money(importe)+' para '+d.nombre+'.',ses);ov.remove();await renderDeudas();toast('Liquidación registrada. No modifica el efectivo en caja.');};
 }
 document.getElementById('listaDeudas').addEventListener('click',e=>{const b=e.target.closest('[data-abonar]');if(b)registrarAbono(Number(b.dataset.abonar));});
 document.getElementById('filtroDeudorActivo')?.addEventListener('change',()=>renderDeudas());
@@ -4086,7 +4101,7 @@ async function registrarMovimientoManual(tipo){
       if(!(cantidad>0)||!(tasa>0)){toast('Escribe la cantidad de divisa y la tasa de cambio.','warning');return;}
       importe=totalDivisa();concepto='Compra de divisa · '+moneda;extra={categoria:'compra_divisa',moneda,cantidad,tasa};
     }
-    if(!concepto||!(importe>0)){toast('Escribe un concepto y un importe válido.','warning');return;}await idbAdd('cajaMovimientos',{tipo,origen:'manual',metodo,importe,concepto,...extra,fecha:todayStr(),momento:Date.now(),usuario:await obtenerSesionUsuario()});ov.remove();await renderCaja();toast('Operación de caja guardada.');};
+    if(!concepto||!(importe>0)){toast('Escribe un concepto y un importe válido.','warning');return;}await idbAdd('cajaMovimientos',{tipo,origen:'manual',metodo,importe,concepto,...extra,fecha:todayStr(),momento:Date.now(),usuario:await obtenerSesionUsuario()});await registrarAccionBitacora('registró un '+(tipo==='ingreso'?'ingreso':'egreso')+' de '+money(importe)+' por concepto «'+concepto+'» en Caja.');ov.remove();await renderCaja();toast('Operación de caja guardada.');};
 }
 document.getElementById('btnCajaIngreso').onclick=()=>registrarMovimientoManual('ingreso');
 document.getElementById('btnCajaEgreso').onclick=()=>registrarMovimientoManual('egreso');
@@ -4100,12 +4115,13 @@ document.getElementById('btnAbrirCaja').onclick=async()=>{
   const usuario=await obtenerSesionUsuario(), ahora=Date.now();
   if(fondo>0) await idbAdd('cajaMovimientos',{tipo:'ingreso',origen:'apertura',categoria:'apertura_caja',metodo:'efectivo',importe:fondo,concepto:'Apertura de caja (efectivo inicial)',fecha:todayStr(),momento:ahora,usuario});
   await guardarEstadoCaja({fecha:todayStr(),abierta:true,fondo:r2((est.fondo||0)+fondo),horaApertura:est.horaApertura||ahora,horaCierre:null,usuario});
+  await registrarAccionBitacora('abrió la caja con un efectivo inicial de '+money(fondo)+'.',usuario);
   document.getElementById('cajaFondoInicial').value=''; await renderCaja(); toast('Caja abierta.');
 };
 document.getElementById('btnCerrarCaja').onclick=async()=>{
   const est=await obtenerEstadoCaja(); if(!est.abierta) return;
   if(!(await confirmar('¿Cerrar la caja? Se dará por terminado el registro de operaciones que inciden en la caja.'))) return;
-  est.abierta=false; est.horaCierre=Date.now(); await guardarEstadoCaja(est); await renderCaja(); toast('Caja cerrada.');
+  est.abierta=false; est.horaCierre=Date.now(); await guardarEstadoCaja(est); await registrarAccionBitacora('cerró la caja.'); await renderCaja(); toast('Caja cerrada.');
 };
 async function renderCaja(){
   const est=await obtenerEstadoCaja(), hoyC=todayStr();
@@ -4167,6 +4183,7 @@ async function abrirAjuste(nombre){
   if(nombre==='IPV') await renderIPV();
   if(nombre==='Movimientos') await renderMovimientos();
   if(nombre==='Transferencias') await renderTransferencias();
+  if(nombre==='Bitacora'){ iniciarBitacora(); document.getElementById('bitacoraFecha').value=todayStr(); await cargarBitacora(); }
 }
 document.querySelectorAll('.ajuste-icono[data-ajuste]').forEach(b=>{ b.onclick = ()=>abrirAjuste(b.dataset.ajuste); });
 document.querySelectorAll('[data-volver]').forEach(b=>{ b.onclick = mostrarPanelAjustes; });
@@ -4204,6 +4221,7 @@ document.getElementById('inputImportarUnidades').onchange = async (e)=>{
     importados++;
   }
   e.target.value='';
+  if(importados) await registrarAccionBitacora('importó '+importados+' unidad(es) de medida desde un archivo CSV.');
   renderUnidades();
   toast(`Importadas: ${importados}. Omitidas (ya existían): ${omitidos}.`);
 };
@@ -4242,6 +4260,7 @@ document.getElementById('btnAgregarUnidad').onclick = ()=>{
     const existente = await idbGet('unidades', codigo);
     if(existente){ toast('Ya existe una unidad con ese código.', 'error'); return; }
     await idbAdd('unidades', {codigo, nombre, abreviatura});
+    await registrarAccionBitacora('agregó la unidad de medida «'+nombre+'» ('+abreviatura+').');
     overlay.remove();
     renderUnidades();
   };
@@ -4428,27 +4447,13 @@ async function registrarSuceso(descripcion, usuarioForzado){
   }catch(e){console.warn('No se pudo registrar el suceso:',e);}
 }
 function activarRegistroSucesos(){
-  if(window.__bitacoraListenersActivos) return;
-  window.__bitacoraListenersActivos=true;
-  document.addEventListener('click',e=>{
-    const el=e.target.closest('button,[role="button"],a,[data-act],[data-ajuste]');
-    if(!el || el.disabled || ['btnEntrar','btnSalir'].includes(el.id)) return;
-    const accion=textoControlBitacora(el);
-    if(!accion) return;
-    const tab=document.querySelector('.tab-content.active');
-    const nav=document.querySelector('nav.tabbar button.active');
-    const seccion=nav ? textoControlBitacora(nav) : (tab?.querySelector('h2')?.textContent||'Sistema').trim();
-    const dialogo=el.closest('.modal,.dlg')?.querySelector('h2,h3,.dlg-titulo')?.textContent?.trim();
-    setTimeout(()=>registrarSuceso('Acción: '+accion+' · Sección: '+seccion+(dialogo?' · '+dialogo:'')),180);
-  },true);
-  document.addEventListener('change',e=>{
-    const el=e.target;
-    if(!el.matches('input,select,textarea') || ['password','file','hidden'].includes(el.type) || ['loginPin','loginUsuario'].includes(el.id)) return;
-    const label=el.id ? document.querySelector('label[for="'+CSS.escape(el.id)+'"]')?.textContent?.trim() : '';
-    const nombre=label || el.getAttribute('aria-label') || el.name || el.id || 'campo';
-    const tab=document.querySelector('nav.tabbar button.active');
-    setTimeout(()=>registrarSuceso('Modificó el campo «'+nombre+'»'+(tab?' · Sección: '+textoControlBitacora(tab):'')),180);
-  },true);
+  // No se registran clics, cambios de campos ni pasos intermedios.
+  // Los sucesos se escriben explícitamente cuando una operación se completa.
+}
+async function registrarAccionBitacora(accion, usuarioForzado){
+  const ses=await obtenerSesion();
+  const usuario=usuarioForzado || (ses && ses.usuario) || 'Sin sesión';
+  await registrarSuceso('El usuario '+usuario+' '+String(accion||'realizó una operación') ,usuario);
 }
 async function cargarBitacora(){
   const fecha=document.getElementById('bitacoraFecha')?.value;
@@ -4471,7 +4476,7 @@ function iniciarBitacora(){
   abrir.dataset.iniciado='1';
   abrir.onclick=async()=>{
     const panel=document.getElementById('panelBitacora'); panel.hidden=!panel.hidden;
-    abrir.textContent=panel.hidden?'Bitácora de sucesos':'Ocultar bitácora';
+    abrir.textContent=panel.hidden?'Abrir bitácora':'Ocultar bitácora';
     if(!panel.hidden){document.getElementById('bitacoraFecha').value=todayStr();await cargarBitacora();}
   };
   document.getElementById('bitacoraFecha').addEventListener('change',cargarBitacora);
@@ -4482,7 +4487,6 @@ function iniciarBitacora(){
 
 /* ======================= PESTAÑA 5: ASESOR DEL NEGOCIO ======================= */
 async function renderAsesor(){
-  iniciarBitacora();
   await asegurarJornada();
   const [reportes,productos]=await Promise.all([idbGetAll('reportes'),idbGetAll('productos')]);
   const cerrados=reportes.filter(r=>r.estado==='cerrado');
@@ -4540,6 +4544,7 @@ async function renderAsesor(){
 let salirArmado = false, salirTemporizador = null;
 document.getElementById('btnSalirSistema').onclick = async ()=>{
   const boton = document.getElementById('btnSalirSistema');
+  if(!salirArmado) await registrarAccionBitacora('accedió a la sección Salir.');
   if(!salirArmado){
     salirArmado = true;
     boton.classList.add('armado');
@@ -4567,6 +4572,8 @@ document.querySelectorAll('nav.tabbar button[data-tab]').forEach(btn=>{
     btn.classList.add('active');
     const n = btn.dataset.tab;
     document.getElementById('tab'+n).classList.add('active');
+    const nombreSeccion=({1:'Inicio',2:'Ventas',3:'Análisis',4:'Ajustes',5:'Asesor',6:'Deuda',7:'Caja'})[n]||'Sistema';
+    await registrarAccionBitacora('accedió a la sección '+nombreSeccion+'.');
     if(n==='1') await renderTab1();
     if(n==='2'){ await controlarVentasPorCaja(); await renderListaVentas(); }
     if(n==='3') await renderTab3();
@@ -4826,7 +4833,7 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
   await openDB();
   activarRegistroSucesos();
   await aplicarNombreNegocio();
-  try{ await asegurarUsuarios(); await renderAcceso(); }catch(e){ console.warn('Acceso no disponible:', e); }
+  try{ await asegurarUsuarios(); await renderAcceso(); const sesionInicial=await obtenerSesion(); if(sesionInicial) await registrarAccionBitacora('accedió a la sección Inicio.',sesionInicial.usuario); }catch(e){ console.warn('Acceso no disponible:', e); }
   await sembrarCatalogosIniciales();
   await asegurarJornada();
   await descartarVentasSinTerminar();
