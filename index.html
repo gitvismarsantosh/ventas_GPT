@@ -1588,7 +1588,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.66</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.67</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Ventas</button>
   <button data-tab="7"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span>Caja</button>
@@ -3812,7 +3812,7 @@ function renderHistorialDisminuciones(contenedor,hist,ent){
     const fecha=op.fecha||'Fecha no disponible',hora=op.momento?new Date(op.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'';
     const usuario=typeof op.usuario==='string'?op.usuario:(op.usuario?.nombre||op.usuario?.usuario||'');
     const productos=op.productos||[],total=productos.reduce((t,p)=>t+(Number(p.importe)||((Number(p.precio)||0)*(Number(p.cantidad)||0))),0);
-    return `<article class="dis-hist-item"><div class="dis-hist-cab"><b>${escapeHtml(op.razon||(ent?'Entrada de almacén':'Disminución'))}</b><span>${escapeHtml(fecha)} ${escapeHtml(hora)}</span></div>${usuario?`<div><b>Usuario:</b> ${escapeHtml(usuario)}</div>`:''}${ent&&op.almacenero?`<div><b>Almacenero:</b> ${escapeHtml(op.almacenero)}</div>`:''}${productos.map(p=>`<div class="dis-hist-producto"><span>${escapeHtml(p.codigo||'')} - ${escapeHtml(p.nombre||'')} · ${Number(p.cantidad)||0}</span><b>${money(Number(p.importe)||((Number(p.precio)||0)*(Number(p.cantidad)||0)))}</b></div>`).join('')}<div class="dis-hist-cab" style="margin:6px 0 0;padding:6px 0 0"><b>Total de la operación</b><b>${money(total)}</b></div></article>`;
+    return `<article class="dis-hist-item${ent?' dis-hist-entrada':''}"><div class="dis-hist-cab"><b>${escapeHtml(op.razon||(ent?'Entrada de almacén':'Disminución'))}</b><span>${escapeHtml(fecha)} ${escapeHtml(hora)}</span></div>${usuario?`<div><b>Usuario:</b> ${escapeHtml(usuario)}</div>`:''}${ent&&op.almacenero?`<div><b>Almacenero:</b> ${escapeHtml(op.almacenero)}</div>`:''}${productos.map(p=>`<div class="dis-hist-producto"><span>${escapeHtml(p.codigo||'')} - ${escapeHtml(p.nombre||'')} · ${Number(p.cantidad)||0}</span><b>${money(Number(p.importe)||((Number(p.precio)||0)*(Number(p.cantidad)||0)))}</b></div>`).join('')}<div class="dis-hist-cab" style="margin:6px 0 0;padding:6px 0 0"><b>Total de la operación</b><b>${money(total)}</b></div></article>`;
   }).join('');
 }
 async function exportarHistorialDisminuciones(tipo,ent){
@@ -3838,17 +3838,16 @@ async function abrirOperacionAlmacen(modo){
   const productos=(await idbGetAll('productos')).sort((a,b)=>a.nombre.localeCompare(b.nombre));
   if(!productos.length){toast('No hay productos en el catálogo.','warning');return;}
   const ov=document.createElement('div');ov.className='modal-overlay';
-  const filaBotones=`<div class="row${ent?' dis-pie':''}"><button class="secondary" id="disCancelar">Cancelar</button><button class="primary" id="disTerminar">${ent?'Terminar entrada':'Terminar disminución'}</button></div>`;
+  const filaBotones=`<div class="dis-botones"><button class="secondary" id="disCancelar">Cancelar</button><button class="primary" id="disTerminar">${ent?'Terminar entrada':'Terminar disminución'}</button></div>`;
   ov.innerHTML=`<div class="modal modal-light modal-disminuciones${ent?' modal-entradas':''}"><h3>${ent?'Registrar entrada de almacén':'Registrar disminución'}</h3>
     <div class="disminuciones-layout"><section class="disminuciones-izquierda">
       ${ent?'<div class="disminucion-razon card"><h2>Almacenero</h2><input id="disRazon" type="text" placeholder="Nombre del almacenero" autocomplete="off"></div>':`<div class="disminucion-razon card"><h2>Razón de disminución</h2><select id="disRazon"><option>Deterioro</option><option>Merma</option><option>Robo</option><option>Insumos</option></select></div>`}
       <div class="disminucion-productos card"><h2>Seleccionar productos</h2><input id="disBuscar" type="search" placeholder="Buscar producto por código o nombre"><div class="dis-grid" id="disLista"></div></div>
       <div class="disminucion-resumen card"><h2>${ent?'Resumen de entradas de almacén':'Resumen de la disminución'}</h2><div id="disResumen">Selecciona productos y cantidades.</div><div class="dis-total" id="disTotal">Total: $ 0.00</div></div>
-      ${ent?'':filaBotones}
     </section><section class="disminuciones-derecha"><div class="disminuciones-historial card"><h2>${ent?'Operaciones de entradas de inventarios realizadas':'Operaciones de disminución realizadas'}</h2>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="secondary dis-exp-btn" id="disExportarExcel"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#1D6F42" stroke-width="2"/><path d="M26 2v10h10" fill="#D5EBDD" stroke="#1D6F42" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#1D6F42"/><text x="20" y="35" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">XLS</text></svg>Exportar Excel</button>
       <button type="button" class="secondary dis-exp-btn" id="disExportarPDF"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">PDF</text></svg>Exportar PDF</button></div>
-      <div class="disminuciones-historial-lista" id="disHistorialLista"></div></div></section></div>${ent?filaBotones:''}</div>`;
+      <div class="disminuciones-historial-lista" id="disHistorialLista"></div></div>${filaBotones}</section></div></div>`;
   document.body.appendChild(ov);
   const seleccion={},lista=ov.querySelector('#disLista'),resumen=ov.querySelector('#disResumen');
   function renderLista(){
@@ -3856,8 +3855,14 @@ async function abrirOperacionAlmacen(modo){
     lista.innerHTML=productos.filter(p=>(p.codigo+' '+p.nombre).toLowerCase().includes(q)).map(p=>{
       const disp=existenciaActual(p),qty=seleccion[p.codigo]?.cantidad||0;
       const img=p.imagen?`<img src="${p.imagen}" alt="">`:'<span class="dis-img-vacio">▦</span>';
-      return `<article class="dis-producto">${img}<div class="dis-producto-info"><b>${escapeHtml(p.nombre)}</b><small>${escapeHtml(p.codigo)} · Disponible: ${disp}</small><small>Precio: ${money(p.precio)}</small><div class="dis-cantidad"><button type="button" data-menos="${escapeHtml(p.codigo)}">−</button>${ent?`<input type="text" inputmode="decimal" class="dis-qty-input" data-cant="${escapeHtml(p.codigo)}" value="${qty}" autocomplete="off" aria-label="Cantidad">`:`<b>${qty}</b>`}<button type="button" data-mas="${escapeHtml(p.codigo)}">+</button></div></div></article>`;
+      return `<article class="dis-producto">${img}<div class="dis-producto-info"><b>${escapeHtml(p.nombre)}</b><small>${escapeHtml(p.codigo)} · Disponible: ${disp}</small><small>Precio: ${money(p.precio)}</small><div class="dis-cantidad"><button type="button" data-menos="${escapeHtml(p.codigo)}">−</button>${ent?`<input type="text" inputmode="decimal" class="dis-qty-input" maxlength="4" data-cant="${escapeHtml(p.codigo)}" value="${qty}" autocomplete="off" aria-label="Cantidad">`:`<b>${qty}</b>`}<button type="button" data-mas="${escapeHtml(p.codigo)}">+</button></div></div></article>`;
     }).join('')||'<div class="empty-state">No se encontraron productos.</div>';
+    ajustarDosFilas();
+  }
+  function ajustarDosFilas(){
+    lista.style.maxHeight='';
+    const art=lista.querySelectorAll('.dis-producto'),cols=Math.max(1,getComputedStyle(lista).gridTemplateColumns.split(' ').length);
+    if(art.length>2*cols){const gap=parseFloat(getComputedStyle(lista).rowGap)||0;lista.style.maxHeight=Math.ceil(art[2*cols].offsetTop-art[0].offsetTop-gap)+'px';}
   }
   function renderResumen(){
     const lineas=Object.entries(seleccion).filter(([c,x])=>x.cantidad>0);
@@ -4631,12 +4636,23 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
 .analisis-grid-menos>.card-menos{max-height:none;}
 #menosVendidos{flex:none;max-height:224px;padding-bottom:0;}
 
-/* Entradas de almacén */
-.modal-entradas{display:flex;flex-direction:column;}
-.modal-entradas .disminuciones-layout{flex:1 1 auto;min-height:0;max-height:none;grid-template-rows:minmax(0,1fr);}
-.modal-entradas .dis-pie{flex:none;margin-top:10px;padding-top:10px;border-top:1px solid #D6E7F5;}
-.dis-qty-input{width:64px;text-align:center;min-height:25px;padding:2px 4px;font-size:13px;border:1px solid #9aabba;border-radius:5px;background:#fff;color:#18334D;}
-@media(max-width:850px){.modal.modal-light.modal-entradas{overflow:hidden}.modal-entradas .disminuciones-layout{overflow-y:auto;grid-template-rows:none}}
+/* Disminuciones y entradas de almacén (v67) */
+.modal-disminuciones h3{flex:none;margin:0 0 10px;color:#18334D;}
+.modal.modal-light.modal-disminuciones{padding:14px 18px;}
+.modal-disminuciones .disminuciones-layout{grid-template-rows:minmax(0,1fr);max-height:calc(94vh - 70px);}
+.disminucion-razon{display:flex;align-items:center;gap:10px;padding:6px 10px!important;margin:4px 0!important;}
+.disminucion-razon h2{margin:0;font-size:13px;white-space:nowrap;}
+.disminucion-razon select,.disminucion-razon input{flex:1;min-width:0;min-height:30px;height:30px;padding:2px 8px;font-size:13px;}
+.dis-grid{overflow-y:auto;overscroll-behavior:contain;align-content:start;}
+#disResumen{max-height:96px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;}
+.disminuciones-derecha{display:flex;flex-direction:column;overflow:hidden;}
+.disminuciones-derecha .disminuciones-historial{flex:1 1 auto;min-height:0;height:auto;}
+.disminuciones-historial-lista{min-height:80px;}
+.dis-botones{flex:none;display:flex;justify-content:flex-end;gap:10px;margin-top:8px;}
+.dis-botones button{width:auto;flex:none;padding:8px 18px;}
+.dis-qty-input{width:46px;text-align:center;min-height:25px;padding:2px 3px;font-size:13px;border:1px solid #9aabba;border-radius:5px;background:#fff;color:#18334D;}
+.dis-hist-entrada .dis-hist-cab:first-child{background:#2F80C8;color:#fff;border-bottom:0;border-radius:5px;padding:6px 8px;}
+@media(max-width:850px){.modal-disminuciones .disminuciones-layout{grid-template-rows:none;max-height:none}.disminuciones-derecha{overflow:visible}.dis-botones{position:sticky;bottom:0;background:#fff;padding:8px 0}}
 </style></head><body>
     <h1>${escapeHtml(nombreNegocio)}</h1>
     <div class="encabezado-linea2">Datos de operaciones — ${fechaHoy}</div>
