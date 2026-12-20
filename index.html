@@ -1307,6 +1307,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
       <div id="resumenVentasDia" class="card cinta i-cal">
         <h2>Ventas del día</h2>
         <div class="rv-fila"><div><small>Total</small><b id="rvTotal">$ 0.00</b></div><div><small>Transferencias</small><b id="rvTransf">$ 0.00</b></div><div><small>Efectivo</small><b id="rvEfectivo">$ 0.00</b></div></div>
+        <div id="listaVentasCompletadas"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
       </div>
     </div>
 
@@ -1337,10 +1338,6 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
       </div>
     </div>
 
-    <div class="card cinta i-cal">
-      <h2>Ventas del día</h2>
-      <div id="listaVentasCompletadas"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
-    </div>
   </section>
 
   <!-- PESTAÑA 3: ANÁLISIS -->
@@ -1353,7 +1350,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
     <div class="analisis-grid">
       <div class="card analisis-card analisis-destacado"><div class="analisis-label">VENTA PROMEDIO POR OPERACIÓN</div><div class="analisis-valor" id="an-ticket">$ 0.00</div><div class="analisis-nota" id="an-ticket-nota">Promedio histórico</div></div>
       <div class="card analisis-card"><div class="analisis-label">UNIDADES POR OPERACIÓN</div><div class="analisis-valor" id="an-unidades">0</div><div class="analisis-nota">Tamaño medio de compra</div></div>
-      <div class="card analisis-card"><div class="analisis-label">UTILIDAD BRUTA ESTIMADA</div><div class="analisis-valor" id="an-utilidad">$ 0.00</div><div class="analisis-nota" id="an-margen">Margen no disponible</div></div>
+      <div class="card analisis-card"><div class="analisis-label">UTILIDAD DEL DÍA</div><div class="analisis-valor" id="an-utilidad">$ 0.00</div><div class="analisis-nota" id="an-margen">Margen no disponible</div></div>
       <div class="card analisis-card"><div class="analisis-label">DÍAS CON ACTIVIDAD</div><div class="analisis-valor" id="an-dias">0</div><div class="analisis-nota">Días con ventas registradas</div></div>
     </div>
     <div class="card analisis-card">
@@ -1365,7 +1362,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
       <canvas id="chartTendencia"></canvas><div class="analisis-nota" id="an-tendencia-nota">Comparación del ritmo reciente.</div>
     </div>
     <div class="card analisis-card" id="cardEvolucionProducto">
-      <div class="analisis-titulo"><div><div class="analisis-label">EVOLUCIÓN POR PRODUCTO</div><h2>Ventas del producto seleccionado</h2></div></div>
+      <div class="analisis-titulo"><div><div class="analisis-label">EVOLUCIÓN POR PRODUCTO</div><h2>Ventas del producto seleccionado · últimos 30 días</h2></div></div>
       <div class="producto-evolucion-controles"><label for="productoVentasSelector">Producto:</label><select id="productoVentasSelector"><option value="">Selecciona un producto</option></select></div>
       <canvas id="chartProductoVentas"></canvas>
       <div class="analisis-nota" id="productoVentasNota">Selecciona un producto para consultar su evolución histórica de ventas.</div>
@@ -1588,7 +1585,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.68</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.70</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Ventas</button>
   <button data-tab="7"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span>Caja</button>
@@ -1620,14 +1617,14 @@ function dialogoVentas(opc){
     ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><div class="dlg-titulo">Ventas</div><div class="dlg-msg"></div>'
       + (opc.entrada ? '<input type="text" class="dlg-input" autocomplete="off" autocapitalize="none" spellcheck="false">' : '')
       + '<div class="dlg-acciones">' + ((opc.confirmar || opc.entrada) ? '<button class="dlg-btn dlg-sec" data-r="no">Cancelar</button>' : '')
-      + '<button class="dlg-btn" data-r="si">Aceptar</button></div></div>';
+      + '<button class="dlg-btn" data-r="si">Aceptar</button></div><button type="button" class="dlg-cerrar" aria-label="Cerrar ventana">×</button></div>';
     ov.querySelector('.dlg-msg').textContent = opc.mensaje;
     document.body.appendChild(ov);
     const input = ov.querySelector('.dlg-input');
     function cerrar(ok){ ov.remove(); resolve(opc.entrada ? (ok ? input.value : null) : ok); }
     ov.querySelectorAll('.dlg-btn').forEach(b=>{ b.onclick = ()=>cerrar(b.dataset.r === 'si'); });
+    ov.querySelector('.dlg-cerrar').onclick=()=>cerrar(false);
     if(input && opc.valor) input.value = opc.valor;
-    if(input) input.focus(); else ov.querySelector('[data-r="si"]').focus();
   });
 }
 function alertar(m){ return dialogoVentas({mensaje:m}); }
@@ -1782,11 +1779,10 @@ async function pedirNombreCliente(){
     const selectDeudor=overlay.querySelector('#selectDeudorVenta');
     function actualizarCampos(){const deuda=overlay.querySelector('input[name=metodoPago]:checked').value==='deuda';campoCliente.style.display=deuda?'none':'';campoDeudor.style.display=deuda?'':'none';}
     overlay.querySelectorAll('input[name=metodoPago]').forEach(x=>x.addEventListener('change',actualizarCampos));
-    input.focus();
     overlay.querySelector('#btnCancelarCliente').onclick=()=>{overlay.remove();resolve(null);};
     overlay.querySelector('#btnConfirmarCliente').onclick=()=>{
       const metodoPago=overlay.querySelector('input[name=metodoPago]:checked').value;
-      if(metodoPago==='deuda' && !selectDeudor.value){toast('Debes seleccionar un deudor para registrar una venta a crédito.','warning');selectDeudor.focus();return;}
+      if(metodoPago==='deuda' && !selectDeudor.value){toast('Debes seleccionar un deudor para registrar una venta a crédito.','warning');return;}
       const deudor=metodoPago==='deuda'?deudores.find(d=>String(d.id)===selectDeudor.value):null;
       const valor=input.value;
       overlay.remove();resolve({cliente:deudor?deudor.nombre:valor,metodoPago,deudorId:deudor?deudor.id:null,deudorNombre:deudor?deudor.nombre:null});
@@ -1811,7 +1807,8 @@ document.getElementById('btnNuevoReporte').onclick = async ()=>{
   const id = await idbAdd('reportes',nuevo);
   nuevo.id = id;
   reporteActivo = nuevo;
-  renderTab2();
+  await renderTab2();
+  setTimeout(()=>document.getElementById('btnAgregarManual')?.click(),80);
 };
 
 const ICONO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
@@ -1943,7 +1940,7 @@ function renderizarVentaDiaHTML(r, cat){
     <div class="vd-linea">
       ${miniImagenHTML(cat[p.codigo], p.nombre)}
       <div class="vd-info">
-        <div class="vd-nom"><b>${escapeHtml(p.codigo)}</b> · ${escapeHtml(p.nombre)}</div>
+        <div class="vd-nom">${escapeHtml(p.codigo)} · <b>${escapeHtml(p.nombre)}</b></div>
         <div class="vd-uni">${escapeHtml(p.unidadMedida)}</div>
       </div>
       <div class="vd-dato"><small>Cantidad</small><b>${p.cantidad}</b></div>
@@ -2261,7 +2258,7 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
   if(reporteActivo.metodoPago==='transferencia'){
     const dt=leerDatosTransf();
     const faltante=[['nombre',dt.nombre],['Nro carnet',dt.carnet],['Teléfono',dt.telefono],['ID Venta',dt.idVenta]].find(x=>!String(x[1]||'').trim());
-    if(faltante){ await alertar('No se puede terminar la venta. Falta completar el dato: '+faltante[0]+'.'); const ids={nombre:'dtNombre', 'Nro carnet':'dtCarnet','Teléfono':'dtTelefono','ID Venta':'dtIdVenta'}; document.getElementById(ids[faltante[0]]).focus(); return; }
+    if(faltante){ await alertar('No se puede terminar la venta. Falta completar el dato: '+faltante[0]+'.'); const ids={nombre:'dtNombre', 'Nro carnet':'dtCarnet','Teléfono':'dtTelefono','ID Venta':'dtIdVenta'}; return; }
   }
   if(reporteActivo.metodoPago === 'mixto'){
     const transferencia = parseFloat(document.getElementById('inPagoTransferencia').value) || 0;
@@ -2443,7 +2440,7 @@ async function abrirSelectorProductos(opc){
   buscador.addEventListener('change',()=>{
     const q=buscador.value.trim().toLocaleLowerCase('es');
     const f=[...overlay.querySelectorAll('.vp-ficha')].find(el=>{const p=mapa[el.dataset.codigo];return String(p.codigo+' · '+p.nombre).toLocaleLowerCase('es')===q || String(p.codigo).toLocaleLowerCase('es')===q || String(p.nombre).toLocaleLowerCase('es')===q;});
-    if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.querySelector('.vp-img')?.focus();}
+    if(f){f.scrollIntoView({block:'center',behavior:'smooth'});}
   });
 
   overlay.querySelector('.vp-lista').addEventListener('click', (e)=>{
@@ -2609,7 +2606,6 @@ function pedirCantidad(prod){
   </div>`;
   document.body.appendChild(overlay);
   const input = document.getElementById('inputCantidad');
-  input.focus(); input.select();
   document.getElementById('btnCancelarCant').onclick = ()=>overlay.remove();
   document.getElementById('btnConfirmarCant').onclick = async ()=>{
     const cantidad = parseFloat(input.value);
@@ -2871,8 +2867,9 @@ function actualizarGraficaProducto(cerrados, productos){
   const pintar=()=>{
     const codigo=selector.value, datos={};
     if(!codigo){dibujarLineaProducto('chartProductoVentas',[],[]);document.getElementById('productoVentasNota').textContent='Selecciona un producto para consultar su evolución histórica de ventas.';return;}
+    const hoy=new Date();const fechas=Array.from({length:30},(_,i)=>{const d=new Date(hoy);d.setDate(d.getDate()-(29-i));return todayStr(d);});
     cerrados.forEach(r=>(r.productos||[]).filter(l=>String(l.codigo)===String(codigo)).forEach(l=>{datos[r.fecha]=(datos[r.fecha]||0)+Number(l.cantidad||0);}));
-    const fechas=Object.keys(datos).sort(), labels=fechas.map(f=>{const a=f.split('-');return a[2]+'/'+a[1]+'/'+a[0].slice(2);});
+    const labels=fechas.map(f=>{const a=f.split('-');return a[2]+'/'+a[1];});
     dibujarLineaProducto('chartProductoVentas',labels,fechas.map(f=>datos[f]));
     const prod=productos.find(p=>String(p.codigo)===String(codigo));
     document.getElementById('productoVentasNota').textContent=fechas.length?`Unidades vendidas de ${prod?.nombre||codigo} por fecha. Total histórico: ${fechas.reduce((a,f)=>a+datos[f],0).toLocaleString('es-ES')}.`:`${prod?.nombre||codigo}: no tiene ventas registradas en el historial.`;
@@ -2890,11 +2887,12 @@ async function renderTab3(){
   const dias = n=>{const d=new Date();d.setDate(d.getDate()-n);return todayStr(d);};
   const total = lista=>lista.reduce((s,r)=>s+(Number(r.totalReporte)||0),0);
   const lineas = cerrados.flatMap(r=>(r.productos||[]).map(p=>({...p,fecha:r.fecha})));
+  const lineasHoy = cerradosHoy.flatMap(r=>(r.productos||[]).map(p=>({...p,fecha:r.fecha})));
   actualizarGraficaProducto(cerrados,prodsAll);
   const unidades = lista=>lista.reduce((s,r)=>s+(r.productos||[]).reduce((a,p)=>a+(Number(p.cantidad)||0),0),0);
   const totalHistorico=total(cerrados), unidadesTotal=unidades(cerrados);
   const diasActivos=new Set(cerrados.map(r=>r.fecha)).size;
-  const costoConocido=lineas.filter(p=>p.costo!=null && Number.isFinite(Number(p.costo)));
+  const costoConocido=lineasHoy.filter(p=>p.costo!=null && Number.isFinite(Number(p.costo)));
   const ingresoConCosto=costoConocido.reduce((s,p)=>s+(Number(p.subtotal)||0),0);
   const utilidad=costoConocido.reduce((s,p)=>s+((Number(p.precio)||0)-(Number(p.costo)||0))*(Number(p.cantidad)||0),0);
   const margen=ingresoConCosto?utilidad/ingresoConCosto*100:null;
@@ -2902,7 +2900,7 @@ async function renderTab3(){
   setText('an-ticket',money(cerrados.length?totalHistorico/cerrados.length:0));
   setText('an-unidades',cerrados.length?(unidadesTotal/cerrados.length).toFixed(1):'0');
   setText('an-utilidad',money(utilidad));
-  setText('an-margen',margen==null?'No hay costos registrados suficientes':`Margen bruto estimado: ${margen.toFixed(1)}% · ${costoConocido.length} líneas con costo`);
+  setText('an-margen',margen==null?'No hay costos registrados suficientes':`Margen real de las ventas de hoy: ${margen.toFixed(1)}% · ${costoConocido.length} líneas con costo`);
   setText('an-dias',String(diasActivos));
   setText('an-variedad',cerrados.length?(cerrados.reduce((s,r)=>s+new Set((r.productos||[]).map(p=>p.codigo||p.nombre)).size,0)/cerrados.length).toFixed(1):'0');
   setText('an-operaciones',String(cerrados.length));
@@ -3022,6 +3020,7 @@ async function renderCatalogo(){
   await asegurarJornada();
   actualizarAlertasInventario().catch(()=>{});
   const productos = (await idbGetAll('productos')).sort((a,b)=>a.codigo.localeCompare(b.codigo));
+  const sesionCatalogo=await obtenerSesion(), vendedorCatalogo=!!sesionCatalogo&&sesionCatalogo.rol==='cajero';
   const unidades = await idbGetAll('unidades');
   const unidadPorCodigo = {};
   unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
@@ -3057,9 +3056,9 @@ async function renderCatalogo(){
       ${imagenHtml}
       <div class="info">
         <div class="nombre">${escapeHtml(p.nombre)}</div>
-        <div class="detalle">${escapeHtml(p.codigo)} · ${escapeHtml(unidadTexto)}&nbsp;&nbsp;$&nbsp;${precioTexto}&nbsp;&nbsp;·&nbsp;&nbsp;Costo: $ ${costoTexto}&nbsp;&nbsp;·&nbsp;&nbsp;Categoría: ${escapeHtml(categoriaTexto)}</div>
+        <div class="detalle">${escapeHtml(p.codigo)} · ${escapeHtml(unidadTexto)}&nbsp;&nbsp;$&nbsp;${precioTexto}${vendedorCatalogo?'':'&nbsp;&nbsp;·&nbsp;&nbsp;Costo: $ '+costoTexto}&nbsp;&nbsp;·&nbsp;&nbsp;Categoría: ${escapeHtml(categoriaTexto)}</div>
         <div class="stock-cols">
-          <div>Inicial<b>${inicial}${agregadosHtml}</b></div>
+          <div class="${vendedorCatalogo?'vendedor-oculto':''}">Inicial<b>${inicial}${agregadosHtml}</b></div>
           <div>Vendido hoy<b>${vendido}</b></div>
           <div>Existencia<b class="${actual<=0?'agotado':''}">${actual}</b></div>
         </div>
@@ -3080,6 +3079,7 @@ document.getElementById('catBuscar').addEventListener('input',e=>{ catFiltroTxt=
 window.editarProductoCatalogo = async function(codigo){
   const prod = await idbGet('productos', codigo);
   if(!prod) return;
+  const sesionEditar=await obtenerSesion(), vendedorEditar=!!sesionEditar&&sesionEditar.rol==='cajero';
   const unidades = await idbGetAll('unidades');
   const categorias = await obtenerCategorias();
   const tieneOps = await codigoTieneOperaciones(codigo);
@@ -3097,12 +3097,12 @@ window.editarProductoCatalogo = async function(codigo){
       <div class="img-prev" id="editarImgPrev" style="display:${imagenProducto?'':'none'}"><img id="editarImgProd" alt="Imagen del producto" ${imagenProducto?`src="${imagenProducto}"`:''}><button type="button" class="img-quitar" id="btnQuitarEditarImg" aria-label="Quitar imagen">×</button></div>
     </div>
     <div class="field"><label>Código</label><input type="text" value="${escapeHtml(prod.codigo)}" disabled></div>
-    <div class="field"><label>Nombre</label><input type="text" id="editarNombre" value="${escapeHtml(prod.nombre)}"></div>
+    <div class="field"><label>Nombre</label><input type="text" id="editarNombre" maxlength="60" value="${escapeHtml(prod.nombre)}"></div>
     <div class="field"><label>Unidad de medida</label><select id="editarUnidad">${opcionesUnidad}</select></div>
     <div class="field"><label>Categoría</label><input type="text" id="editarCategoria" list="editarCategorias" value="${escapeHtml(prod.categoria||'')}"><datalist id="editarCategorias">${opcionesCategoria}</datalist></div>
     <div class="field"><label>Precio</label><input type="number" id="editarPrecio" step="0.01" min="0" value="${prod.precio!=null?prod.precio:''}"></div>
-    <div class="field"><label>Costo</label><input type="number" id="editarCosto" step="0.01" min="0" value="${prod.costo!=null?prod.costo:''}"></div>
-    <div class="field"><label>Cantidad (existencia inicial de la jornada actual)</label><input type="number" id="editarExistencia" step="0.01" min="0" value="${r2(prod.existenciaInicial||0)}" ${tieneOps?'disabled':''}></div>
+    <div class="field ${vendedorEditar?'vendedor-oculto':''}"><label>Costo</label><input type="number" id="editarCosto" step="0.01" min="0" value="${prod.costo!=null?prod.costo:''}" ${vendedorEditar?'disabled':''}></div>
+    <div class="field"><label>Cantidad (existencia inicial de la jornada actual)</label><input type="number" id="editarExistencia" step="0.01" min="0" value="${r2(prod.existenciaInicial||0)}" ${(tieneOps||vendedorEditar)?'disabled':''}></div>
     ${tieneOps?'<p class="nota-campo-bloqueado">La existencia inicial está bloqueada porque este producto ya tiene operaciones registradas.</p>':''}
     <div class="row">
       <button class="secondary" id="btnCancelarProd">Cancelar</button>
@@ -3129,10 +3129,11 @@ window.editarProductoCatalogo = async function(codigo){
     const categoria = document.getElementById('editarCategoria').value.trim();
     const precio = parseFloat(document.getElementById('editarPrecio').value);
     const costoTxt = document.getElementById('editarCosto').value;
-    const costo = costoTxt==='' ? null : parseFloat(costoTxt);
+    const costo = vendedorEditar ? prod.costo : (costoTxt==='' ? null : parseFloat(costoTxt));
     const existenciaInput = document.getElementById('editarExistencia');
-    const existenciaInicial = tieneOps ? prod.existenciaInicial : parseFloat(existenciaInput.value);
+    const existenciaInicial = (tieneOps||vendedorEditar) ? prod.existenciaInicial : parseFloat(existenciaInput.value);
     if(!nombre || !unidadCodigo){ toast('Nombre y unidad de medida son obligatorios.', 'error'); return; }
+    if(nombre.length>60){toast('El nombre del producto no puede superar 60 caracteres.','warning');return;}
     if(isNaN(precio) || precio<0){ toast('Precio inválido.', 'error'); return; }
     if(costo!==null && (isNaN(costo) || costo<0)){ toast('Costo inválido.', 'error'); return; }
     if(!tieneOps && (isNaN(existenciaInicial) || existenciaInicial<0)){ toast('La existencia inicial no es válida.', 'error'); return; }
@@ -3169,7 +3170,6 @@ window.agregarCantidadProducto = async function(codigo){
   </div>`;
   document.body.appendChild(overlay);
   const input = document.getElementById('inCantAgregar');
-  input.focus();
   document.getElementById('btnCancelarAgr').onclick = ()=>overlay.remove();
   document.getElementById('btnGuardarAgr').onclick = async ()=>{
     const cantidad = parseFloat(input.value);
@@ -3209,9 +3209,10 @@ function elegirOrigenImagen(){
     ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><div class="dlg-titulo">Ventas</div>'
       + '<div class="dlg-msg">Cargar la imagen del producto desde:</div>'
       + '<div class="dlg-acciones"><button class="dlg-btn dlg-sec" data-o="">Cancelar</button>'
-      + '<button class="dlg-btn" data-o="galeria">Galería</button><button class="dlg-btn" data-o="camara">Cámara</button></div></div>';
+      + '<button class="dlg-btn" data-o="galeria">Galería</button><button class="dlg-btn" data-o="camara">Cámara</button></div><button type="button" class="dlg-cerrar" aria-label="Cerrar ventana">×</button></div>';
     document.body.appendChild(ov);
     ov.querySelectorAll('.dlg-btn').forEach(b=>{ b.onclick = ()=>{ ov.remove(); resolve(b.dataset.o || null); }; });
+    ov.querySelector('.dlg-cerrar').onclick=()=>{ov.remove();resolve(null);};
   });
 }
 function reducirImagen(archivo){
@@ -3266,7 +3267,7 @@ document.getElementById('btnAgregarProducto').onclick = async ()=>{
       <div class="img-prev" id="imgPrevProd" style="display:none"><img id="imgProd" alt="Imagen del producto"><button type="button" class="img-quitar" id="btnQuitarImg" aria-label="Quitar imagen">×</button></div>
     </div>
     <div class="field"><label>Código</label><input type="text" id="inCodigo"></div>
-    <div class="field"><label>Nombre</label><input type="text" id="inNombre"></div>
+    <div class="field"><label>Nombre</label><input type="text" id="inNombre" maxlength="60"></div>
     <div class="field"><label>Unidad de medida</label>
       <select id="inUnidad"><option value="">Selecciona una unidad</option>${opciones}</select>
     </div>
@@ -3323,6 +3324,7 @@ document.getElementById('btnAgregarProducto').onclick = async ()=>{
     const costo = costoTxt === '' ? null : parseFloat(costoTxt);
     const existenciaInicial = parseFloat(document.getElementById('inExistencia').value);
     if(!codigo || !nombre || !unidadCodigo){ toast('Código, nombre y unidad son obligatorios.', 'error'); return; }
+    if(nombre.length>60){toast('El nombre del producto no puede superar 60 caracteres.','warning');return;}
     if(isNaN(precio) || precio<0){ toast('Precio inválido.', 'error'); return; }
     if(costo !== null && (isNaN(costo) || costo<0)){ toast('Costo inválido.', 'error'); return; }
     if(isNaN(existenciaInicial) || existenciaInicial<0){ toast('La cantidad (existencia inicial) es obligatoria.', 'error'); return; }
@@ -3841,13 +3843,12 @@ async function abrirOperacionAlmacen(modo){
   const filaBotones=`<div class="dis-botones"><button class="secondary" id="disCancelar">Cancelar</button><button class="primary" id="disTerminar">${ent?'Terminar entrada':'Terminar disminución'}</button></div>`;
   ov.innerHTML=`<div class="modal modal-light modal-disminuciones${ent?' modal-entradas':''}"><h3>${ent?'Registrar entrada de almacén':'Registrar disminución'}</h3>
     <div class="disminuciones-layout"><section class="disminuciones-izquierda">
-      ${ent?'<div class="disminucion-razon card"><h2>Almacenero</h2><input id="disRazon" type="text" placeholder="Nombre del almacenero" autocomplete="off"></div>':`<div class="disminucion-razon card"><h2>Razón de disminución</h2><select id="disRazon"><option>Deterioro</option><option>Merma</option><option>Robo</option><option>Insumos</option></select></div>`}
-      <div class="disminucion-productos card"><h2>Seleccionar productos</h2><input id="disBuscar" type="search" placeholder="Buscar producto por código o nombre"><div class="dis-grid" id="disLista"></div></div>
-      <div class="disminucion-resumen card"><h2>${ent?'Resumen de entradas de almacén':'Resumen de la disminución'}</h2><div id="disResumen">Selecciona productos y cantidades.</div><div class="dis-total" id="disTotal">Total: $ 0.00</div></div>
+      <div class="disminucion-productos card"><h2>Gestionar ${ent?'entrada':'disminución'}</h2><div class="dis-encabezado-campos">${ent?'<div class="field"><label>Almacenero</label><input id="disRazon" type="text" placeholder="Nombre del almacenero" autocomplete="off"></div>':'<div class="field"><label>Razón de disminución</label><select id="disRazon"><option>Deterioro</option><option>Merma</option><option>Robo</option><option>Insumos</option></select></div>'}<div class="field"><label>Buscar producto por código o nombre</label><input id="disBuscar" type="search" placeholder="Buscar producto por código o nombre"></div></div><div class="dis-grid" id="disLista"></div></div>
+      <div class="disminucion-resumen card"><h2>${ent?'Resumen de entradas de almacén':'Resumen de la disminución'}</h2><div id="disResumen">Selecciona productos y cantidades.</div><div class="dis-total" id="disTotal">Total: $ 0.00</div>${filaBotones}</div>
     </section><section class="disminuciones-derecha"><div class="disminuciones-historial card"><h2>${ent?'Operaciones de entradas de inventarios realizadas':'Operaciones de disminución realizadas'}</h2>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="secondary dis-exp-btn" id="disExportarExcel"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#1D6F42" stroke-width="2"/><path d="M26 2v10h10" fill="#D5EBDD" stroke="#1D6F42" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#1D6F42"/><text x="20" y="35" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">XLS</text></svg>Exportar Excel</button>
       <button type="button" class="secondary dis-exp-btn" id="disExportarPDF"><svg viewBox="0 0 40 48" width="20" height="24" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">PDF</text></svg>Exportar PDF</button></div>
-      <div class="disminuciones-historial-lista" id="disHistorialLista"></div></div></section></div>${filaBotones}</div>`;
+      <div class="disminuciones-historial-lista" id="disHistorialLista"></div></div></section></div></div>`;
   document.body.appendChild(ov);
   const seleccion={},lista=ov.querySelector('#disLista'),resumen=ov.querySelector('#disResumen');
   function renderLista(){
@@ -3868,8 +3869,6 @@ async function abrirOperacionAlmacen(modo){
     const lineas=Object.entries(seleccion).filter(([c,x])=>x.cantidad>0);
     resumen.innerHTML=lineas.length?lineas.map(([c,x])=>`<div class="dis-res-line"><span>${escapeHtml(x.nombre)} · ${x.cantidad}</span><b>${money(x.precio*x.cantidad)}</b></div>`).join(''):'Selecciona productos y cantidades.';
     resumen.style.maxHeight='';
-    const rl=resumen.querySelectorAll('.dis-res-line');
-    if(rl.length>4) resumen.style.maxHeight=Math.ceil(rl[4].offsetTop-rl[0].offsetTop)+'px';
     ov.querySelector('#disTotal').textContent='Total: '+money(lineas.reduce((t,[c,x])=>t+x.precio*x.cantidad,0));
   }
   async function actualizarHistorial(){renderHistorialDisminuciones(ov.querySelector('#disHistorialLista'),await obtenerHistorialDisminuciones(ent),ent);}
@@ -3943,6 +3942,7 @@ async function renderListaUsuarios(cont){
 }
 async function renderAcceso(){
   const ses = await obtenerSesion();
+  document.querySelectorAll('nav.tabbar button[data-tab="3"],nav.tabbar button[data-tab="5"],nav.tabbar button[data-tab="6"],nav.tabbar button[data-tab="7"]').forEach(b=>{b.style.display='';});
   document.getElementById('cardAcceso').style.display = ses ? 'none' : '';
   document.getElementById('inicioTarjetas').style.display = ses ? '' : 'none';
   document.querySelector('.inicio-top').classList.toggle('con-sesion', !!ses);
@@ -3952,20 +3952,35 @@ async function renderAcceso(){
     b.classList.toggle('inactiva', !ses);
   });
   if(ses){
+    document.body.classList.toggle('sesion-vendedor',ses.rol==='cajero');
     document.getElementById('ubNombre').textContent = ses.usuario;
     document.getElementById('ubRol').textContent = ROL_TEXTO[ses.rol] || ses.rol;
   }
   const esAdmin = !!ses && ses.rol==='admin';
+  const datosGeneralesBtn=document.querySelector('[data-ajuste="Datos"]');if(datosGeneralesBtn)datosGeneralesBtn.style.display=esAdmin?'':'none';
+  document.body.classList.toggle('sesion-vendedor',!!ses && ses.rol==='cajero');
   let permisos={};
   if(ses && ses.rol==='cajero'){
     const u=(await obtenerUsuarios()).find(x=>x.usuario===ses.usuario);
-    permisos=Object.assign({caja:true,productos:true,deudores:true,ipv:true,analisis:false,asesor:false,unidades:false,transferencias:false},u?.permisos||{});
+    permisos=Object.assign({caja:true,productos:true,deudores:true,ipv:true,analisis:false,asesor:false,unidades:false,transferencias:false},u?.permisos||{});permisos.analisis=false;permisos.asesor=false;
   }
   const bloquear=(selector,permitido)=>{document.querySelectorAll(selector).forEach(el=>{el.disabled=!permitido;el.classList.toggle('permiso-inactivo',!permitido);el.setAttribute('aria-disabled',String(!permitido));});};
   if(ses && ses.rol==='cajero'){
     bloquear('nav.tabbar button[data-tab="7"]',!!permisos.caja);
     bloquear('nav.tabbar button[data-tab="3"]',!!permisos.analisis);
     bloquear('nav.tabbar button[data-tab="5"]',!!permisos.asesor);
+    document.querySelectorAll('nav.tabbar button[data-tab="3"],nav.tabbar button[data-tab="5"]').forEach(b=>{if(!b.disabled)b.style.display='';});
+    if(!permisos.analisis) document.querySelector('nav.tabbar button[data-tab="3"]').style.display='none';
+    if(!permisos.asesor) document.querySelector('nav.tabbar button[data-tab="5"]').style.display='none';
+    const dg=document.querySelector('[data-ajuste="Datos"]');if(dg)dg.style.display='none';
+    const ocultarSiNo=(selector,ok)=>document.querySelectorAll(selector).forEach(el=>el.style.display=ok?'':'none');
+    ocultarSiNo('nav.tabbar button[data-tab="6"]',!!permisos.deudores);
+    ocultarSiNo('nav.tabbar button[data-tab="7"]',!!permisos.caja);
+    ocultarSiNo('[data-ajuste="Productos"]',!!permisos.productos);
+    ocultarSiNo('[data-ajuste="Deudores"]',!!permisos.deudores);
+    ocultarSiNo('[data-ajuste="IPV"]',!!permisos.ipv);
+    ocultarSiNo('[data-ajuste="Unidades"]',!!permisos.unidades);
+    ocultarSiNo('[data-ajuste="Transferencias"]',!!permisos.transferencias);
     bloquear('[data-ajuste="Productos"]',!!permisos.productos);
     bloquear('[data-ajuste="Deudores"]',!!permisos.deudores);
     bloquear('[data-ajuste="IPV"],#btnIPV,#btnIPVExcel,#btnOrdenarCategoria',!!permisos.ipv);
@@ -3975,6 +3990,7 @@ async function renderAcceso(){
     if(!permisos.analisis && document.getElementById('tab3').classList.contains('active')) document.querySelector('nav [data-tab="1"]').click();
     if(!permisos.asesor && document.getElementById('tab5').classList.contains('active')) document.querySelector('nav [data-tab="1"]').click();
   } else if(esAdmin){
+    document.querySelectorAll('[data-ajuste="Productos"],[data-ajuste="Deudores"],[data-ajuste="IPV"],[data-ajuste="Unidades"],[data-ajuste="Transferencias"]').forEach(el=>el.style.display='');
     bloquear('nav.tabbar button[data-tab], [data-ajuste]',true);
   }
   document.getElementById('btnAjustePruebas').style.display = esAdmin ? '' : 'none';
@@ -4228,7 +4244,7 @@ async function registrarMovimientoManual(tipo){
   if(tipo==='egreso'){
     const caja=q('.modal'); caja.style.maxHeight='92vh'; caja.style.overflowY='auto';
     const desc=q('#cmConcepto').closest('.field'); desc.querySelector('label').textContent='Descripción';
-    desc.insertAdjacentHTML('beforebegin','<div class="field"><label>Concepto</label><select id="cmClase"><option value="ordinario">Egreso ordinario</option><option value="divisa">Compra de divisa</option></select></div><div class="field" id="cmCampoMoneda"><label>Moneda</label><select id="cmMoneda"><option>EUR | Euro</option><option>USD | Dólar de Estados Unidos</option><option>MXN | Peso mexicano</option><option>CAD | Dólar canadiense</option><option>Otra moneda</option></select></div>');
+    desc.insertAdjacentHTML('beforebegin','<div class="field"><label>Concepto</label><select id="cmClase"><option value="ordinario">Egreso ordinario</option><option value="divisa">Compra de divisa</option></select></div><div class="field" id="cmCampoMoneda"><label>Moneda</label><select id="cmMoneda"><option>EUR | Euro</option><option>USD | Dólar de Estados Unidos</option><option>MXN | Peso mexicano</option><option>CAD | Dólar canadiense</option><option>ZEL | Zelle</option><option>Otra moneda</option></select></div>');
     q('#cmImporte').closest('.field').insertAdjacentHTML('afterend','<div class="field" id="cmCampoTasa"><label>Tasa de cambio</label><input id="cmTasa" type="number" min="0.01" step="0.01"></div><div class="divisa-total" id="cmCampoTotal">Cantidad a pagar: <b id="cmTotal"></b></div>');
     const actualizar=()=>{const c=esCompra();desc.style.display=c?'none':'';['#cmCampoMoneda','#cmCampoTasa','#cmCampoTotal'].forEach(id=>q(id).style.display=c?'':'none');q('#cmImporte').closest('.field').querySelector('label').textContent=c?'Cantidad de divisa a comprar':'Importe';q('#cmTotal').textContent=money(totalDivisa());};
     q('#cmClase').onchange=q('#cmImporte').oninput=q('#cmTasa').oninput=actualizar; actualizar();
@@ -4289,7 +4305,7 @@ async function renderCaja(){
     :'<div class="empty-state">No hay compras de divisas hoy.</div>';
   const cont=document.getElementById('listaCaja');
   // La caja registra efectivo: se excluyen las transferencias de ventas, incluida la parte transferida de pagos mixtos.
-  const movsVisibles=movs.filter(m=>!(m.origen==='venta'&&m.metodo==='transferencia'));
+  const movsVisibles=movs.filter(m=>m.categoria!=='compra_divisa'&&!(m.origen==='venta'&&m.metodo==='transferencia')); 
   cont.innerHTML=movsVisibles.length?movsVisibles.map(m=>`<div class="caja-mov"><div><b>${escapeHtml(m.concepto||'Movimiento')}</b><div class="caja-meta">${escapeHtml(m.fecha||'')} · ${new Date(m.momento||Date.now()).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · ${escapeHtml(m.usuario||'')} · ${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</div></div><div class="monto" style="color:${m.tipo==='egreso'?'#C83D4B':'#25845B'}">${m.tipo==='egreso'?'−':'+'}${money(m.importe)}</div></div>`).join(''):'<div class="empty-state">No hay operaciones registradas hoy.</div>';
 }
 
@@ -4316,7 +4332,7 @@ async function irAProducto(cod){
   setTimeout(()=>{const el=document.querySelector('#listaCatalogo [data-codigo="'+CSS.escape(cod)+'"]');if(el){el.scrollIntoView({block:'center'});el.classList.add('resaltado');setTimeout(()=>el.classList.remove('resaltado'),2500);}},200);
 }
 document.getElementById('menosVendidos').addEventListener('click',e=>{const f=e.target.closest('.menos-fila');if(f)irAProducto(f.dataset.codigo);});
-const AYUDA_TARJETAS=[["acceso", "Permite iniciar sesión con tu usuario y pin. Según el tipo de usuario (Administrador o Vendedor) se muestran unas tarjetas u otras."], ["datos de ventas", "Resume las ventas cerradas hoy. Total vendido: suma de los importes de todos los reportes cerrados hoy. Reportes cerrados: cantidad de ventas terminadas; el ticket promedio es el total dividido entre esa cantidad. Pagos por tipo: cantidad e importe de ventas por transferencia y por efectivo."], ["más vendidos hoy", "Los productos con más unidades vendidas hoy. El porcentaje compara las unidades vendidas con la cantidad con que empezó el día."], ["alertas de inventario", "Productos agotados (existencia 0) y con stock bajo. La existencia es la inicial del día más lo agregado menos lo vendido."], ["ventas por hora (hoy)", "Importe vendido en cada hora del día de hoy: se suman los reportes cerrados según la hora en que se cerraron."], ["últimos 7 días", "Importe total vendido cada día durante los últimos 7 días (suma de los reportes cerrados de cada fecha)."], ["resumen del negocio", "Utilidad estimada hoy: suma de (precio − costo) × cantidad de lo vendido hoy. Efectivo en caja: efectivo inicial + ventas en efectivo + ingresos registrados − egresos registrados del día; coincide con el Balance efectivo de Caja. Deudas por cobrar: suma de los saldos pendientes de los deudores."], ["mi turno", "Tus ventas de hoy: cantidad, importe total (suma de tus reportes cerrados) y hora de tu última venta."], ["ventas por cajero", "Cantidad e importe vendido hoy por cada usuario (suma de sus reportes cerrados)."], ["deudores con mayor saldo", "Los deudores con más saldo pendiente. Saldo = total de sus ventas a crédito menos lo que han abonado."], ["guía rápida", "Pasos básicos para vender y cerrar la jornada."], ["fin de jornada", "Acciones para cerrar el día: exportar los datos a Excel y borrar los datos del día."], ["sin reporte activo", "Aquí comienzas una venta nueva. Mientras no haya un reporte abierto no se pueden agregar productos."], ["reporte de venta", "Venta en curso. El total es la suma de cantidad × precio de cada producto agregado."], ["ventas del día", "Total: suma de todas las ventas cerradas hoy. Transferencias: importe cobrado por transferencia (incluye la parte transferida de los pagos mixtos). Efectivo: importe cobrado en efectivo (incluye la parte en efectivo de los pagos mixtos). Las ventas a crédito solo cuentan en el total. Debajo se listan las ventas cerradas hoy; desde ahí puedes consultar, editar o eliminar una venta."], ["lectura del negocio", "Introducción al análisis histórico: describe lo que ocurre en el negocio; las recomendaciones están en Asesor."], ["ventas por hora · hoy", "Ingresos de hoy agrupados por la hora de cierre de cada venta."], ["ventas diarias · últimos 7 días", "Total vendido cada uno de los últimos 7 días; la nota compara con los 7 días anteriores."], ["últimos 7 días vs. 7 anteriores", "Período reciente: ventas de los últimos 7 días. Período anterior: ventas de los 7 días previos. La variación es (reciente − anterior) ÷ anterior × 100."], ["composición de cada operación", "Productos distintos por venta: promedio de productos diferentes en cada venta. Operaciones: total de ventas cerradas. Ingreso medio por día activo: ventas totales ÷ días con ventas."], ["productos que menos se venden", "Los 10 productos con menos unidades vendidas en todo el historial (los que nunca se han vendido aparecen primero). Se muestran precio y existencia actuales. El círculo rojo indica los días transcurridos desde la última venta (— si nunca se vendió). Toca un producto para abrirlo en el catálogo."], ["productos que más ingresos generan", "Participación de cada producto = ingreso del producto ÷ ingreso total histórico × 100."], ["productos más vendidos", "Los 10 productos con más unidades vendidas en el historial, con su importe total vendido."], ["utilidad estimada por producto", "Utilidad = (precio de venta − costo) × cantidad vendida. Margen = utilidad ÷ ingreso × 100. Solo cuenta ventas con costo registrado."], ["días de mayor movimiento", "Importe vendido acumulado por día de la semana, para ver qué días se vende más."], ["resumen diario", "Total vendido y número de operaciones de cada jornada cerrada."], ["ventas por día", "Consulta el detalle de las ventas de cada fecha con los botones Anterior y Siguiente."], ["asesor del negocio", "Recomendaciones para decidir compras y surtido a partir de las ventas de los últimos 30 días."], ["productos que conviene revisar", "Venta diaria = unidades vendidas en 30 días ÷ 30. Objetivo = venta diaria × 14 días. Sugerido = objetivo − existencia actual. Stock crítico si la existencia alcanza para 3 días o menos."], ["productos con mayor salida", "Los productos con más unidades vendidas en los últimos 30 días, con su importe."], ["productos con mayor margen", "Margen = (precio − costo) ÷ precio × 100, con el precio y costo actuales del catálogo."], ["señales que requieren atención", "Alertas generadas al comparar los últimos 30 días con los 30 anteriores, la cobertura de existencias y los datos que faltan."], ["productos que suelen comprarse juntos", "Pares de productos que aparecen en la misma venta con más frecuencia en los últimos 30 días."], ["cómo interpretar", "Criterios para interpretar las recomendaciones del Asesor."], ["datos generales", "Identidad comercial, teléfonos, dirección y logotipo de la entidad. Se usan en los encabezados y en los documentos PDF."], ["catálogo de productos", "Lista de productos con precio, costo, categoría y existencias. Existencia = inicial + agregados − vendido hoy."], ["movimientos de productos", "Entradas y salidas de existencias del día: ventas, agregados y disminuciones."], ["catálogo de unidades de medida", "Unidades de medida disponibles para los productos (código, nombre y abreviatura)."], ["catálogo de deudores", "Personas con crédito. Se registran sus datos y las ventas a crédito se asocian a ellas."], ["control de deudas", "Saldo de cada deudor = total de sus ventas a crédito − abonos realizados."], ["transferencias del día", "Ventas pagadas por transferencia hoy, con los datos del cliente. Total transferido = suma de los importes transferidos."], ["bitácora de sucesos", "Registro de las operaciones realizadas por los usuarios. Puede filtrarse por usuario y por rango de fechas. Solo la ve el Administrador."], ["datos de prueba", "Carga datos de ejemplo (productos, deudores, ventas y movimientos) para probar la aplicación."], ["diagnóstico offline", "Comprueba que la aplicación tiene guardados los archivos necesarios para funcionar sin conexión."], ["abrir caja", "Inicia el registro de operaciones del día. El efectivo inicial se pide solo una vez al comenzar la jornada."], ["cerrar caja", "Da por terminado el registro de operaciones que afectan la caja."], ["control de caja", "Operaciones de efectivo del día. Balance efectivo = efectivo inicial + ventas en efectivo + ingresos − egresos."], ["operaciones de caja", "Ingresos y egresos de efectivo registrados hoy, incluidas las ventas en efectivo."], ["compras de divisas", "Compras de divisa de hoy. Cantidad a pagar = cantidad de divisa × tasa de cambio."], ["ventas de hoy", "Total: suma de todas las ventas cerradas hoy. Efectivo: ventas cobradas en efectivo. Transferencia: ventas cobradas por transferencia. Las ventas a crédito solo cuentan en el total."], ["efectivo inicial", "Efectivo con que se abrió la caja hoy."], ["balance efectivo", "Efectivo inicial + ventas en efectivo + ingresos registrados − egresos registrados (en efectivo) del día."], ["transferencias", "Cantidad de ventas pagadas por transferencia hoy."], ["total transferido", "Suma de los importes cobrados por transferencia hoy."], ["total vendido hoy", "Suma de los importes de todas las ventas cerradas hoy."], ["reportes cerrados", "Cantidad de ventas terminadas hoy. El ticket promedio es el total vendido ÷ esa cantidad."], ["pagos por tipo", "Cantidad e importe de las ventas de hoy cobradas por transferencia y por efectivo."], ["venta promedio por operación", "Total vendido en todo el historial ÷ número de ventas cerradas."], ["unidades por operación", "Unidades vendidas en todo el historial ÷ número de ventas cerradas."], ["utilidad bruta estimada", "Suma de (precio − costo) × cantidad de las líneas vendidas con costo registrado. El margen es la utilidad ÷ ingreso de esas líneas × 100."], ["días con actividad", "Cantidad de fechas distintas con al menos una venta cerrada."], ["ventas · 30 días", "Importe total de las ventas cerradas en los últimos 30 días."], ["unidades vendidas", "Suma de las unidades vendidas en los últimos 30 días."], ["tendencia", "Variación porcentual de las ventas de los últimos 30 días frente a los 30 días previos."], ["agotados", "Cantidad de productos con existencia 0."], ["stock bajo", "Cantidad de productos cuya existencia está por debajo del umbral de stock bajo."], ["más salidas del día", "Productos con más unidades salidas hoy (ventas y disminuciones)."], ["resumen del día", "Totales de los movimientos de productos de hoy: entradas, salidas y existencias."], ["agotados tras los movimientos", "Productos que quedaron con existencia 0 después de los movimientos de hoy."], ["razón de disminución", "Motivo por el que se descuentan unidades del inventario (por ejemplo deterioro o merma)."], ["seleccionar productos", "Elige los productos y las cantidades que se descontarán del inventario."], ["resumen de la disminución", "Productos y cantidades seleccionados para esta disminución de inventario."], ["operaciones de disminución", "Historial de disminuciones de inventario ya registradas."], ["almacenero", "Nombre de la persona que recibe y registra la mercancía. Queda guardado en la operación y se muestra debajo del usuario."], ["resumen de entradas de almacén", "Productos y cantidades seleccionados para esta entrada; el importe de cada línea es precio × cantidad."], ["operaciones de entradas de inventarios", "Historial de entradas de mercancía al almacén, con usuario, almacenero, productos y cantidades. Se puede exportar a Excel y PDF."]];
+const AYUDA_TARJETAS=[["acceso", "Permite iniciar sesión con tu usuario y pin. Según el tipo de usuario (Administrador o Vendedor) se muestran unas tarjetas u otras."], ["datos de ventas", "Resume las ventas cerradas hoy. Total vendido: suma de los importes de todos los reportes cerrados hoy. Reportes cerrados: cantidad de ventas terminadas; el ticket promedio es el total dividido entre esa cantidad. Pagos por tipo: cantidad e importe de ventas por transferencia y por efectivo."], ["más vendidos hoy", "Los productos con más unidades vendidas hoy. El porcentaje compara las unidades vendidas con la cantidad con que empezó el día."], ["alertas de inventario", "Productos agotados (existencia 0) y con stock bajo. La existencia es la inicial del día más lo agregado menos lo vendido."], ["ventas por hora (hoy)", "Importe vendido en cada hora del día de hoy: se suman los reportes cerrados según la hora en que se cerraron."], ["últimos 7 días", "Importe total vendido cada día durante los últimos 7 días (suma de los reportes cerrados de cada fecha)."], ["resumen del negocio", "Utilidad estimada hoy: suma de (precio − costo) × cantidad de lo vendido hoy. Efectivo en caja: efectivo inicial + ventas en efectivo + ingresos registrados − egresos registrados del día; coincide con el Balance efectivo de Caja. Deudas por cobrar: suma de los saldos pendientes de los deudores."], ["mi turno", "Tus ventas de hoy: cantidad, importe total (suma de tus reportes cerrados) y hora de tu última venta."], ["ventas por cajero", "Cantidad e importe vendido hoy por cada usuario (suma de sus reportes cerrados)."], ["deudores con mayor saldo", "Los deudores con más saldo pendiente. Saldo = total de sus ventas a crédito menos lo que han abonado."], ["guía rápida", "Pasos básicos para vender y cerrar la jornada."], ["fin de jornada", "Acciones para cerrar el día: exportar los datos a Excel y borrar los datos del día."], ["sin reporte activo", "Aquí comienzas una venta nueva. Mientras no haya un reporte abierto no se pueden agregar productos."], ["reporte de venta", "Venta en curso. El total es la suma de cantidad × precio de cada producto agregado."], ["ventas del día", "Total: suma de todas las ventas cerradas hoy. Transferencias: importe cobrado por transferencia (incluye la parte transferida de los pagos mixtos). Efectivo: importe cobrado en efectivo (incluye la parte en efectivo de los pagos mixtos). Las ventas a crédito solo cuentan en el total. Debajo se listan las ventas cerradas hoy; desde ahí puedes consultar, editar o eliminar una venta."], ["lectura del negocio", "Introducción al análisis histórico: describe lo que ocurre en el negocio; las recomendaciones están en Asesor."], ["ventas por hora · hoy", "Ingresos de hoy agrupados por la hora de cierre de cada venta."], ["ventas diarias · últimos 7 días", "Total vendido cada uno de los últimos 7 días; la nota compara con los 7 días anteriores."], ["últimos 7 días vs. 7 anteriores", "Período reciente: ventas de los últimos 7 días. Período anterior: ventas de los 7 días previos. La variación es (reciente − anterior) ÷ anterior × 100."], ["composición de cada operación", "Productos distintos por venta: promedio de productos diferentes en cada venta. Operaciones: total de ventas cerradas. Ingreso medio por día activo: ventas totales ÷ días con ventas."], ["productos que menos se venden", "Los 10 productos con menos unidades vendidas en todo el historial (los que nunca se han vendido aparecen primero). Se muestran precio y existencia actuales. El círculo rojo indica los días transcurridos desde la última venta (— si nunca se vendió). Toca un producto para abrirlo en el catálogo."], ["productos que más ingresos generan", "Participación de cada producto = ingreso del producto ÷ ingreso total histórico × 100."], ["productos más vendidos", "Los 10 productos con más unidades vendidas en el historial, con su importe total vendido."], ["utilidad estimada por producto", "Utilidad = (precio de venta − costo) × cantidad vendida. Margen = utilidad ÷ ingreso × 100. Solo cuenta ventas con costo registrado."], ["días de mayor movimiento", "Importe vendido acumulado por día de la semana, para ver qué días se vende más."], ["resumen diario", "Total vendido y número de operaciones de cada jornada cerrada."], ["ventas por día", "Consulta el detalle de las ventas de cada fecha con los botones Anterior y Siguiente."], ["asesor del negocio", "Recomendaciones para decidir compras y surtido a partir de las ventas de los últimos 30 días."], ["productos que conviene revisar", "Venta diaria = unidades vendidas en 30 días ÷ 30. Objetivo = venta diaria × 14 días. Sugerido = objetivo − existencia actual. Stock crítico si la existencia alcanza para 3 días o menos."], ["productos con mayor salida", "Los productos con más unidades vendidas en los últimos 30 días, con su importe."], ["productos con mayor margen", "Margen = (precio − costo) ÷ precio × 100, con el precio y costo actuales del catálogo."], ["señales que requieren atención", "Alertas generadas al comparar los últimos 30 días con los 30 anteriores, la cobertura de existencias y los datos que faltan."], ["productos que suelen comprarse juntos", "Pares de productos que aparecen en la misma venta con más frecuencia en los últimos 30 días."], ["cómo interpretar", "Criterios para interpretar las recomendaciones del Asesor."], ["datos generales", "Identidad comercial, teléfonos, dirección y logotipo de la entidad. Se usan en los encabezados y en los documentos PDF."], ["catálogo de productos", "Lista de productos con precio, costo, categoría y existencias. Existencia = inicial + agregados − vendido hoy."], ["movimientos de productos", "Entradas y salidas de existencias del día: ventas, agregados y disminuciones."], ["catálogo de unidades de medida", "Unidades de medida disponibles para los productos (código, nombre y abreviatura)."], ["catálogo de deudores", "Personas con crédito. Se registran sus datos y las ventas a crédito se asocian a ellas."], ["control de deudas", "Saldo de cada deudor = total de sus ventas a crédito − abonos realizados."], ["transferencias del día", "Ventas pagadas por transferencia hoy, con los datos del cliente. Total transferido = suma de los importes transferidos."], ["bitácora de sucesos", "Registro de las operaciones realizadas por los usuarios. Puede filtrarse por usuario y por rango de fechas. Solo la ve el Administrador."], ["datos de prueba", "Carga datos de ejemplo (productos, deudores, ventas y movimientos) para probar la aplicación."], ["diagnóstico offline", "Comprueba que la aplicación tiene guardados los archivos necesarios para funcionar sin conexión."], ["abrir caja", "Inicia el registro de operaciones del día. El efectivo inicial se pide solo una vez al comenzar la jornada."], ["cerrar caja", "Da por terminado el registro de operaciones que afectan la caja."], ["control de caja", "Operaciones de efectivo del día. Balance efectivo = efectivo inicial + ventas en efectivo + ingresos − egresos."], ["operaciones de caja", "Ingresos y egresos de efectivo registrados hoy, incluidas las ventas en efectivo."], ["compras de divisas", "Compras de divisa de hoy. Cantidad a pagar = cantidad de divisa × tasa de cambio."], ["ventas de hoy", "Total: suma de todas las ventas cerradas hoy. Efectivo: ventas cobradas en efectivo. Transferencia: ventas cobradas por transferencia. Las ventas a crédito solo cuentan en el total."], ["efectivo inicial", "Efectivo con que se abrió la caja hoy."], ["balance efectivo", "Efectivo inicial + ventas en efectivo + ingresos registrados − egresos registrados (en efectivo) del día."], ["transferencias", "Cantidad de ventas pagadas por transferencia hoy."], ["total transferido", "Suma de los importes cobrados por transferencia hoy."], ["total vendido hoy", "Suma de los importes de todas las ventas cerradas hoy."], ["reportes cerrados", "Cantidad de ventas terminadas hoy. El ticket promedio es el total vendido ÷ esa cantidad."], ["pagos por tipo", "Cantidad e importe de las ventas de hoy cobradas por transferencia y por efectivo."], ["venta promedio por operación", "Total vendido en todo el historial ÷ número de ventas cerradas."], ["unidades por operación", "Unidades vendidas en todo el historial ÷ número de ventas cerradas."], ["utilidad del día", "Suma de (precio − costo) × cantidad de las líneas vendidas con costo registrado. El margen es la utilidad ÷ ingreso de esas líneas × 100."], ["días con actividad", "Cantidad de fechas distintas con al menos una venta cerrada."], ["ventas · 30 días", "Importe total de las ventas cerradas en los últimos 30 días."], ["unidades vendidas", "Suma de las unidades vendidas en los últimos 30 días."], ["tendencia", "Variación porcentual de las ventas de los últimos 30 días frente a los 30 días previos."], ["agotados", "Cantidad de productos con existencia 0."], ["stock bajo", "Cantidad de productos cuya existencia está por debajo del umbral de stock bajo."], ["más salidas del día", "Productos con más unidades salidas hoy (ventas y disminuciones)."], ["resumen del día", "Totales de los movimientos de productos de hoy: entradas, salidas y existencias."], ["agotados tras los movimientos", "Productos que quedaron con existencia 0 después de los movimientos de hoy."], ["razón de disminución", "Motivo por el que se descuentan unidades del inventario (por ejemplo deterioro o merma)."], ["seleccionar productos", "Elige los productos y las cantidades que se descontarán del inventario."], ["resumen de la disminución", "Productos y cantidades seleccionados para esta disminución de inventario."], ["operaciones de disminución", "Historial de disminuciones de inventario ya registradas."], ["almacenero", "Nombre de la persona que recibe y registra la mercancía. Queda guardado en la operación y se muestra debajo del usuario."], ["resumen de entradas de almacén", "Productos y cantidades seleccionados para esta entrada; el importe de cada línea es precio × cantidad."], ["operaciones de entradas de inventarios", "Historial de entradas de mercancía al almacén, con usuario, almacenero, productos y cantidades. Se puede exportar a Excel y PDF."]];
 document.addEventListener('click',e=>{
   let h=e.target.closest('h2, .caja-kpi small, .dv-rotulo, .asesor-mini span, .al-kpi small, .rv-fila small, .analisis-label');
   if(!h||h.closest('.dlg')) return;
@@ -4682,7 +4698,10 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
     ${historicoHTML}
     <h2>Ventas por día (detalle completo)</h2>
     ${ventasPorDiaHTML}
-  </body></html>`;
+  
+
+
+</body></html>`;
 
   const ventana = window.open('', '_blank');
   if(!ventana){
@@ -4782,19 +4801,19 @@ async function renderAsesor(){
   }).filter(p=>p.demanda>0).sort((a,b)=>(b.diario/(b.stock+0.25))-(a.diario/(a.stock+0.25)));
   const reposEl=document.getElementById('asesorReposicion');
   const urgentes=repos.filter(p=>p.stock<=p.diario*3 && p.diario>0);
-  reposEl.innerHTML=repos.length?repos.slice(0,12).map(p=>`<div class="asesor-producto"><div class="asesor-producto-cab"><b class="pfc-fila">${pfc(p.codigo)}<span>${escapeHtml(p.nombre)}</span></b><span class="${p.stock<=p.diario*3?'asesor-alerta':''}">${p.stock<=p.diario*3?'STOCK CRÍTICO':p.stock<p.objetivo?'REVISAR REPOSICIÓN':'COBERTURA'}</span></div><div class="asesor-datos"><span>Existencia: <b>${r2(p.stock)}</b></span><span>Venta diaria: <b>${p.diario.toFixed(2)}</b></span><span>Objetivo 14 días: <b>${p.objetivo}</b></span></div><div class="asesor-sugerencia">${p.sugerido>0?`Sugerencia inicial: evaluar reponer ${p.sugerido} unidades.`:'La existencia cubre el objetivo estimado de 14 días.'}</div></div>`).join(''):'<div class="empty-state">Se necesitan ventas recientes para estimar reposición.</div>';
+  reposEl.innerHTML=repos.length?repos.slice(0,8).map(p=>`<div class="asesor-producto"><div class="asesor-producto-cab">${miniImagenHTML(p,p.nombre)}<b class="pfc-fila">${pfc(p.codigo)}<span>${escapeHtml(p.nombre)}</span></b><span class="${p.stock<=p.diario*3?'asesor-alerta':''}">${p.stock<=p.diario*3?'STOCK CRÍTICO':p.stock<p.objetivo?'REVISAR REPOSICIÓN':'COBERTURA'}</span></div><div class="asesor-datos"><span>Existencia: <b>${r2(p.stock)}</b></span><span>Venta diaria: <b>${p.diario.toFixed(2)}</b></span><span>Objetivo 14 días: <b>${p.objetivo}</b></span></div><div class="asesor-sugerencia">${p.sugerido>0?`Sugerencia inicial: evaluar reponer ${p.sugerido} unidades.`:'La existencia cubre el objetivo estimado de 14 días.'}</div></div>`).join(''):'<div class="empty-state">Se necesitan ventas recientes para estimar reposición.</div>';
   // Demanda de productos
   const demanda=document.getElementById('asesorDemanda');
   const topDemanda=arr.slice().sort((a,b)=>b.cantidad-a.cantidad).slice(0,8);
-  demanda.innerHTML=topDemanda.length?topDemanda.map((p,i)=>`<div class="rank-row"><span class="pfc-fila">${pfc(p.codigo)}<span>${i+1}. ${escapeHtml(p.nombre)}</span></span><span>${r2(p.cantidad)} uds · ${money(p.ingreso)}</span></div>`).join(''):'<div class="empty-state">Sin ventas en los últimos 30 días.</div>';
+  demanda.innerHTML=topDemanda.length?topDemanda.map((p,i)=>`<div class="rank-row"><span class="pfc-fila">${miniImagenHTML(MAPA_PROD[p.codigo],p.nombre)}<span>${i+1}. ${escapeHtml(p.nombre)}</span></span><span>${r2(p.cantidad)} uds · ${money(p.ingreso)}</span></div>`).join(''):'<div class="empty-state">Sin ventas en los últimos 30 días.</div>';
   // Margen por catálogo, con precio/costo vigentes. Aclara que es margen potencial al precio actual.
   const margenes=productos.filter(p=>Number(p.precio)>0&&p.costo!=null&&Number(p.costo)>=0).map(p=>({...p,margen:(Number(p.precio)-Number(p.costo))/Number(p.precio)*100,ganancia:Number(p.precio)-Number(p.costo),vendido:(agg[p.codigo]||{}).cantidad||0})).sort((a,b)=>b.margen-a.margen);
-  document.getElementById('asesorMargen').innerHTML=margenes.length?margenes.slice(0,10).map(p=>`<div class="rank-row"><span class="pfc-fila">${pfc(p.codigo)}<span>${escapeHtml(p.nombre)}<small class="analisis-subline">Precio ${money(p.precio)} · Costo ${money(p.costo)} · ${r2(p.vendido)} uds vendidas</small></span></span><span>${p.margen.toFixed(1)}%<small class="analisis-subline">${money(p.ganancia)} por unidad</small></span></div>`).join(''):'<div class="empty-state">Completa precio y costo en el catálogo para comparar márgenes.</div>';
+  document.getElementById('asesorMargen').innerHTML=margenes.length?margenes.slice(0,8).map(p=>`<div class="rank-row"><span class="pfc-fila">${miniImagenHTML(p,p.nombre)}<span>${escapeHtml(p.nombre)}<small class="analisis-subline">Precio ${money(p.precio)} · Costo ${money(p.costo)} · ${r2(p.vendido)} uds vendidas</small></span></span><span>${p.margen.toFixed(1)}%<small class="analisis-subline">${money(p.ganancia)} por unidad</small></span></div>`).join(''):'<div class="empty-state">Completa precio y costo en el catálogo para comparar márgenes.</div>';
   // Parejas de productos observadas en operaciones recientes
   const pares={};const conteos={};
   recientes.forEach(r=>{const codigos=[...new Set((r.productos||[]).map(p=>p.codigo||p.nombre))];codigos.forEach(c=>conteos[c]=(conteos[c]||0)+1);for(let i=0;i<codigos.length;i++)for(let j=i+1;j<codigos.length;j++){const k=[codigos[i],codigos[j]].sort().join('||');pares[k]=(pares[k]||0)+1;}});
   const nombrePorCodigo={};productos.forEach(p=>nombrePorCodigo[p.codigo]=p.nombre);
-  const topPares=Object.entries(pares).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const topPares=Object.entries(pares).sort((a,b)=>b[1]-a[1]).slice(0,8);
   document.getElementById('asesorComplementos').innerHTML=topPares.length?topPares.map(([k,n])=>{const [a,b]=k.split('||');return `<div class="rank-row"><span>${escapeHtml(nombrePorCodigo[a]||a)} + ${escapeHtml(nombrePorCodigo[b]||b)}</span><span>${n} operaciones</span></div>`;}).join(''):'<div class="empty-state">Todavía no hay suficientes compras combinadas para detectar patrones.</div>';
   // Hallazgos accionables: caída/crecimiento, cobertura y falta de costos.
   const hallazgos=[];
@@ -5119,8 +5138,151 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
   } else {
     alertar('Este navegador no soporta service workers (no podrá funcionar offline).');
   }
+
+  const v70Style=document.createElement('style');v70Style.textContent=`#tab2 #filaVenta{display:contents!important}#tab2 #sinReporte{grid-column:1;grid-row:1}#tab2 #resumenVentasDia{grid-column:2;grid-row:1/span 4;align-self:start;max-height:calc(100vh - 160px);overflow-y:auto}#tab2 #reporteActivo{grid-column:1!important}#tab3 .analisis-grid-menos,#tab3 .analisis-grid-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#tab3 .analisis-grid-extra>.card{min-width:0}.asesor-intro{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,.62fr);gap:14px;align-items:stretch}.asesor-informe-card{margin:0!important;display:flex;flex-direction:column;justify-content:center;min-width:0}#tab5 .asesor-scroll>.card{max-height:700px!important}#tab5 #asesorReposicion,#tab5 #asesorDemanda,#tab5 #asesorMargen,#tab5 #asesorComplementos{max-height:620px!important;overflow-y:auto!important}.dlg{position:relative}.dlg-cerrar{position:absolute;right:8px;top:7px;width:27px;height:27px;border:0;border-radius:6px;background:#EAF4FE;color:#31516D;font-size:20px;line-height:24px;cursor:pointer}.sesion-vendedor .mov-layout.mov-inventario #movLista,.sesion-vendedor .mov-layout.mov-inventario #movKpis{display:none!important}.sesion-vendedor .field:has(#inCosto),.sesion-vendedor .field:has(#editarCosto){display:none!important}.disminucion-resumen{min-height:170px;max-height:36vh;overflow:hidden;display:flex;flex-direction:column}.disminucion-resumen #disResumen{min-height:45px;max-height:none!important;flex:1 1 auto;overflow-y:auto!important}.disminucion-resumen .dis-botones{position:sticky;bottom:0;background:#fff;padding:8px 0 0;margin-top:8px!important}.asesor-producto .mini-img,.rank-row .mini-img,.menos-img{width:76px;height:76px;flex-basis:76px;border-radius:10px;object-fit:cover}@media(max-width:760px),(orientation:portrait){#tab2 #filaVenta{display:flex!important;flex-direction:column!important}#tab2 #sinReporte,#tab2 #resumenVentasDia,#tab2 #reporteActivo{grid-column:1;grid-row:auto}#listaProductos,#listaVentasCompletadas{grid-template-columns:1fr}#tab3 .analisis-grid-menos,#tab3 .analisis-grid-extra,.asesor-intro{grid-template-columns:1fr!important}}`;document.head.appendChild(v70Style);
+  const ag=document.querySelector('#tab3 .analisis-grid-menos'),pesoCard=document.getElementById('participacion')?.closest('.card');if(ag&&pesoCard&&!ag.contains(pesoCard))ag.appendChild(pesoCard);
+  function agruparAnalisis(ids,clase){const cards=ids.map(id=>document.getElementById(id)?.closest('.card')).filter(Boolean);if(cards.length!==2||cards[0].parentElement?.classList.contains(clase))return;const wrap=document.createElement('div');wrap.className=clase;cards[0].parentNode.insertBefore(wrap,cards[0]);cards.forEach(c=>wrap.appendChild(c));}
+  agruparAnalisis(['rankingHistorico','an-rentabilidad'],'analisis-grid-extra');agruparAnalisis(['an-semana','historico'],'analisis-grid-extra');
+  const v70ModalObserver=new MutationObserver(()=>{const v=document.body.classList.contains('sesion-vendedor');document.querySelectorAll('.modal-overlay:not([data-v70-checked])').forEach(ov=>{ov.dataset.v70Checked='1';ov.querySelectorAll('[autofocus]').forEach(el=>el.removeAttribute('autofocus'));if(document.activeElement&&ov.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))document.activeElement.blur();if(v)ov.querySelectorAll('#inCosto,#editarCosto').forEach(el=>{el.disabled=true;const f=el.closest('.field');if(f)f.style.display='none';});});});v70ModalObserver.observe(document.body,{childList:true,subtree:true});
+  const v70NameObserver=new MutationObserver(()=>document.querySelectorAll('#inNombre,#editarNombre').forEach(el=>{el.maxLength=60;if(el.value.length>60)el.value=el.value.slice(0,60);}));v70NameObserver.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="ajustes-version-69">
+/* Distribución tablet: ventas, análisis, asesor y caja */
+#tab2.active{grid-template-columns:minmax(0,1fr) minmax(360px,1fr)!important;}
+#filaVenta{grid-column:1;min-width:0;display:flex;flex-direction:column;gap:14px;}
+#tab2>#reporteActivo{grid-column:1;min-width:0;}
+#tab2>.card.i-cal{grid-column:2;grid-row:1/span 4;min-width:0;}
+#resumenVentasDia{margin-left:12px!important;}
+.rv-fila{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;text-align:center;}
+.rv-fila>div{display:flex;flex-direction:column;gap:5px;padding:5px 8px;border-right:1px solid #DCE6F0;}
+.rv-fila>div:last-child{border-right:0}.rv-fila small{font-weight:700;color:#60758A}.rv-fila b{font-size:17px;color:#18334D}
+.btn-nueva-venta{width:112px!important;height:112px!important;min-height:112px!important;margin:12px auto 0!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#FF8A00!important;color:#fff!important;border:2px solid #E87500!important;border-radius:9px!important;font-weight:800!important;box-shadow:none!important}
+.btn-nueva-venta svg{width:34px!important;height:34px!important;stroke:#fff!important;fill:none!important;stroke-width:1.8!important}
+#btnEscanear,#btnAgregarManual{display:none!important}
+#listaProductos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-content:start;max-height:48vh!important;overflow-y:auto!important;padding-right:4px}
+#listaProductos>.empty-state{grid-column:1/-1}
+#listaVentasCompletadas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.venta-producto-line b,.venta-producto-line strong{font-weight:500}
+.venta-producto-line .nombre-producto{font-weight:750;color:#29445E}
+#tab3 .card-menos,#menosVendidos,#participacion,#an-semana,#historico,#an-rentabilidad{min-height:0}
+#menosVendidos{max-height:360px!important;overflow-y:auto!important}
+.menos-img{width:76px!important;height:76px!important;flex:0 0 76px!important;object-fit:cover;border-radius:10px!important;border:1px solid #DCE6F0!important;background:#F3F8FD}
+#tab3 .analisis-grid-menos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#tab3 .analisis-grid-menos>.card{min-width:0}
+#tab3 #cardEvolucionProducto{grid-column:1/-1}
+#tab5 .asesor-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-content:start}
+#tab5 .asesor-scroll>.card{min-width:0;max-height:430px;display:flex;flex-direction:column}
+#tab5 .asesor-scroll>.card:nth-of-type(3),#tab5 .asesor-scroll>.card:nth-of-type(4){grid-row:auto}
+#asesorReposicion,#asesorDemanda,#asesorMargen,#asesorComplementos{min-height:0;overflow-y:auto;max-height:320px}
+#tab4 .ajustes-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#tab4 .ajuste-icono{min-height:104px;padding:14px 9px;border-radius:10px;color:#31516D}
+#tab7.active{display:block;overflow-y:auto!important}
+#tab7 .caja-columnas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#tab7 .caja-columnas>.card{display:flex;flex-direction:column;min-height:300px;max-height:calc(100vh - 260px)}
+#listaCaja,#listaDivisas{max-height:none!important;min-height:0;flex:1;overflow-y:auto!important}
+.disminucion-razon{display:none!important}
+.disminucion-productos h2{font-size:12px}
+.disminucion-productos:before{content:none}
+.dis-botones{display:flex!important;justify-content:center!important;gap:12px;margin:12px auto 0!important;flex:none!important}
+.dis-botones button{width:auto!important;min-width:0!important;padding:9px 18px!important}
+#disResumen{max-height:none!important;overflow-y:auto!important;min-height:0}
+.disminucion-resumen{display:flex;flex-direction:column;min-height:0}
+.disminucion-resumen #disResumen{flex:1;max-height:100%!important}
+.vendedor-oculto{display:none!important}.dis-encabezado-campos{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;align-items:end}.sesion-vendedor [data-f="inventario"],.sesion-vendedor #an-rentabilidad,.sesion-vendedor #asesorMargen,.sesion-vendedor .asesor-card:has(#asesorMargen),.sesion-vendedor .analisis-card:has(#an-utilidad),.sesion-vendedor .costo,.sesion-vendedor [data-campo="costo"],.sesion-vendedor #an-utilidad,.sesion-vendedor #cardValorInventario,.sesion-vendedor [data-ajuste="Datos"],.sesion-vendedor .campo-costo,.sesion-vendedor .producto-costo{display:none!important}
+#listaCatalogo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-content:start}
+#tab3>.card-menos{grid-column:1;grid-row:auto}
+#tab3>.card-menos + .card{grid-column:2}
+#tab3>.card-menos + .card + .card,#tab3>.card-menos + .card + .card + .card,#tab3>.card-menos + .card + .card + .card + .card,#tab3>.card-menos + .card + .card + .card + .card + .card{min-width:0}
+#tab3 #menosVendidos{max-height:340px;overflow-y:auto}
+#tab3 #participacion,#tab3 #rankingHistorico,#tab3 #an-rentabilidad,#tab3 #an-semana,#tab3 #historico{max-height:340px;overflow-y:auto}
+#tab5 .asesor-scroll>.asesor-resumen{grid-column:1/-1}
+#tab5 .asesor-scroll>.card:nth-child(2){grid-column:1;grid-row:2}
+#tab5 .asesor-scroll>.card:nth-child(3){grid-column:2;grid-row:2}
+#tab5 .asesor-scroll>.card:nth-child(4){grid-column:1;grid-row:3}
+#tab5 .asesor-scroll>.card:nth-child(6){grid-column:2;grid-row:3}
+#tab5 .asesor-scroll>.card:nth-child(5),#tab5 .asesor-scroll>.card:nth-child(7){grid-column:1/-1}
+#tab5 .asesor-scroll .mini-img{width:64px;height:64px;flex:0 0 64px;object-fit:cover;border-radius:9px;border:1px solid #DCE6F0;background:#F3F8FD}
+#tab5 .asesor-producto-cab{align-items:center}
+#tab5 .asesor-scroll>.card:nth-child(2) #asesorReposicion,#tab5 .asesor-scroll>.card:nth-child(3) #asesorDemanda,#tab5 .asesor-scroll>.card:nth-child(4) #asesorMargen,#tab5 .asesor-scroll>.card:nth-child(6) #asesorComplementos{max-height:320px;overflow-y:auto}
+#tab5 .asesor-scroll>.card:nth-child(8){grid-column:1/-1}
+@media(max-width:900px){#tab2.active{display:block!important}#filaVenta{display:block}#resumenVentasDia{margin-left:0!important}#listaProductos,#listaVentasCompletadas{grid-template-columns:1fr}#tab5 .asesor-scroll{grid-template-columns:1fr}#tab7 .caja-columnas{grid-template-columns:1fr}}
+</style>
+<script id="ajustes-funcionales-version-69">
+(function(){
+  // Evita foco inicial en campos de captura y teclado automático al abrir ventanas.
+  document.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;setTimeout(()=>{const a=document.activeElement;if(a&&a.matches('input,textarea,select')&&a.closest('.modal-overlay')&&!a.dataset.focoPermitido)a.blur();},0);},true);
+  // Límites del nombre del producto.
+  const limitarNombre=()=>document.querySelectorAll('input').forEach(i=>{if(/nombre/i.test((i.id||'')+' '+(i.placeholder||''))&&!/cliente|deudor|usuario|almacenero/i.test((i.id||'')+' '+(i.placeholder||'')))i.maxLength=60;});
+  new MutationObserver(limitarNombre).observe(document.body,{childList:true,subtree:true});limitarNombre();
+  const aplicarPrivacidadVendedor=async()=>{const ss=await obtenerSesion();if(!ss||ss.rol!=='cajero')return;document.body.classList.add('sesion-vendedor');document.querySelectorAll('label').forEach(l=>{if(/^costo\b/i.test((l.textContent||'').trim())){const f=l.closest('.field');if(f)f.classList.add('vendedor-oculto');}});document.querySelectorAll('[data-f=\"inventario\"]').forEach(x=>x.classList.add('vendedor-oculto'));};
+  const privacidadObs=new MutationObserver(()=>aplicarPrivacidadVendedor());privacidadObs.observe(document.body,{childList:true,subtree:true});setTimeout(aplicarPrivacidadVendedor,0);
+  // Cierra cada ventana/modal, excepto el acceso inicial.
+  const observer=new MutationObserver(()=>document.querySelectorAll('.modal-overlay:not([data-cierre-agregado])').forEach(ov=>{
+    ov.dataset.cierreAgregado='1';const modal=ov.querySelector('.modal');if(!modal)return;modal.querySelectorAll('[autofocus]').forEach(el=>el.removeAttribute('autofocus'));if(document.activeElement&&modal.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))document.activeElement.blur();
+    const h=modal.querySelector('h3,h2');
+    const x=document.createElement('button');x.type='button';x.className='btn-cerrar-ventana';x.textContent='✕';x.setAttribute('aria-label','Cerrar ventana');x.onclick=()=>ov.remove();
+    const destino=h||modal;destino.style.position='relative';if(h)destino.style.paddingRight='38px';x.style.position='absolute';x.style.right='0';x.style.top='0';destino.appendChild(x);
+  }));observer.observe(document.body,{childList:true,subtree:true});
+  // Reporte diario ejecutivo tipo cuadro de mando en Asesor.
+  function instalarReporte(){
+    const tab=document.getElementById('tab5');if(!tab||document.getElementById('btnReporteEjecutivo'))return;
+    const card=document.createElement('div');card.className='card asesor-card';card.innerHTML='<div class="analisis-label">GESTIÓN DEL NEGOCIO</div><h2>Informe ejecutivo del día</h2><p class="analisis-nota">Cuadro de mando con las operaciones y principales indicadores de la jornada.</p><button class="primary" id="btnReporteEjecutivo" type="button">Abrir informe diario</button>';
+    const intro=tab.querySelector('.asesor-intro');if(intro){intro.appendChild(card);card.classList.add('asesor-informe-card');}else{(tab.querySelector('.asesor-scroll')||tab).prepend(card);}
+    card.querySelector('button').onclick=abrirInforme;
+  }
+  async function abrirInforme(){
+    const hoy=todayStr();let ventas=[],movs=[],divisas=[],entradas=[],disminuciones=[];
+    try{ventas=(await idbGetAll('reportes')).filter(r=>r.fecha===todayStr()&&r.estado==='cerrado');}catch(e){}
+    try{movs=(await idbGetAll('cajaMovimientos')).filter(x=>x.fecha===todayStr()&&x.categoria!=='cobro_deuda');divisas=movs.filter(x=>x.categoria==='compra_divisa');}catch(e){}
+    try{entradas=(await obtenerHistorialDisminuciones(true)).filter(x=>x.fecha===todayStr());disminuciones=(await obtenerHistorialDisminuciones(false)).filter(x=>x.fecha===todayStr());}catch(e){}
+    let liquidaciones=[],sucesos=[];try{const lc=await idbGet('config','liquidacionesDeuda');liquidaciones=(lc?.valor||[]).filter(x=>x.fecha===todayStr());}catch(e){}
+    try{sucesos=(await idbGetAll('bitacora')).filter(x=>x.fecha===todayStr()).sort((a,b)=>(a.timestamp||0)-(b.timestamp||0));}catch(e){}
+    divisas=movs.filter(x=>x.categoria==='compra_divisa');
+    const total=ventas.reduce((a,r)=>a+(+r.totalReporte||0),0),ef=ventas.reduce((a,r)=>a+(+r.efectivo||+r.pagoEfectivo||(+r.totalReporte||0)*(r.metodoPago==='efectivo'?1:0)),0),tr=ventas.reduce((a,r)=>a+(+r.transferencia||+r.pagoTransferencia||(+r.totalReporte||0)*(r.metodoPago==='transferencia'?1:0)),0),utilidad=ventas.reduce((a,r)=>a+(r.productos||[]).reduce((t,p)=>t+(p.costo==null?0:((Number(p.precio)||0)-(Number(p.costo)||0))*(Number(p.cantidad)||0)),0),0);
+    const importe=n=>'$ '+Number(n||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const rows=ventas.map(r=>`<tr><td>${r.numeroConsecutivo||r.id||''}</td><td>${r.horaCierre?new Date(r.horaCierre).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(r.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(r.metodoPago||'').replace(/[&<>]/g,'')}</td><td>${importe(r.totalReporte)}</td></tr>`).join('');
+    const ov=document.createElement('div');ov.className='modal-overlay informe-overlay';ov.innerHTML=`<div class="modal modal-light informe-modal"><div class="informe-top"><h3>Informe ejecutivo · ${todayStr()}</h3><div><button id="infPDF">PDF</button><button id="infDOC">Word .doc</button><button id="infShare">Compartir</button><button id="infClose" aria-label="Cerrar">✕</button></div></div><div id="informeContenido"><div class="informe-cab"><b>CUADRO DE MANDO DIARIO</b><span>Resumen de operaciones · ${todayStr()}</span></div><div class="informe-kpis"><div><small>Ventas cerradas</small><b>${ventas.length}</b></div><div><small>Total vendido</small><b>${importe(total)}</b></div><div><small>Efectivo</small><b>${importe(ef)}</b></div><div><small>Transferencias</small><b>${importe(tr)}</b></div><div><small>Utilidad del día</small><b>${importe(utilidad)}</b></div></div><h4>Detalle de ventas</h4><div class="informe-tabla"><table><thead><tr><th>Venta</th><th>Hora</th><th>Usuario</th><th>Pago</th><th>Importe</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No hay ventas cerradas hoy.</td></tr>'}</tbody></table></div><h4>Productos vendidos</h4><div class="informe-tabla"><table><thead><tr><th>Venta</th><th>Producto</th><th>Código</th><th>Cantidad</th><th>Precio</th><th>Importe</th></tr></thead><tbody>${ventas.flatMap(r=>(r.productos||[]).map(p=>`<tr><td>${r.numeroConsecutivo||r.id||''}</td><td>${String(p.nombre||'').replace(/[&<>]/g,'')}</td><td>${String(p.codigo||'').replace(/[&<>]/g,'')}</td><td>${p.cantidad||0}</td><td>${importe(p.precio)}</td><td>${importe(p.subtotal)}</td></tr>`)).join('')||'<tr><td colspan="6">Sin productos vendidos.</td></tr>'}</tbody></table></div><h4>Operaciones de caja y compras de divisas</h4><div class="informe-tabla"><table><thead><tr><th>Tipo de operación</th><th>Hora</th><th>Usuario</th><th>Concepto / moneda</th><th>Medio</th><th>Cantidad</th><th>Tasa</th><th>Importe</th></tr></thead><tbody>${movs.map(m=>`<tr><td>${m.categoria==='compra_divisa'?'Compra de divisa':m.tipo==='ingreso'?'Ingreso':'Egreso'}</td><td>${m.momento?new Date(m.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(m.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(m.concepto||m.moneda||'').replace(/[&<>]/g,'')}</td><td>${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</td><td>${m.cantidad==null?'—':String(m.cantidad)}</td><td>${m.tasa==null?'—':importe(m.tasa)}</td><td>${importe(m.importe)}</td></tr>`).join('')||'<tr><td colspan="8">Sin operaciones adicionales.</td></tr>'}</tbody></table></div><h4>Liquidaciones de deuda</h4><div class="informe-tabla"><table><thead><tr><th>Hora</th><th>Usuario</th><th>Deudor</th><th>Medio</th><th>Concepto</th><th>Importe</th></tr></thead><tbody>${liquidaciones.map(m=>`<tr><td>${m.momento?new Date(m.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(m.usuario?.usuario||m.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(m.concepto||'').replace(/[&<>]/g,'')}</td><td>${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</td><td>Liquidación de deuda</td><td>${importe(m.importe)}</td></tr>`).join('')||'<tr><td colspan="6">Sin liquidaciones de deuda.</td></tr>'}</tbody></table></div><h4>Movimientos de inventario</h4><p>Entradas de almacén: <b>${entradas.length}</b> operaciones · Disminuciones: <b>${disminuciones.length}</b> operaciones.</p><div class="informe-tabla"><table><thead><tr><th>Tipo</th><th>Hora</th><th>Usuario</th><th>Detalle</th><th>Productos</th></tr></thead><tbody>${[...entradas.map(x=>({...x,tipo:'Entrada de almacén'})),...disminuciones.map(x=>({...x,tipo:'Disminución'}))].map(x=>`<tr><td>${x.tipo}</td><td>${x.momento?new Date(x.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(x.usuario?.nombre||x.usuario?.usuario||x.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(x.almacenero||x.razon||'').replace(/[&<>]/g,'')}</td><td>${(x.productos||[]).map(p=>String(p.nombre||p.codigo||'').replace(/[&<>]/g,'')+' × '+(p.cantidad||0)).join('; ')}</td></tr>`).join('')||'<tr><td colspan="5">Sin movimientos de inventario.</td></tr>'}</tbody></table></div><h4>Bitácora completa de sucesos</h4><div class="informe-tabla"><table><thead><tr><th>Hora</th><th>Usuario</th><th>Suceso registrado</th></tr></thead><tbody>${sucesos.map(x=>`<tr><td>${x.timestamp?new Date(x.timestamp).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—'}</td><td>${String(x.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(x.suceso||'').replace(/[&<>]/g,'')}</td></tr>`).join('')||'<tr><td colspan="3">Sin sucesos registrados en la bitácora.</td></tr>'}</tbody></table></div><div class="informe-pie">Documento de gestión interna · Generado por Ventas QR</div></div></div>`;
+    document.body.appendChild(ov);const content=()=>ov.querySelector('#informeContenido').innerHTML;
+    ov.querySelector('#infClose').onclick=()=>ov.remove();
+    ov.querySelector('#infPDF').onclick=()=>{const w=window.open('','_blank');if(!w){alert('Permite ventanas emergentes para exportar el PDF.');return;}w.document.write('<html><head><title>Informe ejecutivo</title></head><body>'+content()+'</body></html>');w.document.close();w.focus();w.print();};
+    ov.querySelector('#infDOC').onclick=()=>{const blob=new Blob(['\ufeff<html><head><meta charset="utf-8"></head><body>'+content()+'</body></html>'],{type:'application/msword'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Informe_ejecutivo_'+todayStr()+'.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);};
+    ov.querySelector('#infShare').onclick=async()=>{const textShare='Informe ejecutivo Ventas QR · '+todayStr()+'\nVentas: '+ventas.length+'\nTotal: '+importe(total)+'\nEfectivo: '+importe(ef)+'\nTransferencias: '+importe(tr);const file=new File(['\ufeff<html><head><meta charset="utf-8"></head><body>'+content()+'</body></html>'],'Informe_ejecutivo_'+todayStr()+'.doc',{type:'application/msword'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({title:'Informe ejecutivo Ventas QR',text:textShare,files:[file]});return;}catch(e){}}if(navigator.share){try{await navigator.share({title:'Informe ejecutivo Ventas QR',text:textShare});return;}catch(e){}}if(navigator.clipboard){await navigator.clipboard.writeText(textShare);alert('Resumen copiado para compartir.');}};
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',instalarReporte);else instalarReporte();
+  // Reubicar botones de cierre en modales de operaciones de almacén y ajustar controles.
+  const style=document.createElement('style');style.textContent='.btn-cerrar-ventana{position:absolute;right:0;top:-5px;border:0;background:#EAF4FE;color:#31516D;border-radius:7px;width:30px;height:30px;font-size:17px;cursor:pointer}.informe-modal{width:min(1100px,96vw);max-width:1100px;max-height:94vh;border-radius:12px;overflow:auto}.informe-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-20px;background:#fff;padding:4px 0 12px;z-index:2}.informe-top h3{margin:0}.informe-top>div{display:flex;gap:7px}.informe-top button{border:1px solid #C9D8E7;background:#F3F8FD;color:#31516D;border-radius:7px;padding:8px 12px;font-weight:700}.informe-cab{padding:18px;background:#EAF4FE;border-left:5px solid #1676C5;display:flex;justify-content:space-between;gap:10px}.informe-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.informe-kpis>div{padding:15px;background:#F5F8FB;border:1px solid #DCE6F0;border-radius:8px;display:flex;flex-direction:column;gap:8px}.informe-kpis small{color:#718398}.informe-kpis b{font-size:21px;color:#1676C5}.informe-tabla{overflow:auto}#informeContenido table{border-collapse:collapse;width:100%;font-size:12px}#informeContenido th,#informeContenido td{padding:9px;border-bottom:1px solid #DCE6F0;text-align:left}#informeContenido th{background:#EAF4FE}.informe-pie{margin-top:24px;padding-top:10px;border-top:1px solid #DCE6F0;color:#718398;font-size:11px}@media(max-width:760px){.informe-top{align-items:flex-start;flex-direction:column}.informe-kpis{grid-template-columns:repeat(2,1fr)}}';document.head.appendChild(style);
+  // V70: ajustes finales de distribución, privacidad y scroll.
+  const v70Style=document.createElement('style');v70Style.textContent=`
+  #tab2 #filaVenta{display:contents!important}
+  #tab2 #sinReporte{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start}
+  #tab2 #resumenVentasDia{grid-column:2;grid-row:1/span 4;align-self:start;max-height:calc(100vh - 160px);overflow-y:auto}
+  #tab2 #reporteActivo{grid-column:1!important}
+  #tab2 #sinReporte .btn-nueva-venta{align-self:center;width:112px!important;height:112px!important;min-width:112px!important;min-height:112px!important}
+  #listaProductos{grid-template-columns:repeat(2,minmax(0,1fr));max-height:calc(100vh - 330px)!important;min-height:100px;overflow-y:auto!important}
+  #listaVentasCompletadas{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  #tab3 .analisis-grid-menos,#tab3 .analisis-grid-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  #tab3 .analisis-grid-extra>.card{min-width:0}
+  #tab3 #menosVendidos{max-height:350px;overflow-y:auto}#tab3 #participacion,#tab3 #rankingHistorico,#tab3 #an-rentabilidad,#tab3 #an-semana,#tab3 #historico{max-height:240px;overflow-y:auto}
+  .asesor-intro{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,.62fr);gap:14px;align-items:stretch}
+  .asesor-informe-card{margin:0!important;display:flex;flex-direction:column;justify-content:center;min-width:0}#tab5 .asesor-scroll>.card{max-height:700px!important}#tab5 #asesorReposicion,#tab5 #asesorDemanda,#tab5 #asesorMargen,#tab5 #asesorComplementos{max-height:620px!important;overflow-y:auto!important}.dlg{position:relative}.dlg-cerrar{position:absolute;right:8px;top:7px;width:27px;height:27px;border:0;border-radius:6px;background:#EAF4FE;color:#31516D;font-size:20px;line-height:24px;cursor:pointer}
+  .asesor-producto .mini-img,.rank-row .mini-img,.menos-img{width:76px;height:76px;flex-basis:76px;border-radius:10px;object-fit:cover}
+  .disminucion-resumen{min-height:170px;max-height:36vh;overflow:hidden;display:flex;flex-direction:column}
+  .disminucion-resumen #disResumen{min-height:45px;max-height:none!important;flex:1 1 auto;overflow-y:auto!important}
+  .disminucion-resumen .dis-botones{position:sticky;bottom:0;background:#fff;padding:8px 0 0;margin-top:8px!important}
+  .sesion-vendedor .mov-layout.mov-inventario #movLista,.sesion-vendedor .mov-layout.mov-inventario #movKpis{display:none!important}
+  .sesion-vendedor .field:has(#inCosto),.sesion-vendedor .field:has(#editarCosto){display:none!important}
+  @media(max-width:760px),(orientation:portrait){#tab2 #filaVenta{display:flex!important;flex-direction:column!important}#tab2 #sinReporte,#tab2 #resumenVentasDia,#tab2 #reporteActivo{grid-column:1;grid-row:auto}#listaProductos,#listaVentasCompletadas{grid-template-columns:1fr}#tab3 .analisis-grid-menos,#tab3 .analisis-grid-extra,.asesor-intro{grid-template-columns:1fr!important}}
+  `;document.head.appendChild(v70Style);
+  const ag=document.querySelector('#tab3 .analisis-grid-menos'),pesoCard=document.getElementById('participacion')?.closest('.card');if(ag&&pesoCard&&!ag.contains(pesoCard))ag.appendChild(pesoCard);
+  function agruparAnalisis(ids,clase){const cards=ids.map(id=>document.getElementById(id)?.closest('.card')).filter(Boolean);if(cards.length!==2||cards[0].parentElement?.classList.contains(clase))return;const wrap=document.createElement('div');wrap.className=clase;cards[0].parentNode.insertBefore(wrap,cards[0]);cards.forEach(c=>wrap.appendChild(c));}
+  agruparAnalisis(['rankingHistorico','an-rentabilidad'],'analisis-grid-extra');agruparAnalisis(['an-semana','historico'],'analisis-grid-extra');
+  const v70ModalObserver=new MutationObserver(()=>{const v=document.body.classList.contains('sesion-vendedor');document.querySelectorAll('.modal-overlay:not([data-v70-checked])').forEach(ov=>{ov.dataset.v70Checked='1';ov.querySelectorAll('[autofocus]').forEach(el=>el.removeAttribute('autofocus'));if(document.activeElement&&ov.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))document.activeElement.blur();if(v)ov.querySelectorAll('#inCosto,#editarCosto').forEach(el=>{el.disabled=true;const f=el.closest('.field');if(f)f.style.display='none';});});});v70ModalObserver.observe(document.body,{childList:true,subtree:true});
+  const v70NameObserver=new MutationObserver(()=>document.querySelectorAll('#inNombre,#editarNombre').forEach(el=>{el.maxLength=60;if(el.value.length>60)el.value=el.value.slice(0,60);}));v70NameObserver.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
 
