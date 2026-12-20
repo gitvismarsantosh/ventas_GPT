@@ -1210,10 +1210,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
         <div class="bv-fecha" id="bvFecha"></div>
         <div class="bv-mensaje" id="bvMensaje"></div>
       </div>
-      <div class="bv-acciones">
-        <button type="button" class="btn-nueva-venta" id="bvNuevaVenta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5l1.8 10h10.8l1.9-7.5H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M12.5 7.5v4 M10.5 9.5h4"/></svg><span>Nueva venta</span></button>
-        <button type="button" class="btn-nueva-venta solo-admin" id="bvAnalisis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10 M10 20V4 M16 20v-8 M22 20H2"/></svg><span>Ver análisis</span></button>
-      </div>
+
     </div>
     <div class="card cv1 datos-ventas span-all">
       <h2>Datos de ventas</h2>
@@ -1298,17 +1295,26 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
   <!-- PESTAÑA 2: VENTA -->
   <section id="tab2" class="tab-content">
     <div id="avisoCajaCerrada" class="card">No se pueden realizar operaciones de venta en este momento porque la caja está <b>CERRADA</b>. Vaya a la opción Caja y proceda a la apertura de la caja para poder hacer operaciones de ventas.</div>
-    <div id="filaVenta">
-    <div id="sinReporte" class="card cinta i-doc">
-      <h2>Sin reporte activo</h2>
-      <p style="font-size:14px;color:var(--muted);margin-top:0">Crea un nuevo reporte de venta. Puedes agregar los productos manualmente o escaneando su código QR.</p>
-      <button type="button" class="btn-nueva-venta" id="btnNuevoReporte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5l1.8 10h10.8l1.9-7.5H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M12.5 7.5v4 M10.5 9.5h4"/></svg><span>Nueva venta</span></button>
-    </div>
-      <div id="resumenVentasDia" class="card cinta i-cal">
-        <h2>Ventas del día</h2>
-        <div class="rv-fila"><div><small>Total</small><b id="rvTotal">$ 0.00</b></div><div><small>Transferencias</small><b id="rvTransf">$ 0.00</b></div><div><small>Efectivo</small><b id="rvEfectivo">$ 0.00</b></div></div>
-        <div id="listaVentasCompletadas"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
+    <div id="filaVenta" class="ventas-cabecera-grid">
+      <div id="sinReporte" class="card cinta i-doc">
+        <h2>Reporte activo</h2>
+        <div class="venta-activo-contenido">
+          <button type="button" class="btn-nueva-venta" id="btnNuevoReporte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5l1.8 10h10.8l1.9-7.5H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M12.5 7.5v4 M10.5 9.5h4"/></svg><span>Nueva venta</span></button>
+          <p>Inicia un nuevo reporte y agrega los productos que deseas vender.</p>
+        </div>
       </div>
+      <div id="operacionesVentas" class="card cinta i-cal">
+        <h2>Operaciones de ventas</h2>
+        <div class="rv-fila">
+          <div><small>Total</small><b id="rvTotal">$ 0.00</b></div>
+          <div><small>Transferencias</small><b id="rvTransf">$ 0.00</b></div>
+          <div><small>Efectivo</small><b id="rvEfectivo">$ 0.00</b></div>
+        </div>
+      </div>
+    </div>
+    <div id="resumenVentasDia" class="card cinta i-cal">
+      <h2>Ventas del día</h2>
+      <div id="listaVentasCompletadas"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
     </div>
 
     <div id="reporteActivo" class="card cinta i-cart" style="display:none">
@@ -1570,11 +1576,11 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
         <button class="secondary" id="btnCajaEgreso"><svg class="caja-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg><span>Registrar egreso</span></button>
       </div>
       <div class="caja-columnas">
-        <aside class="card-divisas">
+        <aside class="card card-divisas">
           <h2>Operaciones de caja</h2>
           <div id="listaCaja"><div class="empty-state">No hay operaciones registradas.</div></div>
         </aside>
-        <aside class="card-divisas">
+        <aside class="card card-divisas">
           <h2>Compras en divisa</h2>
           <div id="listaDivisas"></div>
         </aside>
@@ -1585,7 +1591,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.70</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.71</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Ventas</button>
   <button data-tab="7"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span>Caja</button>
@@ -1849,8 +1855,8 @@ async function renderTab2(){
   const sin = document.getElementById('sinReporte');
   const activo = document.getElementById('reporteActivo');
   const fila = document.getElementById('filaVenta');
-  if(!reporteActivo){ fila.style.display='flex'; sin.style.display='block'; activo.style.display='none'; return; }
-  fila.style.display='none'; sin.style.display='none'; activo.style.display='block';
+  if(!reporteActivo){ fila.style.setProperty('display','grid','important'); sin.style.setProperty('display','block','important'); activo.style.display='none'; document.getElementById('resumenVentasDia').style.setProperty('display','block','important'); return; }
+  fila.style.setProperty('display','none','important'); sin.style.setProperty('display','none','important'); activo.style.display='block'; document.getElementById('resumenVentasDia').style.setProperty('display','none','important');
   document.getElementById('rNombre').textContent = reporteActivo.cliente
     ? reporteActivo.cliente
     : 'Reporte de venta N°'+reporteActivo.numeroConsecutivo;
@@ -1940,7 +1946,7 @@ function renderizarVentaDiaHTML(r, cat){
     <div class="vd-linea">
       ${miniImagenHTML(cat[p.codigo], p.nombre)}
       <div class="vd-info">
-        <div class="vd-nom">${escapeHtml(p.codigo)} · <b>${escapeHtml(p.nombre)}</b></div>
+        <div class="vd-nom"><span class="vd-codigo">${escapeHtml(p.codigo)}</span><span class="vd-separador-nombre"> · </span><b class="vd-nombre">${escapeHtml(p.nombre)}</b></div>
         <div class="vd-uni">${escapeHtml(p.unidadMedida)}</div>
       </div>
       <div class="vd-dato"><small>Cantidad</small><b>${p.cantidad}</b></div>
@@ -2831,11 +2837,6 @@ async function renderInicioExtra(){
     : '<b>Cajero:</b> si un producto aparece agotado la aplicación no permite venderlo; avisa al administrador para reponerlo. Una venta sin terminar se descarta al cerrar la sesión.')
     + ' Los datos se guardan en este dispositivo y la aplicación funciona sin conexión.';
 }
-document.getElementById('bvNuevaVenta').onclick = ()=>{
-  document.querySelector('nav.tabbar button[data-tab="2"]').click();
-  setTimeout(()=>{ const b=document.getElementById('btnNuevoReporte'); if(b && b.offsetParent!==null) b.click(); }, 120);
-};
-document.getElementById('bvAnalisis').onclick = ()=>{ document.querySelector('nav.tabbar button[data-tab="3"]').click(); };
 
 /* ======================= PESTAÑA 3: ANÁLISIS ======================= */
 let MAPA_PROD={};
@@ -4701,6 +4702,9 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
   
 
 
+
+
+
 </body></html>`;
 
   const ventana = window.open('', '_blank');
@@ -5221,6 +5225,7 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
   // Cierra cada ventana/modal, excepto el acceso inicial.
   const observer=new MutationObserver(()=>document.querySelectorAll('.modal-overlay:not([data-cierre-agregado])').forEach(ov=>{
     ov.dataset.cierreAgregado='1';const modal=ov.querySelector('.modal');if(!modal)return;modal.querySelectorAll('[autofocus]').forEach(el=>el.removeAttribute('autofocus'));if(document.activeElement&&modal.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))document.activeElement.blur();
+    if(modal.classList.contains('informe-modal'))return;
     const h=modal.querySelector('h3,h2');
     const x=document.createElement('button');x.type='button';x.className='btn-cerrar-ventana';x.textContent='✕';x.setAttribute('aria-label','Cerrar ventana');x.onclick=()=>ov.remove();
     const destino=h||modal;destino.style.position='relative';if(h)destino.style.paddingRight='38px';x.style.position='absolute';x.style.right='0';x.style.top='0';destino.appendChild(x);
@@ -5243,7 +5248,7 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
     const total=ventas.reduce((a,r)=>a+(+r.totalReporte||0),0),ef=ventas.reduce((a,r)=>a+(+r.efectivo||+r.pagoEfectivo||(+r.totalReporte||0)*(r.metodoPago==='efectivo'?1:0)),0),tr=ventas.reduce((a,r)=>a+(+r.transferencia||+r.pagoTransferencia||(+r.totalReporte||0)*(r.metodoPago==='transferencia'?1:0)),0),utilidad=ventas.reduce((a,r)=>a+(r.productos||[]).reduce((t,p)=>t+(p.costo==null?0:((Number(p.precio)||0)-(Number(p.costo)||0))*(Number(p.cantidad)||0)),0),0);
     const importe=n=>'$ '+Number(n||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
     const rows=ventas.map(r=>`<tr><td>${r.numeroConsecutivo||r.id||''}</td><td>${r.horaCierre?new Date(r.horaCierre).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(r.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(r.metodoPago||'').replace(/[&<>]/g,'')}</td><td>${importe(r.totalReporte)}</td></tr>`).join('');
-    const ov=document.createElement('div');ov.className='modal-overlay informe-overlay';ov.innerHTML=`<div class="modal modal-light informe-modal"><div class="informe-top"><h3>Informe ejecutivo · ${todayStr()}</h3><div><button id="infPDF">PDF</button><button id="infDOC">Word .doc</button><button id="infShare">Compartir</button><button id="infClose" aria-label="Cerrar">✕</button></div></div><div id="informeContenido"><div class="informe-cab"><b>CUADRO DE MANDO DIARIO</b><span>Resumen de operaciones · ${todayStr()}</span></div><div class="informe-kpis"><div><small>Ventas cerradas</small><b>${ventas.length}</b></div><div><small>Total vendido</small><b>${importe(total)}</b></div><div><small>Efectivo</small><b>${importe(ef)}</b></div><div><small>Transferencias</small><b>${importe(tr)}</b></div><div><small>Utilidad del día</small><b>${importe(utilidad)}</b></div></div><h4>Detalle de ventas</h4><div class="informe-tabla"><table><thead><tr><th>Venta</th><th>Hora</th><th>Usuario</th><th>Pago</th><th>Importe</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No hay ventas cerradas hoy.</td></tr>'}</tbody></table></div><h4>Productos vendidos</h4><div class="informe-tabla"><table><thead><tr><th>Venta</th><th>Producto</th><th>Código</th><th>Cantidad</th><th>Precio</th><th>Importe</th></tr></thead><tbody>${ventas.flatMap(r=>(r.productos||[]).map(p=>`<tr><td>${r.numeroConsecutivo||r.id||''}</td><td>${String(p.nombre||'').replace(/[&<>]/g,'')}</td><td>${String(p.codigo||'').replace(/[&<>]/g,'')}</td><td>${p.cantidad||0}</td><td>${importe(p.precio)}</td><td>${importe(p.subtotal)}</td></tr>`)).join('')||'<tr><td colspan="6">Sin productos vendidos.</td></tr>'}</tbody></table></div><h4>Operaciones de caja y compras de divisas</h4><div class="informe-tabla"><table><thead><tr><th>Tipo de operación</th><th>Hora</th><th>Usuario</th><th>Concepto / moneda</th><th>Medio</th><th>Cantidad</th><th>Tasa</th><th>Importe</th></tr></thead><tbody>${movs.map(m=>`<tr><td>${m.categoria==='compra_divisa'?'Compra de divisa':m.tipo==='ingreso'?'Ingreso':'Egreso'}</td><td>${m.momento?new Date(m.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(m.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(m.concepto||m.moneda||'').replace(/[&<>]/g,'')}</td><td>${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</td><td>${m.cantidad==null?'—':String(m.cantidad)}</td><td>${m.tasa==null?'—':importe(m.tasa)}</td><td>${importe(m.importe)}</td></tr>`).join('')||'<tr><td colspan="8">Sin operaciones adicionales.</td></tr>'}</tbody></table></div><h4>Liquidaciones de deuda</h4><div class="informe-tabla"><table><thead><tr><th>Hora</th><th>Usuario</th><th>Deudor</th><th>Medio</th><th>Concepto</th><th>Importe</th></tr></thead><tbody>${liquidaciones.map(m=>`<tr><td>${m.momento?new Date(m.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(m.usuario?.usuario||m.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(m.concepto||'').replace(/[&<>]/g,'')}</td><td>${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</td><td>Liquidación de deuda</td><td>${importe(m.importe)}</td></tr>`).join('')||'<tr><td colspan="6">Sin liquidaciones de deuda.</td></tr>'}</tbody></table></div><h4>Movimientos de inventario</h4><p>Entradas de almacén: <b>${entradas.length}</b> operaciones · Disminuciones: <b>${disminuciones.length}</b> operaciones.</p><div class="informe-tabla"><table><thead><tr><th>Tipo</th><th>Hora</th><th>Usuario</th><th>Detalle</th><th>Productos</th></tr></thead><tbody>${[...entradas.map(x=>({...x,tipo:'Entrada de almacén'})),...disminuciones.map(x=>({...x,tipo:'Disminución'}))].map(x=>`<tr><td>${x.tipo}</td><td>${x.momento?new Date(x.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(x.usuario?.nombre||x.usuario?.usuario||x.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(x.almacenero||x.razon||'').replace(/[&<>]/g,'')}</td><td>${(x.productos||[]).map(p=>String(p.nombre||p.codigo||'').replace(/[&<>]/g,'')+' × '+(p.cantidad||0)).join('; ')}</td></tr>`).join('')||'<tr><td colspan="5">Sin movimientos de inventario.</td></tr>'}</tbody></table></div><h4>Bitácora completa de sucesos</h4><div class="informe-tabla"><table><thead><tr><th>Hora</th><th>Usuario</th><th>Suceso registrado</th></tr></thead><tbody>${sucesos.map(x=>`<tr><td>${x.timestamp?new Date(x.timestamp).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—'}</td><td>${String(x.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(x.suceso||'').replace(/[&<>]/g,'')}</td></tr>`).join('')||'<tr><td colspan="3">Sin sucesos registrados en la bitácora.</td></tr>'}</tbody></table></div><div class="informe-pie">Documento de gestión interna · Generado por Ventas QR</div></div></div>`;
+    const ov=document.createElement('div');ov.className='modal-overlay informe-overlay';ov.innerHTML=`<div class="modal modal-light informe-modal"><div class="informe-top"><h3>Informe ejecutivo · ${todayStr()}</h3><div><button id="infPDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M8 14h8M8 18h6"/><path d="M8 10h3"/></svg><span>PDF</span></button><button id="infDOC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M8 12l3 7 3-7M8 19h8"/></svg><span>Word .doc</span></button><button id="infShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg><span>Compartir</span></button><button id="infClose" aria-label="Cerrar">✕</button></div></div><div id="informeContenido"><div class="informe-cab"><b>CUADRO DE MANDO DIARIO</b><span>Resumen de operaciones · ${todayStr()}</span></div><div class="informe-kpis"><div><small>Ventas cerradas</small><b>${ventas.length}</b></div><div><small>Total vendido</small><b>${importe(total)}</b></div><div><small>Efectivo</small><b>${importe(ef)}</b></div><div><small>Transferencias</small><b>${importe(tr)}</b></div><div><small>Utilidad del día</small><b>${importe(utilidad)}</b></div></div><h4>Detalle de ventas</h4><div class="informe-tabla"><table><thead><tr><th>Venta</th><th>Hora</th><th>Usuario</th><th>Pago</th><th>Importe</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No hay ventas cerradas hoy.</td></tr>'}</tbody></table></div><h4>Productos vendidos</h4><div class="informe-tabla"><table><thead><tr><th>Venta</th><th>Producto</th><th>Código</th><th>Cantidad</th><th>Precio</th><th>Importe</th></tr></thead><tbody>${ventas.flatMap(r=>(r.productos||[]).map(p=>`<tr><td>${r.numeroConsecutivo||r.id||''}</td><td>${String(p.nombre||'').replace(/[&<>]/g,'')}</td><td>${String(p.codigo||'').replace(/[&<>]/g,'')}</td><td>${p.cantidad||0}</td><td>${importe(p.precio)}</td><td>${importe(p.subtotal)}</td></tr>`)).join('')||'<tr><td colspan="6">Sin productos vendidos.</td></tr>'}</tbody></table></div><h4>Operaciones de caja y compras de divisas</h4><div class="informe-tabla"><table><thead><tr><th>Tipo de operación</th><th>Hora</th><th>Usuario</th><th>Concepto / moneda</th><th>Medio</th><th>Cantidad</th><th>Tasa</th><th>Importe</th></tr></thead><tbody>${movs.map(m=>`<tr><td>${m.categoria==='compra_divisa'?'Compra de divisa':m.tipo==='ingreso'?'Ingreso':'Egreso'}</td><td>${m.momento?new Date(m.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(m.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(m.concepto||m.moneda||'').replace(/[&<>]/g,'')}</td><td>${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</td><td>${m.cantidad==null?'—':String(m.cantidad)}</td><td>${m.tasa==null?'—':importe(m.tasa)}</td><td>${importe(m.importe)}</td></tr>`).join('')||'<tr><td colspan="8">Sin operaciones adicionales.</td></tr>'}</tbody></table></div><h4>Liquidaciones de deuda</h4><div class="informe-tabla"><table><thead><tr><th>Hora</th><th>Usuario</th><th>Deudor</th><th>Medio</th><th>Concepto</th><th>Importe</th></tr></thead><tbody>${liquidaciones.map(m=>`<tr><td>${m.momento?new Date(m.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(m.usuario?.usuario||m.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(m.concepto||'').replace(/[&<>]/g,'')}</td><td>${m.metodo==='transferencia'?'Transferencia':'Efectivo'}</td><td>Liquidación de deuda</td><td>${importe(m.importe)}</td></tr>`).join('')||'<tr><td colspan="6">Sin liquidaciones de deuda.</td></tr>'}</tbody></table></div><h4>Movimientos de inventario</h4><p>Entradas de almacén: <b>${entradas.length}</b> operaciones · Disminuciones: <b>${disminuciones.length}</b> operaciones.</p><div class="informe-tabla"><table><thead><tr><th>Tipo</th><th>Hora</th><th>Usuario</th><th>Detalle</th><th>Productos</th></tr></thead><tbody>${[...entradas.map(x=>({...x,tipo:'Entrada de almacén'})),...disminuciones.map(x=>({...x,tipo:'Disminución'}))].map(x=>`<tr><td>${x.tipo}</td><td>${x.momento?new Date(x.momento).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${String(x.usuario?.nombre||x.usuario?.usuario||x.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(x.almacenero||x.razon||'').replace(/[&<>]/g,'')}</td><td>${(x.productos||[]).map(p=>String(p.nombre||p.codigo||'').replace(/[&<>]/g,'')+' × '+(p.cantidad||0)).join('; ')}</td></tr>`).join('')||'<tr><td colspan="5">Sin movimientos de inventario.</td></tr>'}</tbody></table></div><h4>Bitácora completa de sucesos</h4><div class="informe-tabla"><table><thead><tr><th>Hora</th><th>Usuario</th><th>Suceso registrado</th></tr></thead><tbody>${sucesos.map(x=>`<tr><td>${x.timestamp?new Date(x.timestamp).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—'}</td><td>${String(x.usuario||'').replace(/[&<>]/g,'')}</td><td>${String(x.suceso||'').replace(/[&<>]/g,'')}</td></tr>`).join('')||'<tr><td colspan="3">Sin sucesos registrados en la bitácora.</td></tr>'}</tbody></table></div><div class="informe-pie">Documento de gestión interna · Generado por Ventas QR</div></div></div>`;
     document.body.appendChild(ov);const content=()=>ov.querySelector('#informeContenido').innerHTML;
     ov.querySelector('#infClose').onclick=()=>ov.remove();
     ov.querySelector('#infPDF').onclick=()=>{const w=window.open('','_blank');if(!w){alert('Permite ventanas emergentes para exportar el PDF.');return;}w.document.write('<html><head><title>Informe ejecutivo</title></head><body>'+content()+'</body></html>');w.document.close();w.focus();w.print();};
@@ -5252,7 +5257,7 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',instalarReporte);else instalarReporte();
   // Reubicar botones de cierre en modales de operaciones de almacén y ajustar controles.
-  const style=document.createElement('style');style.textContent='.btn-cerrar-ventana{position:absolute;right:0;top:-5px;border:0;background:#EAF4FE;color:#31516D;border-radius:7px;width:30px;height:30px;font-size:17px;cursor:pointer}.informe-modal{width:min(1100px,96vw);max-width:1100px;max-height:94vh;border-radius:12px;overflow:auto}.informe-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-20px;background:#fff;padding:4px 0 12px;z-index:2}.informe-top h3{margin:0}.informe-top>div{display:flex;gap:7px}.informe-top button{border:1px solid #C9D8E7;background:#F3F8FD;color:#31516D;border-radius:7px;padding:8px 12px;font-weight:700}.informe-cab{padding:18px;background:#EAF4FE;border-left:5px solid #1676C5;display:flex;justify-content:space-between;gap:10px}.informe-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.informe-kpis>div{padding:15px;background:#F5F8FB;border:1px solid #DCE6F0;border-radius:8px;display:flex;flex-direction:column;gap:8px}.informe-kpis small{color:#718398}.informe-kpis b{font-size:21px;color:#1676C5}.informe-tabla{overflow:auto}#informeContenido table{border-collapse:collapse;width:100%;font-size:12px}#informeContenido th,#informeContenido td{padding:9px;border-bottom:1px solid #DCE6F0;text-align:left}#informeContenido th{background:#EAF4FE}.informe-pie{margin-top:24px;padding-top:10px;border-top:1px solid #DCE6F0;color:#718398;font-size:11px}@media(max-width:760px){.informe-top{align-items:flex-start;flex-direction:column}.informe-kpis{grid-template-columns:repeat(2,1fr)}}';document.head.appendChild(style);
+  const style=document.createElement('style');style.textContent='.btn-cerrar-ventana{position:absolute;right:0;top:-5px;border:0;background:#EAF4FE;color:#31516D;border-radius:7px;width:30px;height:30px;font-size:17px;cursor:pointer}.informe-modal{width:min(1100px,96vw);max-width:1100px;max-height:94vh;border-radius:12px;overflow:auto}.informe-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-20px;background:#fff;padding:4px 0 12px;z-index:2}.informe-top h3{margin:0}.informe-top>div{display:flex;gap:7px}.informe-top button{border:1px solid #C9D8E7;background:#F3F8FD;color:#31516D;border-radius:7px;padding:8px 12px;font-weight:700;display:inline-flex;align-items:center;gap:7px}.informe-top button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.informe-cab{padding:18px;background:#EAF4FE;border-left:5px solid #1676C5;display:flex;justify-content:space-between;gap:10px}.informe-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.informe-kpis>div{padding:15px;background:#F5F8FB;border:1px solid #DCE6F0;border-radius:8px;display:flex;flex-direction:column;gap:8px}.informe-kpis small{color:#718398}.informe-kpis b{font-size:21px;color:#1676C5}.informe-tabla{overflow:auto}#informeContenido table{border-collapse:collapse;width:100%;font-size:12px}#informeContenido th,#informeContenido td{padding:9px;border-bottom:1px solid #DCE6F0;text-align:left}#informeContenido th{background:#EAF4FE}.informe-pie{margin-top:24px;padding-top:10px;border-top:1px solid #DCE6F0;color:#718398;font-size:11px}@media(max-width:760px){.informe-top{align-items:flex-start;flex-direction:column}.informe-kpis{grid-template-columns:repeat(2,1fr)}}';document.head.appendChild(style);
   // V70: ajustes finales de distribución, privacidad y scroll.
   const v70Style=document.createElement('style');v70Style.textContent=`
   #tab2 #filaVenta{display:contents!important}
@@ -5282,6 +5287,54 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
   const v70NameObserver=new MutationObserver(()=>document.querySelectorAll('#inNombre,#editarNombre').forEach(el=>{el.maxLength=60;if(el.value.length>60)el.value=el.value.slice(0,60);}));v70NameObserver.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+
+<style id="ajustes-version-71">
+/* Ventas: dos tarjetas superiores y listado diario debajo */
+#tab2 #filaVenta.ventas-cabecera-grid{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:12px}
+#tab2 #sinReporte,#tab2 #operacionesVentas{grid-column:auto;grid-row:auto;min-width:0;margin:34px 0 0!important}
+#tab2 #sinReporte{padding:30px 14px 14px!important}
+#tab2 .venta-activo-contenido{display:flex;align-items:center;justify-content:flex-start;gap:16px;min-width:0}
+#tab2 .venta-activo-contenido .btn-nueva-venta{flex:0 0 96px;width:96px!important;height:96px!important;min-width:96px!important;min-height:96px!important;margin:0!important}
+#tab2 .venta-activo-contenido p{margin:0!important;flex:1;min-width:0;text-align:left;font-size:13px!important;line-height:1.4}
+#tab2 #operacionesVentas{display:flex;flex-direction:column;justify-content:center}
+#tab2 #operacionesVentas .rv-fila{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;align-items:stretch;text-align:center}
+#tab2 #operacionesVentas .rv-fila>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:7px 8px;border-right:1px solid #DCE6F0}
+#tab2 #operacionesVentas .rv-fila>div:last-child{border-right:0}
+#tab2 #operacionesVentas .rv-fila small{display:block;font-weight:700;color:#60758A}
+#tab2 #operacionesVentas .rv-fila b{display:block;margin-top:5px;font-size:clamp(13px,1.5vw,18px);white-space:normal;overflow-wrap:anywhere;color:#18334D}
+#tab2 #resumenVentasDia{display:block!important;grid-column:1/-1;grid-row:auto;margin:0!important;max-height:none;overflow:visible}
+#tab2 #listaVentasCompletadas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#tab2 .vd-nom{display:flex;align-items:baseline;gap:0;min-width:0;flex-wrap:wrap;line-height:1.35}
+#tab2 .vd-codigo{display:inline;white-space:nowrap;flex:0 0 auto}
+#tab2 .vd-separador-nombre{white-space:pre;flex:0 0 auto}
+#tab2 .vd-nombre{display:inline;min-width:0;font-weight:750}
+/* Caja: dos tarjetas independientes, cada una con su propio desplazamiento */
+#tab7 .caja-columnas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#tab7 .caja-columnas>.card-divisas{display:flex;flex-direction:column;min-width:0;min-height:260px;height:clamp(260px,48vh,520px);max-height:none;padding:14px;border:2px solid var(--border);border-radius:12px;background:transparent}
+#tab7 #listaCaja,#tab7 #listaDivisas{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;padding-right:4px}
+#tab7 .kpi-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#tab7 .kpi-trio>div{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:4px}
+#tab7 .kpi-trio span{font-size:11px;font-weight:700;white-space:normal}
+#tab7 .kpi-trio b{font-size:clamp(13px,1.5vw,17px);overflow-wrap:anywhere}
+/* Imágenes: menores en Rotación baja; mayores en Peso, más vendidos y Rentabilidad */
+#tab3 .menos-img{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:9px!important}
+#tab3 #participacion .pfc,#tab3 #rankingHistorico .pfc,#tab3 #an-rentabilidad .pfc{flex-basis:62px}
+#tab3 #participacion .pfc img,#tab3 #participacion .pfc-ph,
+#tab3 #rankingHistorico .pfc img,#tab3 #rankingHistorico .pfc-ph,
+#tab3 #an-rentabilidad .pfc img,#tab3 #an-rentabilidad .pfc-ph{width:54px;height:54px;border-radius:9px}
+#tab3 #participacion .pfc small,#tab3 #rankingHistorico .pfc small,#tab3 #an-rentabilidad .pfc small{max-width:62px}
+/* Informe ejecutivo: un solo cierre, a la derecha, e iconos identificativos */
+.informe-modal .informe-top h3{padding-right:0!important}
+.informe-modal .informe-top>div{align-items:center;flex-wrap:wrap}
+@media(max-width:900px),(orientation:portrait){
+ #tab2 #filaVenta.ventas-cabecera-grid{grid-template-columns:1fr!important}
+ #tab2 #sinReporte,#tab2 #operacionesVentas{grid-column:1;grid-row:auto}
+ #tab2 #listaVentasCompletadas{grid-template-columns:1fr}
+ #tab7 .caja-columnas{grid-template-columns:1fr!important}
+ #tab7 .caja-columnas>.card-divisas{height:clamp(220px,38vh,360px)}
+}
+</style>
 
 </body>
 </html>
