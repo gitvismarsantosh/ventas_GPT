@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ventas-qr-v74';
+const CACHE_NAME = 'ventas-qr-v76';
 
 // Imprescindibles: si alguno falla, la instalación falla y se conserva la versión anterior
 const CORE = ['./', './index.html', './manifest.json'];
