@@ -1625,6 +1625,8 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
       <div class="caja-acciones">
         <button class="primary" id="btnCajaIngreso"><svg class="caja-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg><span>Registrar ingreso</span></button>
         <button class="secondary" id="btnCajaEgreso"><svg class="caja-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg><span>Registrar egreso</span></button>
+        <button class="secondary" id="btnDesglose" style="display:none">Desglose de efectivo</button>
+        <span id="desgloseResumen" class="desglose-resumen" style="display:none"></span>
       </div>
       <div class="caja-columnas">
         <aside class="card card-divisas">
@@ -1642,7 +1644,7 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 </main>
 
 <nav class="tabbar">
-  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.77</span></div></div>
+  <div class="marca"><img class="marca-ico" src="Icons/icon-192.png" alt="" width="30" height="30"><div class="marca-txt"><span class="marca-nombre">VENTAS QR</span><span class="marca-ver" id="marcaVer">Ver. 1.0.78</span></div></div>
   <button data-tab="1" class="active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Inicio</button>
   <button data-tab="2"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>Ventas</button>
   <button data-tab="7"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span>Caja</button>
@@ -4357,6 +4359,49 @@ document.getElementById('btnAceptarFondo').onclick=async()=>{
   if(raw===''||isNaN(fondo)||fondo<0){ toast('Introduce el efectivo inicial (puede ser 0).','warning'); return; }
   await abrirCajaDia(fondo);
 };
+/* ======================= DESGLOSE DE EFECTIVO ======================= */
+const DENOMINACIONES_INICIALES=[1,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000];
+async function obtenerDesglose(){
+  const c=await idbGet('config','desgloseEfectivo'), v=c&&c.valor?c.valor:{};
+  const dens=Array.isArray(v.denominaciones)&&v.denominaciones.length?v.denominaciones:DENOMINACIONES_INICIALES.map(x=>({valor:x,activa:true}));
+  return {denominaciones:dens,fecha:v.fecha||'',cantidades:v.fecha===todayStr()?(v.cantidades||{}):{}};
+}
+async function guardarDesglose(d){ await idbPut('config',{clave:'desgloseEfectivo',valor:{denominaciones:d.denominaciones,fecha:todayStr(),cantidades:d.cantidades}}); }
+const saldoDesglose=d=>d.denominaciones.filter(x=>x.activa).reduce((a,x)=>a+x.valor*(Number(d.cantidades[x.valor])||0),0);
+const hayDesglose=d=>d.denominaciones.some(x=>x.activa&&(Number(d.cantidades[x.valor])||0)>0);
+const textoBillete=v=>'Billete: '+Number(v).toLocaleString('en-US')+' pesos';
+async function actualizarDesglose(abierta,balance){
+  const btn=document.getElementById('btnDesglose'),res=document.getElementById('desgloseResumen');
+  btn.style.display=abierta?'none':'';
+  if(abierta){ res.style.display='none'; return; }
+  const d=await obtenerDesglose();
+  if(!hayDesglose(d)){ res.style.display='none'; return; }
+  const saldo=saldoDesglose(d),dif=r2(saldo-balance),col=dif>0?'#1E9E5A':dif<0?'#FF1A1A':'#18334D';
+  res.innerHTML='Saldo del desglose: <b>'+money(saldo)+'</b> <i>|</i> Efectivo en caja: <b>'+money(balance)+'</b> <i>|</i> Diferencia: <b style="color:'+col+'">'+money(dif)+'</b>';
+  res.style.display='';
+}
+async function abrirDesgloseEfectivo(){
+  const d=await obtenerDesglose();
+  const ov=document.createElement('div');ov.className='modal-overlay ov-desglose';
+  ov.innerHTML=`<div class="modal modal-light modal-desglose"><div class="dg-cab"><h3>Desglose de efectivo</h3><button type="button" class="secondary" id="dgCerrar">Cerrar</button></div><div class="dg-split"><section class="dg-col"><h4>Cantidad de billetes</h4><div class="dg-scroll" id="dgIzq"></div></section><section class="dg-col"><h4>Denominaciones</h4><div class="dg-nueva"><input id="dgNueva" type="text" inputmode="numeric" maxlength="7" placeholder="Nueva denominación" aria-label="Nueva denominación"><button type="button" class="primary" id="dgAgregar">Agregar</button></div><div class="dg-scroll" id="dgLista"></div></section></div></div>`;
+  document.body.appendChild(ov);
+  const q=id=>ov.querySelector(id), desc=()=>[...d.denominaciones].sort((a,b)=>b.valor-a.valor);
+  function pintar(){
+    q('#dgIzq').innerHTML=desc().filter(x=>x.activa).map(x=>`<label class="dg-fila"><span>${textoBillete(x.valor)}</span><input class="dg-cant" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" data-v="${x.valor}" value="${Number(d.cantidades[x.valor])||''}" placeholder="0" aria-label="${textoBillete(x.valor)}"></label>`).join('')||'<div class="empty-state">No hay denominaciones activas.</div>';
+    q('#dgLista').innerHTML=desc().map(x=>`<label class="dg-item"><input type="checkbox" data-v="${x.valor}" ${x.activa?'checked':''}><span>${textoBillete(x.valor)}</span></label>`).join('');
+  }
+  let t=null; const guardarPronto=()=>{clearTimeout(t);t=setTimeout(()=>guardarDesglose(d),250);};
+  q('#dgIzq').addEventListener('input',e=>{const i=e.target.closest('.dg-cant');if(!i)return;i.value=i.value.replace(/[^0-9]/g,'');d.cantidades[i.dataset.v]=parseInt(i.value||'0',10);guardarPronto();});
+  q('#dgIzq').addEventListener('focusin',e=>{if(e.target.matches('.dg-cant'))e.target.select();});
+  q('#dgLista').addEventListener('change',async e=>{const c=e.target.closest('input[type=checkbox]');if(!c)return;const x=d.denominaciones.find(y=>String(y.valor)===c.dataset.v);if(x){x.activa=c.checked;await guardarDesglose(d);pintar();}});
+  q('#dgNueva').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'');});
+  q('#dgAgregar').onclick=async()=>{const n=parseInt(q('#dgNueva').value||'0',10);if(!(n>0)){toast('Escribe una denominación mayor que cero.','warning');return;}
+    const ex=d.denominaciones.find(y=>y.valor===n);if(ex){if(ex.activa){toast('Esa denominación ya existe.','warning');return;}ex.activa=true;}else d.denominaciones.push({valor:n,activa:true});
+    q('#dgNueva').value='';await guardarDesglose(d);pintar();};
+  q('#dgCerrar').onclick=async()=>{clearTimeout(t);await guardarDesglose(d);ov.remove();await renderCaja();};
+  pintar();
+}
+document.getElementById('btnDesglose').onclick=abrirDesgloseEfectivo;
 async function renderCaja(){
   const est=await obtenerEstadoCaja(), hoyC=todayStr();
   const movs=(await idbGetAll('cajaMovimientos')).filter(m=>m.fecha===hoyC && m.categoria!=='cobro_deuda').sort((a,b)=>(b.momento||0)-(a.momento||0));
@@ -4376,6 +4421,7 @@ async function renderCaja(){
   document.getElementById('cajaEstadoApertura').innerHTML='<b style="color:'+(est.abierta?'#25845B':'#C83D4B')+';font-weight:800">ESTADO ACTUAL: '+(est.abierta?'ABIERTO':'CERRADA')+'</b> '+escapeHtml(textoApertura);
   document.getElementById('cajaEstadoCierre').textContent=est.abierta?'Caja abierta.':(est.horaCierre?'Cerrada a las '+horaCorta(est.horaCierre)+' · Balance final '+money(balanceEfectivo):'Aún no se ha abierto la caja hoy.');
   if(pend){ document.getElementById('cajaEstadoApertura').textContent='Introduce el efectivo inicial y pulsa Aceptar para abrir la caja.'; document.getElementById('cajaEstadoCierre').textContent=''; }
+  await actualizarDesglose(!!est.abierta,balanceEfectivo);
   const divisas=movs.filter(m=>m.categoria==='compra_divisa'), porMoneda={};
   divisas.forEach(m=>{const t=porMoneda[m.moneda]||(porMoneda[m.moneda]={cantidad:0,pagado:0});t.cantidad+=Number(m.cantidad||0);t.pagado+=Number(m.importe||0);});
   const cifra=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -5370,6 +5416,17 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
       items.forEach((it,i)=>{const y=6+i*rh,w=Math.max(Math.abs(it.v)>0?3:0,Math.abs(it.v)/mx*bwMax);
         o+=txt(lw,y+17,cut(it.l,24),11,'#29445E','end')+'<rect x="'+bx+'" y="'+(y+4)+'" width="'+w.toFixed(1)+'" height="18" rx="4" fill="'+it.c+'"/>'+txt((bx+w+6).toFixed(1),y+17,fmt(it),11,'#18334D','start','bold');});
       return o+'</svg>';};
+    const gLineas=(dias,series)=>{
+      const W=460,H=215,pl=34,pr=12,pt=14,pb=62,n=dias.length,pw=W-pl-pr,ph=H-pt-pb,mx=Math.max(...series.flatMap(x=>x.v),1),paso=mx<=4?1:Math.ceil(mx/4);
+      const top=Math.ceil(mx/paso)*paso,X=i=>pl+(n>1?i*pw/(n-1):pw/2),Y=v=>pt+ph-v/top*ph;
+      let o=svgIni(W,H);
+      for(let k=0;k<=top;k+=paso){const y=Y(k).toFixed(1);o+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="'+(k===0?'#C9D8E7':'#EDF2F7')+'"/>'+txt(pl-6,(+y+3).toFixed(1),String(k),9,'#718398','end');}
+      dias.forEach((d,i)=>{o+=txt(X(i).toFixed(1),H-pb+15,d.l,9,i===n-1?'#18334D':'#718398','middle',i===n-1?'bold':'');});
+      series.forEach(se=>{const pts=se.v.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+        o+='<polyline points="'+pts+'" fill="none" stroke="'+se.c+'" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5.5"/>';
+        se.v.forEach((v,i)=>{o+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3.6" fill="#fff" stroke="'+se.c+'" stroke-width="2"/>';});});
+      series.forEach((se,i)=>{const x=pl+i*((W-pl-pr)/series.length);o+='<circle cx="'+(x+5).toFixed(1)+'" cy="'+(H-14)+'" r="4" fill="'+se.c+'"/>'+txt((x+13).toFixed(1),H-10.5,cut(se.l,12),9,'#29445E');});
+      return o+'</svg>';};
     const diaStr=n=>todayStr(new Date(Date.now()-n*864e5));
     const totDia=f=>hist.filter(r=>r.fecha===f).reduce((a,r)=>a+(+r.totalReporte||0),0);
     const serie7=[6,5,4,3,2,1,0].map(n=>{const f=diaStr(n);return {f,v:n===0?total:totDia(f)};});
@@ -5381,6 +5438,10 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
     const lineas=ventas.flatMap(r=>r.productos||[]),porProd={};
     lineas.forEach(p=>{const k=p.codigo||p.nombre;const o=porProd[k]||(porProd[k]={l:p.nombre||k,v:0,u:0});o.v+=Number(p.subtotal)||(Number(p.precio)||0)*(Number(p.cantidad)||0);o.u+=Number(p.cantidad)||0;});
     const top=Object.values(porProd).sort((a,b)=>b.v-a.v).slice(0,5).map(x=>({...x,c:'#1676C5'}));
+    const dias7=[6,5,4,3,2,1,0].map(n=>({f:diaStr(n),l:n===0?'hoy':new Date(diaStr(n)+'T12:00:00').toLocaleDateString('es',{weekday:'short'}).replace('.','')}));
+    const por7={};hist.filter(r=>r.fecha>=dias7[0].f&&r.fecha<=dias7[6].f).forEach(r=>(r.productos||[]).forEach(p=>{const k=p.codigo||p.nombre,o=por7[k]||(por7[k]={l:p.nombre||k,t:0,d:{}});const c=Number(p.cantidad)||0;o.t+=c;o.d[r.fecha]=(o.d[r.fecha]||0)+c;}));
+    const COL=['#1676C5','#E08A00','#25845B','#D62828','#8E44AD'];
+    const top7=Object.values(por7).sort((a,b)=>b.t-a.t).slice(0,5).map((x,i)=>({l:x.l,t:x.t,c:COL[i],v:dias7.map(d=>x.d[d.f]||0)}));
     const efMov=movs.filter(m=>m.metodo==='efectivo'),sg=m=>(m.tipo==='ingreso'?1:-1)*Number(m.importe||0);
     const cBal=efMov.reduce((a,m)=>a+sg(m),0),cVen=efMov.filter(m=>m.origen==='venta').reduce((a,m)=>a+sg(m),0),cIng=efMov.filter(m=>m.tipo==='ingreso'&&m.origen!=='venta'&&m.origen!=='apertura').reduce((a,m)=>a+sg(m),0),cEgr=efMov.filter(m=>m.tipo==='egreso').reduce((a,m)=>a+Number(m.importe||0),0),cIni=cBal-cVen-cIng+cEgr;
     const ingCosto=lineas.reduce((a,p)=>a+(p.costo==null?0:Number(p.subtotal)||0),0),margen=ingCosto>0?utilidad/ingCosto*100:null;
@@ -5422,6 +5483,7 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
       +graf('📅 Últimos 7 días',gColumnas(serie7.map(x=>x.v),serie7.map((x,i)=>i===6?'hoy':new Date(x.f+'T12:00:00').toLocaleDateString('es',{weekday:'short'}).replace('.','')),6,prom6,'#9CC4EA','#1676C5'),dSem===null?'Sin días anteriores para comparar.':(dSem>=0?'▲ ':'▼ ')+Math.abs(dSem)+' % respecto al promedio de los 6 días previos')
       +graf('⭐ Productos estrella',top.length?gHoriz(top,i=>importe(i.v)):'<p class="inf-vacio">Sin productos vendidos hoy.</p>',top.length?'«'+E(cut(top[0].l,30))+'» lidera con '+pc(top[0].v,total)+' % del ingreso.':'')
       +graf('💵 Flujo del efectivo en caja',gHoriz([{l:'Efectivo inicial',v:cIni,c:'#9CC4EA'},{l:'Ventas en efectivo',v:cVen,c:'#25845B'},{l:'Ingresos',v:cIng,c:'#25845B'},{l:'Egresos',v:cEgr,c:'#D62828'},{l:'Balance',v:cBal,c:cBal<0?'#D62828':'#18334D'}],i=>(i.l==='Egresos'?'− ':'')+importe(Math.abs(i.v))),'Balance = inicial + ventas en efectivo + ingresos − egresos: <b style="color:'+(cBal<0?'#D62828':'#25845B')+'">'+importe(cBal)+'</b>')
+      +graf('📈 Top 5 productos · últimos 7 días (uds)',top7.length?gLineas(dias7,top7):'<p class="inf-vacio">Sin ventas en los últimos 7 días.</p>',top7.length?'«'+E(cut(top7[0].l,28))+'» lidera con '+top7[0].t+' uds en la semana.':'')
       +'</div>';
     const kpisHTML='<div class="informe-kpis"><div><small>🧾 Ventas cerradas</small><b>'+ventas.length+'</b><em class="k-sub">Ticket promedio '+importe(ventas.length?total/ventas.length:0)+'</em></div><div><small>💰 Total vendido</small><b>'+importe(total)+'</b><em class="k-sub '+(dDia===null?'':dDia>=0?'up':'down')+'">'+(dDia===null?'Sin referencia de ayer':(dDia>=0?'▲ ':'▼ ')+Math.abs(Math.round(dDia))+' % vs ayer')+'</em></div><div><small>💵 Efectivo</small><b>'+importe(ef)+'</b><em class="k-sub">'+pc(ef,total)+' % del total</em></div><div><small>🏦 Transferencias</small><b>'+importe(tr)+'</b><em class="k-sub">'+pc(tr,total)+' % del total</em></div><div><small>📈 Utilidad del día</small><b>'+importe(utilidad)+'</b><em class="k-sub">'+(margen===null?'Sin costos registrados':'Margen '+margen.toFixed(1)+' %')+'</em></div></div>';
     const INF_CSS='body{font-family:Arial,Helvetica,sans-serif;color:#29445E;font-size:12px}h4{background:#2F80C8;color:#fff;padding:7px 10px;margin:16px 0 8px;font-size:13px}h5{margin:0 0 6px;font-size:13px;color:#18334D}table{border-collapse:collapse;width:100%;font-size:11px}th,td{padding:5px;border-bottom:1px solid #D6E7F5;text-align:left}th{background:#EAF4FE}.informe-cab{padding:10px;background:#EAF4FE;border-left:5px solid #1676C5}.informe-kpis>div{display:inline-block;width:18%;vertical-align:top;margin:4px 0.6%;padding:8px;border:1px solid #DCE6F0;background:#F5F8FB}.informe-kpis small{display:block;color:#718398}.informe-kpis b{display:block;font-size:16px;color:#1676C5}.k-sub{display:block;font-style:normal;font-size:10px;color:#718398}.k-sub.up{color:#25845B}.k-sub.down{color:#D62828}.inf-chip{display:inline-block;margin:2px 6px 6px 0;padding:3px 9px;border-radius:12px;font-weight:bold;font-size:11px;background:#EAF4FE}.inf-alerta{margin:5px 0;padding:7px 10px;border-left:5px solid #1676C5;background:#EAF4FE}.inf-alerta.rojo{border-color:#D62828;background:#FDECEC}.inf-alerta.ambar{border-color:#E08A00;background:#FFF4E0}.inf-alerta.verde{border-color:#25845B;background:#E8F6EF}.inf-alerta b{display:block}.inf-alerta small{color:#526A80}.inf-alerta-ico{float:left;width:26px;font-size:16px}.inf-graf{margin:10px 0;padding:8px;border:1px solid #D6E7F5;page-break-inside:avoid}.inf-graf-pie{margin:4px 0 0;color:#526A80}.informe-pie{margin-top:16px;color:#718398;text-align:center}';
@@ -5553,6 +5615,45 @@ body.abriendo-selector #tab2 > *{visibility:hidden;}
 @media(max-width:900px),(orientation:portrait){#tab2 .rv-split{grid-template-columns:1fr;}#tab2 #accionesReporte{width:100%;}}
 #tab2 #reporteActivo,#tab2 #accionesReporte{grid-column:1/-1!important;}
 #tab2 .rp-ficha .rp-dato b{white-space:nowrap;}
+
+/* Caja: distribución y desglose de efectivo (v78) */
+#tab7 .caja-apertura{grid-template-columns:minmax(300px,360px) minmax(0,1fr)!important;max-width:none!important;gap:12px;}
+#tab7 .caja-resumen-caja{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) minmax(0,1.4fr)!important;gap:10px;}
+#tab7 .caja-kpi small{display:block;margin-bottom:4px;}
+#tab7 .kpi-trio{display:flex;margin-top:6px;}
+#tab7 .kpi-trio>div{flex:1 1 0;min-width:0;padding:0 12px;border-left:2px solid #2F80C8;}
+#tab7 .kpi-trio>div:first-child{padding-left:0;border-left:0;}
+#tab7 .kpi-trio span{display:block;font-size:11px;color:#718398;margin-bottom:3px;}
+#tab7 .kpi-trio b{display:block;font-size:17px;white-space:nowrap;}
+#cardControlCaja.inactiva{opacity:1!important;}
+#cardControlCaja.inactiva .caja-columnas,#cardControlCaja.inactiva #btnCajaIngreso,#cardControlCaja.inactiva #btnCajaEgreso{opacity:.55;}
+#tab7 .caja-acciones{align-items:center;}
+#tab7 #btnDesglose{margin-left:36px;}
+.desglose-resumen{font-size:13px;color:#29445E;line-height:1.4;}
+.desglose-resumen b{font-weight:800;}.desglose-resumen i{font-style:normal;color:#9aabba;margin:0 4px;}
+.modal.modal-light.modal-desglose{display:flex;flex-direction:column;width:min(820px,96vw);height:min(640px,calc(100vh - 24px));height:min(640px,calc(100dvh - 24px));overflow:hidden;padding:14px 18px;}
+.modal-desglose .dg-cab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.modal-desglose .dg-cab h3{margin:0;color:#18334D;}
+.modal-desglose .dg-cab button{width:auto;padding:7px 18px;}
+.modal-desglose .dg-split{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:14px;}
+.modal-desglose .dg-col{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid #DCE6F0;border-radius:9px;padding:10px 12px;background:#F8FBFE;}
+.modal-desglose .dg-col h4{flex:none;margin:0 0 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#718398;}
+.modal-desglose .dg-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;padding-bottom:8px;}
+.modal-desglose .dg-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #E6EEF6;font-size:13px;color:#29445E;}
+.modal-desglose .dg-cant{width:96px;text-align:right;min-height:34px;padding:4px 8px;font-size:15px;border:1px solid #9aabba;border-radius:6px;background:#fff;color:#18334D;}
+.modal-desglose .dg-nueva{flex:none;display:flex;gap:8px;margin-bottom:10px;}
+.modal-desglose .dg-nueva input{flex:1;min-width:0;min-height:36px;padding:4px 10px;border:1px solid #9aabba;border-radius:6px;font-size:14px;}
+.modal-desglose .dg-nueva button{width:auto;flex:none;padding:6px 16px;}
+.modal-desglose .dg-item{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid #E6EEF6;font-size:13px;color:#29445E;cursor:pointer;}
+.modal-desglose .dg-item input{width:18px;height:18px;flex:none;}
+@media(max-width:700px){.modal-desglose .dg-split{grid-template-columns:1fr;grid-template-rows:none;overflow-y:auto;}.modal-desglose .dg-col{min-height:280px;}}
+.modal-desglose .dlg-cerrar{display:none!important;}
+.modal.modal-light.modal-desglose{width:min(900px,96vw);}
+.modal-desglose .dg-split{grid-template-columns:minmax(320px,1.15fr) minmax(0,.85fr);}
+.modal-desglose .dg-fila span{white-space:nowrap;}
+.modal-desglose .dg-cant{width:100px;}
+.ov-desglose .btn-cerrar-ventana{display:none!important;}
+.modal.modal-light.modal-desglose{max-width:min(900px,96vw)!important;width:min(900px,96vw)!important;}
 </style>
 
 </body>
