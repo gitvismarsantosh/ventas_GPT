@@ -1463,7 +1463,14 @@ button.btn-exp svg{flex:0 0 auto;display:block;}
 <section class="aj-seccion aj-azul"><h3 class="aj-sec-t"><i></i>Mi negocio</h3><div class="aj-grid">
   <button type="button" class="ajuste-icono aj-tile aj-azul" data-ajuste="Datos"><span class="aj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.2-5h15.6L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-4.5h4V20"/></svg></span><span class="aj-txt"><b>Datos generales</b><small>Identidad comercial, teléfonos, dirección y logotipo</small></span><span class="aj-flecha" aria-hidden="true">›</span></button>
   <button type="button" class="ajuste-icono aj-tile aj-azul" id="btnCrearUsuario" style="display:none"><span class="aj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><circle cx="12" cy="10.2" r="2.3"/><path d="M8.2 16.2a3.9 3.9 0 0 1 7.6 0"/></svg></span><span class="aj-txt"><b>Gestionar usuarios</b><small>Cuentas, tipos de usuario y permisos</small></span><span class="aj-flecha" aria-hidden="true">›</span></button>
-</div></section>
+</div>
+<div class="aj-licencia-card" id="vqLicBusinessCard">
+  <div class="aj-licencia-head"><div><h3>Licencia</h3><p>Información de la licencia instalada en este dispositivo.</p></div><span class="aj-licencia-chip" id="vqLicBusinessState">Consultando…</span></div>
+  <div class="aj-licencia-info" id="vqLicBusinessInfo"><div class="aj-licencia-dato"><small>Estado</small><b>Consultando licencia…</b></div></div>
+  <div class="aj-licencia-actions"><button type="button" id="btnVqImportStatus" class="aj-licencia-btn">Importar suspensión / reactivación</button><small>Selecciona el archivo JSON firmado que te entrega el administrador de licencias.</small></div>
+  <input type="file" id="vqLicBusinessStatusFile" accept=".json,application/json" hidden>
+</div>
+</section>
 <section class="aj-seccion aj-verde"><h3 class="aj-sec-t"><i></i>Catálogos</h3><div class="aj-grid">
   <button type="button" class="ajuste-icono aj-tile aj-verde" data-ajuste="Productos"><span class="aj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/><path d="M7.5 5.5l9 5"/></svg></span><span class="aj-txt"><b>Catálogo de productos</b><small>Precios, costos, categorías e imágenes</small></span><span class="aj-flecha" aria-hidden="true">›</span></button>
   <button type="button" class="ajuste-icono aj-tile aj-verde" data-ajuste="Unidades"><span class="aj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1.8" transform="rotate(-20 12 12)"/><path d="M7 8.6l1 2.7M10.4 7.4l.9 2.4M13.7 6.2l1 2.7M17 5l.9 2.4" transform="rotate(0)"/></svg></span><span class="aj-txt"><b>Unidades de medida</b><small>Unidades y abreviaturas de los productos</small></span><span class="aj-flecha" aria-hidden="true">›</span></button>
@@ -4947,6 +4954,26 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
 
 
 
+
+<style id="licencia-mi-negocio-v83">
+#ajustesPanel .aj-licencia-card{margin-top:14px;padding:16px 18px;border:1px solid #CFE0F1;border-left:5px solid #1676C5;border-radius:13px;background:#F8FBFE;color:#18334D;}
+#ajustesPanel .aj-licencia-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+#ajustesPanel .aj-licencia-head h3{margin:0;font-size:16px;color:#18334D;}
+#ajustesPanel .aj-licencia-head p{margin:3px 0 0;font-size:12px;color:#718398;}
+#ajustesPanel .aj-licencia-chip{display:inline-flex;align-items:center;padding:6px 11px;border:1px solid #B8D7F1;border-radius:20px;background:#EAF4FC;color:#145D98;font-size:12px;font-weight:800;white-space:nowrap;}
+#ajustesPanel .aj-licencia-chip[data-state="active"]{background:#E8F6EE;border-color:#B7E1C5;color:#247343;}
+#ajustesPanel .aj-licencia-chip[data-state="suspended"],#ajustesPanel .aj-licencia-chip[data-state="expired"]{background:#FFF0F0;border-color:#F0C4C4;color:#B3323D;}
+#ajustesPanel .aj-licencia-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 14px;}
+#ajustesPanel .aj-licencia-dato{min-width:0;padding:9px 11px;border:1px solid #E0EAF3;border-radius:8px;background:#fff;}
+#ajustesPanel .aj-licencia-dato small{display:block;margin-bottom:4px;color:#718398;font-size:11px;}
+#ajustesPanel .aj-licencia-dato b{display:block;overflow-wrap:anywhere;color:#18334D;font-size:13px;}
+#ajustesPanel .aj-licencia-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+#ajustesPanel .aj-licencia-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid #0B5CA8;border-radius:8px;background:#0B5CA8;color:#fff;font-weight:800;cursor:pointer;}
+#ajustesPanel .aj-licencia-actions small{color:#718398;font-size:11px;}
+@media(max-width:700px){#ajustesPanel .aj-licencia-info{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:420px){#ajustesPanel .aj-licencia-info{grid-template-columns:1fr;}#ajustesPanel .aj-licencia-head{align-items:flex-start;flex-direction:column;}}
+</style>
+
 </body></html>`;
 
   const ventana = window.open('', '_blank');
@@ -5360,7 +5387,7 @@ document.getElementById('btnCargarDatosPrueba').onclick = async ()=>{
 })();
 
 /* ======================= LICENCIAMIENTO OFFLINE ======================= */
-const VQ_LIC_APP_VERSION='1.0.83';
+const VQ_LIC_APP_VERSION='1.0.84';
 const vqLicText=new TextEncoder();
 const vqLicB64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const vqLicUnb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -5374,7 +5401,24 @@ async function vqLicPut(x){return await idbPut('licensing',x)}
 async function vqLicEnsureDevice(){let d=await vqLicGet();if(d?.deviceId&&d?.publicKey)return d;const pair=await crypto.subtle.generateKey({name:'Ed25519'},true,['sign','verify']);const pub=await crypto.subtle.exportKey('raw',pair.publicKey);d={id:'device',deviceId:crypto.randomUUID(),deviceLabel:(navigator.userAgent.match(/Android/i)?'Dispositivo Android':'Dispositivo Ventas QR'),publicKey:vqLicB64(pub),createdAt:new Date().toISOString()};await vqLicPut(d);return d}
 async function vqLicVerify(l,d){if(!l||l.type!=='VENTAS_QR_LICENSE'||l.version!==1)throw Error('El archivo no tiene el formato de licencia esperado.');if(l.deviceId!==d.deviceId||l.devicePublicKey!==d.publicKey)throw Error('La licencia pertenece a otro dispositivo.');if(!d.issuerPublicKey)throw Error('Primero importa la clave pública del administrador.');if(l.issuerPublicKey!==d.issuerPublicKey)throw Error('La licencia no corresponde al administrador de confianza de esta instalación.');const {signature,id,deviceLabel,...payload}=l;if(!signature)throw Error('La firma digital no está presente.');const key=await crypto.subtle.importKey('raw',vqLicUnb64(d.issuerPublicKey),{name:'Ed25519'},false,['verify']);const ok=await crypto.subtle.verify({name:'Ed25519'},key,vqLicUnb64(signature),vqLicText.encode(vqLicStable(payload)));if(!ok)throw Error('La firma digital de la licencia no es válida.');if(!l.expiresAt||!Number.isFinite(Date.parse(l.expiresAt)))throw Error('La fecha de vencimiento no es válida.');if(Date.now()>=Date.parse(l.expiresAt))throw Error('La licencia recibida ya está vencida.');return true}
 async function vqLicApplyStatus(update,d){if(!d.license)throw Error('No hay una licencia instalada en este dispositivo.');if(update?.type!=='VQ_LICENSE_STATUS'||update.version!==1)throw Error('El archivo no es una actualización de estado reconocida.');if(update.licenseId!==d.license.licenseId||update.deviceId!==d.deviceId)throw Error('La actualización no corresponde a esta licencia o dispositivo.');if(update.issuerPublicKey!==d.issuerPublicKey)throw Error('La actualización no procede del administrador de confianza.');if(!['active','suspended'].includes(update.status))throw Error('Estado de licencia no reconocido.');const {signature,...payload}=update;const key=await crypto.subtle.importKey('raw',vqLicUnb64(d.issuerPublicKey),{name:'Ed25519'},false,['verify']);const ok=await crypto.subtle.verify({name:'Ed25519'},key,vqLicUnb64(signature||''),vqLicText.encode(vqLicStable(payload)));if(!ok)throw Error('La firma de la actualización no es válida.');if(update.status==='active'&&Date.now()>=Date.parse(d.license.expiresAt))throw Error('La licencia anual ya venció; se necesita una renovación.');d.license.suspended=update.status==='suspended';d.license.lastStatusUpdate=update.issuedAt;await vqLicPut(d);return d.license.suspended}
-function vqLicAddStatusButton(d){if(document.getElementById('vqLicStatusButton'))return;const b=document.createElement('button');b.id='vqLicStatusButton';b.textContent='Licencia';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:99990;background:#0b5ca8;color:white;border:1px solid #fff;border-radius:8px;padding:8px 12px;font-weight:700;box-shadow:0 2px 8px #0003';b.onclick=()=>{const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const suspended=await vqLicApplyStatus(JSON.parse(await f.text()),d);if(suspended){toast('Suspensión recibida.');location.reload()}else{toast('Reactivación recibida.');location.reload()}}catch(e){alertar('No se pudo aplicar la actualización: '+e.message)}};input.click()};document.body.appendChild(b)}
+function vqLicRenderBusinessPanel(d){
+ const card=document.getElementById('vqLicBusinessCard');if(!card)return;
+ const l=d?.license||null, stateEl=card.querySelector('#vqLicBusinessState'), info=card.querySelector('#vqLicBusinessInfo');
+ if(!l){stateEl.textContent='Sin licencia';stateEl.dataset.state='none';info.innerHTML='<div class="aj-licencia-dato"><small>Estado</small><b>Este dispositivo todavía no tiene una licencia activada.</b></div><div class="aj-licencia-dato"><small>Dispositivo</small><b>'+escapeHtml(d?.deviceLabel||'Dispositivo Ventas QR')+'</b></div><div class="aj-licencia-dato"><small>ID del dispositivo</small><b>'+escapeHtml(d?.deviceId||'—')+'</b></div>';return}
+ const expired=Date.now()>=Date.parse(l.expiresAt), state=l.suspended?'Suspendida':expired?'Vencida':'Vigente';
+ stateEl.textContent=state;stateEl.dataset.state=l.suspended?'suspended':expired?'expired':'active';
+ const fmt=v=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleDateString('es-ES'):'No disponible';
+ const rows=[['Cliente',l.customerName||'No especificado'],['Identificador de licencia',l.licenseId||l.id||'No disponible'],['Dispositivo',d.deviceLabel||'Dispositivo Ventas QR'],['ID del dispositivo',d.deviceId||'No disponible'],['Fecha de emisión',fmt(l.issuedAt||l.createdAt)],['Fecha de vencimiento',fmt(l.expiresAt)]];
+ info.innerHTML=rows.map(([k,v])=>'<div class="aj-licencia-dato"><small>'+escapeHtml(k)+'</small><b>'+escapeHtml(String(v))+'</b></div>').join('');
+}
+function vqLicAddStatusButton(d){
+ const b=document.getElementById('btnVqImportStatus'),input=document.getElementById('vqLicBusinessStatusFile');
+ if(!b||!input)return;
+ vqLicRenderBusinessPanel(d);
+ if(b.dataset.bound==='1')return;b.dataset.bound='1';
+ b.onclick=()=>input.click();
+ input.onchange=async()=>{const f=input.files?.[0];if(!f)return;try{const suspended=await vqLicApplyStatus(JSON.parse(await f.text()),d);vqLicRenderBusinessPanel(d);if(suspended){toast('Suspensión recibida.');location.reload()}else{toast('Reactivación recibida.');location.reload()}}catch(e){alertar('No se pudo aplicar la actualización: '+e.message)}finally{input.value=''}};
+}
 async function vqLicStart(){const gate=vqLicOverlay(),status=gate.querySelector('#vqLicStatus');let d;try{d=await vqLicEnsureDevice();}catch(e){status.textContent='No se pudo preparar el dispositivo: '+e.message;return false}const show=()=>{const l=d.license;if(l){const state=l.suspended?'Suspendida':Date.now()>=Date.parse(l.expiresAt)?'Vencida':'Vigente';status.textContent='Dispositivo: '+d.deviceLabel+'\nID: '+d.deviceId+'\nEstado de licencia: '+state+(l.customerName?'\nCliente: '+l.customerName:'')+'\nVence: '+new Date(l.expiresAt).toLocaleDateString('es-ES');}else status.textContent='Dispositivo preparado.\nID: '+d.deviceId+'\nTodavía no hay una licencia activada.'};show();
  gate.querySelector('#vqLicRequest').onclick=()=>vqLicDownload('solicitud-ventas-qr.json',{type:'VQ_DEVICE_REQUEST',version:1,deviceId:d.deviceId,deviceLabel:d.deviceLabel,publicKey:d.publicKey,appVersion:VQ_LIC_APP_VERSION,requestedAt:new Date().toISOString()});
  gate.querySelector('#vqLicIssuer').onclick=()=>gate.querySelector('#vqLicIssuerFile').click();gate.querySelector('#vqLicImport').onclick=()=>gate.querySelector('#vqLicFile').click();gate.querySelector('#vqLicStatusImport').onclick=()=>gate.querySelector('#vqLicStatusFile').click();gate.querySelector('#vqLicStatusFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const suspended=await vqLicApplyStatus(JSON.parse(await f.text()),d);if(suspended)status.textContent='La licencia está suspendida por decisión del administrador.';else{toast('Licencia reactivada.');location.reload()}}catch(err){status.textContent='No se pudo aplicar la actualización: '+err.message}e.target.value=''};
